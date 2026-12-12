@@ -12,7 +12,7 @@
  * re-run the gate STRICTLY on the stored metadata and publish (IRREVERSIBLE).
  *
  *   pnpm --filter @workspace/scripts run biohybrid-deposit -- --commit <sha>                  # sandbox draft
- *   pnpm --filter @workspace/scripts run biohybrid-deposit -- --commit <sha> --production     # prod draft (new concept)
+ *   pnpm --filter @workspace/scripts run biohybrid-deposit -- --commit <sha> --production     # prod draft: NEW VERSION under the published concept
  *   pnpm --filter @workspace/scripts run biohybrid-deposit -- --production --publish <id> --confirm
  */
 import { execFileSync } from "node:child_process";
@@ -35,7 +35,9 @@ const REC_DIR = path.join(ROOT, "scripts/biohybrideval");
 const ZIP_PATH = "/tmp/biohybrideval-records.zip";
 const PDF_FILENAME = "BioHybridEval-Report.pdf";
 const ZIP_FILENAME = "biohybrideval-records.zip";
-const REPORT_EDITION = "0.1.0";
+const REPORT_EDITION = "0.1.1";
+// First published production record (v0.1.0). Production deposits chain new versions under its concept.
+const CANONICAL_PRODUCTION_RECORD = 25131012;
 const SOURCE_REPO = "https://github.com/fractastical/bioinformatics-eval";
 
 function buildMetadata(commit: string): ZenodoMetadata {
@@ -49,7 +51,7 @@ function buildMetadata(commit: string): ZenodoMetadata {
     publication_type: "report",
     title: "BioHybridEval: Reproducibility and Function-Validation Ratings for Biohybrid Robotics Code and Publications",
     description: [
-      `<p>BioHybridEval rates research code from biohybrid robotics and living-machine laboratories, together with the publication each repository accompanies, on seven weighted dimensions (rubric ${BIOHYBRID_RUBRIC_VERSION}). Six dimensions measure transparency and reproducibility: disclosure of biological materials and data, resolvability of datasets and design files, availability of code and design files, traceability from reported results to code, specification of the construct or model, and reproducibility packaging. The seventh, weighted 25%, measures whether the function of the biohybrid system, or of the model used to design it, is quantified and validated against controls or real measurements.</p>`,
+      `<p>BioHybridEval rates research code from biohybrid robotics and living-machine laboratories, together with the publication each repository accompanies, on seven weighted dimensions (rubric ${BIOHYBRID_RUBRIC_VERSION}). The report presents ratings in tables and figures: a ranked chart of overall, reproducibility and function ratings per repository, a dimension-by-repository heatmap, and a cross-model comparison from the scorer-validation study. Six dimensions measure transparency and reproducibility: disclosure of biological materials and data, resolvability of datasets and design files, availability of code and design files, traceability from reported results to code, specification of the construct or model, and reproducibility packaging. The seventh, weighted 25%, measures whether the function of the biohybrid system, or of the model used to design it, is quantified and validated against controls or real measurements.</p>`,
       `<p>The corpus is every distinct public repository (${CORPUS.length}) listed in the Biohybrids researcher directory (${DIRECTORY_URL}), each pinned to an exact commit. Subjects with an open-access publication were evaluated with its full text; the others on repository evidence alone (with the abstract where the paper is paywalled), and the two groups are ranked separately. Ratings were produced by a language-model pipeline (Anthropic claude-sonnet-4-6) with live identifier resolution against Crossref, DataCite and biological data registries. A scorer-validation study re-scored ${v.subjects.length} stratified subjects three times with the same model and twice with a second vendor's model (OpenAI gpt-5.4). Ratings are criterion-referenced judgements of the supplied evidence, not probabilities; no repository code was executed.</p>`,
       `<p>Files: the report PDF, and a records archive containing per-subject result files (all evidence items, resolved identifiers, dimension ratings and scorer text, plus the SHA-256 of each evaluation input), the assessment table in CSV and JSON, the scorer-validation results, and one RDF/Turtle assessment graph per subject. Publication full texts are not redistributed. The evaluation code is available at ${SOURCE_REPO} (commit ${commit}).</p>`,
       `<p>Licence: the report and the records are released under CC BY 4.0. Short quoted spans from evaluated publications and repositories appear in the records as evidence and remain the property of their authors. The evaluation software is separately licensed under MIT in the linked repository. The ratings, summaries and recommendations were generated with AI assistance (Anthropic Claude).</p>`,
@@ -139,7 +141,14 @@ async function main() {
   printVerdict(v);
   if (!passesDraftGate(v)) throw new Error("Opus gate found HIGH issues; draft not created.");
 
-  const { id, bucketUrl } = await client.createDraft();
+  let id: number, bucketUrl: string;
+  if (production && !args.includes("--fresh")) {
+    const parent = await client.resolveLatestDeposition(CANONICAL_PRODUCTION_RECORD);
+    ({ id, bucketUrl } = await client.newVersionDraft(parent));
+    console.log(`New-version draft under the concept of record ${parent}`);
+  } else {
+    ({ id, bucketUrl } = await client.createDraft());
+  }
   await client.uploadFile(bucketUrl, PDF_FILENAME, pdf);
   await client.uploadFile(bucketUrl, ZIP_FILENAME, zip);
   await client.updateMetadata(id, metadata);

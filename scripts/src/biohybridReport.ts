@@ -21,6 +21,7 @@ import type { PipelineResult } from "@workspace/eval-core";
 import { BIOHYBRID_CONFIG, BIOHYBRID_RUBRIC_VERSION, CONTENT_KEY, REPRO_KEYS } from "./biohybrid/config.js";
 import { CORPUS, DIRECTORY_CHECKED_AT, DIRECTORY_URL, PINNED_ON, type Subject } from "./biohybrid/corpus.js";
 import type { InputMeta } from "./biohybridEval.js";
+import { ratingsChart, dimensionHeatmap, crossModelScatter, type ChartRow } from "./biohybrid/charts.js";
 import type { ValidationFile } from "./biohybridValidate.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -30,7 +31,7 @@ const REC_DIR = path.join(ROOT, "scripts/biohybrideval");
 const VALIDATION_FILE = path.join(ROOT, "scripts/biohybrideval/biohybrideval-validation.json");
 const PDF_OUT = path.join(ROOT, "generated-artifacts/biohybrideval/BioHybridEval-Report.pdf");
 const REPORT_DATE = "2026-12-12";
-const REPORT_EDITION = "0.1.0";
+const REPORT_EDITION = "0.1.1";
 const NS = "https://w3id.org/biohybrideval/";
 const PK = "https://w3id.org/probknow/ontology/";
 
@@ -305,6 +306,16 @@ function buildPdf(rows: Row[], v: ValidationFile): Promise<void> {
   table(doc, head, B.map(toRow), [16, 150, 30, 30, 36, 26, 26, 28, 30, 26, 26], 7.8);
   p(doc, "Rep = Reproducibility (dims 1-6 renormalized); Func = function quantification & validation rigor; Mat = material & data disclosure; Res = resolvability; Code = code & design-file availability; Trace = traceability; Spec = construct/model specification; Pkg = reproducibility package. All values are 0-100 ratings.", { size: 8.8, color: MUTED, italic: true });
 
+  const chartRow = (r: Row): ChartRow => ({ label: r.s.repo, group: r.group, overall: r.overall, rep: r.rep, func: r.func, dims: BIOHYBRID_CONFIG.dimensions.map((d) => r.dims[d.key]) });
+  ensure(doc, 360);
+  ratingsChart(doc, MARGIN, W(doc), [
+    { title: `Group A: publication full text available (${A.length})`, rows: A.map(chartRow) },
+    { title: `Group B: repository evidence only (${B.length})`, rows: B.map(chartRow) },
+  ], "Figure 1. Ratings by subject.", "Each row is one pinned repository, ranked within its group by overall rating (bar). The circle marks the reproducibility rating (dimensions 1-6 renormalized) and the diamond the function rating (dimension 7). Where the diamond sits in the shaded band, the repository makes no quantified functional claim of its own, so its overall rating is driven by the reproducibility dimensions.");
+  ensure(doc, 330);
+  dimensionHeatmap(doc, MARGIN, W(doc), [...A, ...B].map(chartRow), BIOHYBRID_CONFIG.dimensions.map((d) => DIM_SHORT[d.key]),
+    "Figure 2. Dimension ratings by subject.", "Rows follow Figure 1 (Group A above the rule, Group B below; the coloured tab marks the group). Darker cells are higher ratings. Columns: Mat = material & data disclosure, Res = resolvability, Code = code & design-file availability, Trace = traceability, Spec = construct/model specification, Pkg = reproducibility package, Func = function quantification & validation rigor.");
+
   const dimMeans = BIOHYBRID_CONFIG.dimensions.map((d) => ({ d, a: mean(A.map((r) => r.dims[d.key])), b: mean(B.map((r) => r.dims[d.key])) }));
   h2(doc, "Dimension means by group");
   table(doc, ["Dimension", "Group A mean", "Group B mean", "All"],
@@ -329,6 +340,11 @@ function buildPdf(rows: Row[], v: ValidationFile): Promise<void> {
   table(doc, ["Subject (repository)", "Group", "Canonical", `${v.primaryModel} mean (SD)`, `${v.crossModel} mean (SD)`, "Diff"],
     v.subjects.map((x) => { const o = x.stats.overall; return [x.repo, x.group, f1(x.canonical.overall), `${f1(o.primary.mean)} (${o.primary.sd.toFixed(1)})`, `${f1(o.cross.mean)} (${o.cross.sd.toFixed(1)})`, (o.crossDelta > 0 ? "+" : "") + f1(o.crossDelta)]; }),
     [170, 38, 50, 80, 80, 40], 8.2);
+  ensure(doc, 320);
+  crossModelScatter(doc, MARGIN, W(doc),
+    v.subjects.map((x) => ({ label: x.repo.split("/")[1].replace(/-Characterization-Framework|Reconfiguration/, ""), group: x.group as "A" | "B", px: x.stats.overall.primary.mean, py: x.stats.overall.cross.mean })),
+    `${v.primaryModel}: mean overall (${v.primaryRuns} runs)`, `${v.crossModel}: mean overall (${v.crossRuns} runs)`,
+    "Figure 3. Overall rating under two scoring models.", `Each point is one validated subject. All points lie above the dashed line of equal ratings: ${v.crossModel} rated every subject higher, but the order of subjects is largely preserved. Absolute levels are therefore specific to the scoring model; rankings are the more robust result.`);
   const dimSorted = BIOHYBRID_CONFIG.dimensions.map((d) => ({ d, a: ag[d.key] })).sort((x, y) => y.a.meanTestRetestSD - x.a.meanTestRetestSD);
   const crossSorted = BIOHYBRID_CONFIG.dimensions.map((d) => ({ d, a: ag[d.key] })).sort((x, y) => y.a.meanAbsCrossDelta - x.a.meanAbsCrossDelta);
   const primOrder = [...v.subjects].sort((a, b) => b.stats.overall.primary.mean - a.stats.overall.primary.mean).map((x) => x.slug);
