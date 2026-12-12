@@ -1,0 +1,199 @@
+{
+  "subject": {
+    "slug": "cmu-borg-buccal-mass",
+    "repo": "CMU-BORG/BuccalMassReconfiguration",
+    "commit": "da5328de2e3177ebbb347bbd9debd758c1f9c65f",
+    "lab": "Biohybrid and Organic Robotics Group (CMU)",
+    "researchers": [
+      "Victoria Webster-Wood"
+    ],
+    "textSource": "pmc",
+    "paperTitle": "Context-dependent mechanical reconfiguration is necessary for multifunctional behavior in an intrinsically confined hydrostat",
+    "paperDoi": "10.1016/j.isci.2026.117033",
+    "pmcId": "13487284",
+    "linkBasis": "README names the paper by title; published version found in Europe PMC."
+  },
+  "input": {
+    "slug": "cmu-borg-buccal-mass",
+    "sha256": "060773d81c434fc906c914b75161f149e07c0abed713e6294957dcecb8957cc5",
+    "chars": 50000,
+    "paperChars": 90653,
+    "repoFiles": 92,
+    "textSourceUsed": "pmc",
+    "builtAt": "2026-12-12T14:33:54.923Z"
+  },
+  "inputSha256": "060773d81c434fc906c914b75161f149e07c0abed713e6294957dcecb8957cc5",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T14:50:43.674Z",
+  "seconds": 75,
+  "scores": {
+    "overallScore": 70,
+    "dimensionScores": {
+      "materialDataScore": 52,
+      "resolvabilityScore": 78,
+      "codeDesignScore": 61,
+      "traceabilityScore": 82,
+      "constructSpecScore": 68,
+      "reproPackageScore": 72,
+      "performanceRigorScore": 74
+    },
+    "summary": "This repository provides a well-documented computational study of Aplysia buccal mass biomechanics, with a single-entry-point MATLAB script (ComputationalExperiments.m) that reproducibly regenerates all paper figures from pre-computed or re-runnable data, archived on Zenodo (DOI 10.5281/zenodo.21037627). The primary reproducibility gaps are the absence of the raw MRI video data (kinematic analysis input), no software license file, no dependency manifest, and no CI/tests—and the quasistatic model's optimizer/solver settings are not reported. Model validation is quantitatively grounded (sub-5% ROM translation error for biting and rejection, hinge RMSE 3.86 mN) with sensitivity analyses, but N per animal condition and cross-animal variability are not reported, limiting statistical rigor.",
+    "dataSourcesFound": 5,
+    "datasetsFound": 4,
+    "citationsFound": 12,
+    "findings": "- Single reproducible entry-point script ComputationalExperiments.m regenerates all paper figures with Boolean flags for recalibration/resimulation (lines 27–29)\n- Source code archived on Zenodo with resolvable DOI 10.5281/zenodo.21037627 (confirmed via DataCite)\n- Pre-computed parameter sweep data (ParameterSweeps.mat) and calibrated anatomy (CalibrationBuccalMassAnatomy.mat) shipped directly in the repository\n- Digitized anatomical data from Neustadter et al. 2004 and Rogers et al. 2024 included with original WebPlotDigitizer .tar and .csv files\n- MATLAB r2024a toolchain version explicitly stated in both README and script documentation\n- Model calibration traceable to published ex vivo data (Sutton et al. 2004 hinge force-displacement; Yu et al. 2006 I2 length-tension)\n- Quantitative validation reported: biting translation error 3.8% ROM, rejection 4.6% ROM; biting rotation error 0.76% ROM, rejection 11.2% ROM; hinge RMSE 3.86 mN\n- Sensitivity analyses over aspect ratio and lateral groove stretch parameter space documented and data included (Figs. 3, S6, S7)\n- README provides clear directory structure mapping each data file and script to its role\n- Repository pinned at a specific commit (da5328de) and README timestamps code/data last update (4/1/2026)",
+    "gaps": "- Raw MRI video recordings used for kinematic digitization are not deposited in the repository or any cited archive; no accession number or data availability statement for these videos is provided\n- No software license file detected in the repository (GitHub API confirms: license: none detected), making reuse and redistribution legally ambiguous\n- No dependency manifest (requirements file, toolbox list, or MATLAB project file) pinning exact toolbox versions beyond the MATLAB release number\n- No CI pipeline or automated tests; correctness of ComputationalExperiments.m output cannot be verified without manual execution\n- Quasistatic model optimizer/solver settings (convergence tolerances, iteration limits, random seeds if any) are not reported in the paper or README\n- Cross-animal statistical variability (N per condition, confidence intervals) for kinematic measurements and required I2 activation levels (~15% biting, ~90% rejection) is not reported\n- Rejection rotation error of 11.2% ROM is notably higher than other validation metrics and is not discussed with uncertainty bounds\n- No GitHub release tags or versioned release; Zenodo archive is the sole versioned snapshot\n- [Critic] No license file is present in the repository, meaning downstream users have no explicit legal right to reuse, modify, or redistribute the code, despite the paper's reproducibility claims.\n- [Critic] No dependency manifest (e.g., MATLAB toolbox list or requirements file) is present at the repository root, so it is unverifiable from the repository alone which MATLAB toolboxes are required beyond the base r2024a installation.\n- [Critic] The repository has no CI/automated testing infrastructure, so there is no independent continuous verification that ComputationalExperiments.m executes successfully on the deposited data files.",
+    "recommendations": "- Deposit MRI video data (or representative clips) to a public repository (e.g., Dryad, Zenodo, or OSF) and provide an accession DOI in the README and paper data availability statement\n- Add an open-source license file (e.g., MIT or BSD-3) to the repository root to clarify reuse terms\n- Create a MATLAB project file or a plain-text dependency list specifying required toolboxes (e.g., Optimization Toolbox, Statistics Toolbox) and their versions\n- Report optimizer convergence criteria and any solver settings used in ComputationalExperiments.m within the Methods or a supplemental table\n- Report per-animal N, mean ± SD (or bootstrapped CI) for kinematic measurements and model-inferred activation levels to support the biological interpretations\n- Add a brief GitHub Actions CI workflow that at minimum checks that ComputationalExperiments.m runs to completion without errors on a headless MATLAB environment\n- Create a tagged GitHub release corresponding to the Zenodo archive commit to make version cross-referencing unambiguous\n- Discuss and contextualize the 11.2% ROM rejection rotation discrepancy explicitly, with sensitivity or error-budget analysis"
+  },
+  "accessions": [
+    {
+      "identifier": "10.5281/zenodo.21037627",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Repository for \"Context-dependent mechanical reconfiguration is necessary for multifunctional behavior in an intrinsically confined hydrostat\"",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Resolved via DataCite (Zenodo)"
+      ],
+      "apiUrl": "https://doi.org/10.5281/zenodo.21037627"
+    },
+    {
+      "identifier": "10.1016/j.isci.2026.117033",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Context-dependent mechanical reconfiguration is necessary for multifunctional behavior in an intrinsically confined hydrostat",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [],
+      "apiUrl": "https://doi.org/10.1016/j.isci.2026.117033"
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "All results from the paper can be reproduced by running the MATLAB (r2024a) script titled 'ComputationalExperiments.m' in the root folder.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "All results from the paper can be reproduced by running the MatLab (r2024a) script titled \"ComputationalExperiments.m\" in the root folder.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Archived source code is deposited on Zenodo with DOI 10.5281/zenodo.21037627.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Archived source code is available through Zenodo: DOI 10.5281/zenodo.21037627",
+      "identifier": "10.5281/zenodo.21037627",
+      "confidence": "high"
+    },
+    {
+      "claim": "The main analysis script ComputationalExperiments.m includes Boolean flags on lines 27–29 to control saving data, rerunning model calibration, and rerunning simulations.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "If you would like to rerun the model calibration or simulations, there are Boolean flags on lines 28 and 29 that you can set. Additionally, if you would like to save the new data, set the flag on line 27.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Pre-computed parameter sweep data are stored in ParameterSweeps.mat and used to generate sensitivity plots (Fig. 3) and contour plots (Figs. S6 and S7).",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "This data file contains all of the data generated during the shape change analysis and were used to generate the sensitivity plots (Fig. 3) and the contour plots (Fig. S6 and S7).",
+      "confidence": "high"
+    },
+    {
+      "claim": "MRI video recordings of Aplysia biting and rejection behaviors were used for kinematic analysis, but no repository or accession for the raw MRI video data is provided.",
+      "evidenceType": "missing",
+      "section": "Paper: Results",
+      "span": "we produced a new analysis of in vivo midsagittal magnetic resonance imaging (MRI) recordings of biting and rejection behaviors.",
+      "issue": "Raw MRI video data are referenced and analyzed but no deposit location (Zenodo, Dryad, Figshare, etc.) or accession ID is given in the paper or README for the original video files.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The model uses the I2 muscle length-tension relationship from Yu et al. 2006 (reference 13), scaled by a normalized activation level, as the kinetic component.",
+      "evidenceType": "positive",
+      "section": "Paper: Results",
+      "span": "The tension in the I2 is modeled using the length-tension relationship reported in Yu et al. scaled by a normalized activation level.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The hinge beam model was calibrated to ex vivo force-displacement data from Sutton et al. 2004 (reference 15), achieving a root-mean-squared error of 3.86 mN across behaviorally relevant displacements against an expected force of ~100 mN at peak protraction.",
+      "evidenceType": "positive",
+      "section": "Paper: Results",
+      "span": "The beam model of the hinge well approximated ex vivo force-displacement responses (root mean-squared error of 3.86 mN across all behaviorally relevant displacements compared to expected force ∼100 mN at peak protraction)",
+      "confidence": "high"
+    },
+    {
+      "claim": "The buccal mass anatomy used in the model is stored in CalibrationBuccalMassAnatomy.mat, rescaled from Neustadter et al. 2007 to match animal masses from Sutton et al. 2004.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "The anatomy is a rescaled version of the model anatomy that was fit the midsagittal view of the buccal mass presented in Neustadter et al. 2007. The rescaling was done to best match the mass of the animals used in the hinge biomechanical study presented in Sutton et al. 2004.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Digitized anatomical data from Neustadter et al. 2004 midsagittal view and Rogers et al. 2024 scaling data were digitized using WebPlotDigitizer and are included in the repository.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Sub-folder: Rogers2024_ScalingData: This folder contains the data (digitized using WebPlotDigitizer) from the Rogers et al. 2024 paper... All .tar files are WebPlotDigitizer files that can be opened in WebPlotDigitizer to view the digitization. All .csv files are the corresponding digitized data.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The model was validated against peak protraction configurations from MRI data for both biting and rejection; biting peak translation error was 3.8% of ROM and rejection was 4.6% ROM; biting rotation error was 0.76% ROM and rejection rotation error was 11.2% ROM.",
+      "evidenceType": "positive",
+      "section": "Paper: Results",
+      "span": "biting, model peak translation of 0.051 BML, error of 3.8% of the animal's behavioral ROM; rejection, model peak translation of 0.070 BML, error of 4.6% ROM. The model approximates the rotation at peak protraction for biting well (level of rotation, 72.6°; error of 0.76% ROM), but underestimates the rotation in rejection (level of rotation, 64.7°; error of 11.2% ROM).",
+      "confidence": "high"
+    },
+    {
+      "claim": "The model is quasistatic; no numerical integrator time-step, random seed, or optimizer settings are reported for the computational experiments.",
+      "evidenceType": "missing",
+      "section": "Paper: Results",
+      "span": "a quasistatic midsagittal biomechanical model of the buccal mass",
+      "issue": "Because the model is quasistatic and analytical/algebraic, numerical integrator time-step and random seed are not applicable; however, no optimizer settings or convergence tolerances for the parameter sweep or calibration routines are reported in the paper or README.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The required I2 activation to achieve biting peak protraction configuration was approximately 15%, while rejection required approximately 90%; no statistical N or variability across individual animals is reported for these values.",
+      "evidenceType": "partial",
+      "section": "Paper: Results",
+      "span": "the biting configuration in the model could be achieved for a lower activation of the I2 muscle (A_I2 ≈ 15%) than was required for rejection (A_I2 ≈ 90%)",
+      "issue": "Values are reported as single model outputs without confidence intervals, number of animals N, or statistical tests comparing to animal electrophysiology data.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The species used is Aplysia californica; no cell lines, passage numbers, culture protocols, or construct counts are reported because the study uses in vivo MRI and ex vivo biomechanical data from prior publications rather than newly fabricated biological constructs.",
+      "evidenceType": "missing",
+      "section": "Paper: Introduction / Results",
+      "span": "The sea hare, Aplysia californica, and its muscular hydrostat feeding system, called the buccal mass, is an established model system",
+      "issue": "Animal source, number of individual animals used in MRI recordings, and number of ex vivo hinge preparations are not disclosed in this paper; they are deferred to Neustadter et al. and Sutton et al. with no summary counts provided here.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The MATLAB toolchain version required is r2024a, as stated in both the README and implied by the script documentation.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "This script can be run in MatLab (r2024a).",
+      "confidence": "high"
+    },
+    {
+      "claim": "Archived source code is deposited on Zenodo with DOI 10.5281/zenodo.21037627.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The DOI resolves to a public record, but the GitHub repository signals show 0 published releases and 0 tags, and no Zenodo archive is detectable via the GitHub API. The Zenodo deposit therefore cannot be confirmed to match the current repository state at the audited commit (da5328de). The paper's claim of a single archived snapshot may not capture the version actually described in the manuscript.",
+      "confidence": "low"
+    },
+    {
+      "claim": "The model was validated against peak protraction configurations from MRI data for both biting and rejection; biting peak translation error was 3.8% of ROM and rejection was 4.6% ROM; biting rotation error was 0.76% ROM and rejection rotation error was 11.2% ROM.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The rejection rotation error of 11.2% ROM is acknowledged within the same span as an underestimate. The claim frames all four metrics together as 'validation,' but an 11.2% ROM rotation error for rejection is substantially larger than the other three errors and arguably represents a meaningful discrepancy rather than successful validation for that degree of freedom. Presenting all four values under a single 'validated' label is mild overclaiming relative to the evidence.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/CMU-BORG/BuccalMassReconfiguration/tree/da5328de2e3177ebbb347bbd9debd758c1f9c65f"
+}

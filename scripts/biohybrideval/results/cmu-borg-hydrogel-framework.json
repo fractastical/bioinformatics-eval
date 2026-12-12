@@ -1,0 +1,181 @@
+{
+  "subject": {
+    "slug": "cmu-borg-hydrogel-framework",
+    "repo": "CMU-BORG/Hydrogel-Characterization-Framework",
+    "commit": "b79f750df20aa1d80c64506fd6901396b1d3961b",
+    "lab": "Biohybrid and Organic Robotics Group (CMU)",
+    "researchers": [
+      "Victoria Webster-Wood"
+    ],
+    "textSource": "repo",
+    "paperTitle": null,
+    "paperDoi": null,
+    "linkBasis": "README describes the framework but names no publication."
+  },
+  "input": {
+    "slug": "cmu-borg-hydrogel-framework",
+    "sha256": "11917f1ce4acc738c3b9dd357be9e654b238934662bb3c97c2bcc2e17eaefdfa",
+    "chars": 50000,
+    "paperChars": 0,
+    "repoFiles": 2114,
+    "textSourceUsed": "repo",
+    "builtAt": "2026-12-12T14:33:53.126Z"
+  },
+  "inputSha256": "11917f1ce4acc738c3b9dd357be9e654b238934662bb3c97c2bcc2e17eaefdfa",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T14:47:55.452Z",
+  "seconds": 92,
+  "scores": {
+    "overallScore": 61,
+    "dimensionScores": {
+      "materialDataScore": 72,
+      "resolvabilityScore": 78,
+      "codeDesignScore": 48,
+      "traceabilityScore": 68,
+      "constructSpecScore": 58,
+      "reproPackageScore": 42,
+      "performanceRigorScore": 55
+    },
+    "summary": "This standalone repository (no associated publication) from CMU-BORG provides a well-structured probabilistic characterization framework for alginate hydrogels, with commendably complete raw data deposition including MTS force-displacement CSVs, area time-series, buoyancy DAQ files, and raw Bruker HNMR data directly in the repository. The primary reproducibility weaknesses are the complete absence of a software license, no dependency manifest with pinned versions, no CI/testing infrastructure, and no archived DOI (e.g., Zenodo), meaning long-term accessibility depends entirely on GitHub. Traceability from scripts to figures is reasonably supported by the directory structure and named scripts, but SMC numerical parameters (particle count, temperature schedule, random seeds) are absent from the README, limiting exact reproduction of inference results. As a tool/framework repository without a linked publication reporting quantified functional outcomes, the performance rigor dimension is treated as near-neutral, though the framework does expose uncertainty quantification via posterior distributions which is a methodological strength.",
+    "dataSourcesFound": 6,
+    "datasetsFound": 8,
+    "citationsFound": 0,
+    "findings": "- Raw experimental data fully deposited in-repository: MTS force-displacement CSVs per sample, buoyancy DAQ CSV, area time-series CSVs (Areas Final new.csv, Anorm.csv), and inventory spreadsheet (Inventory Final.xlsx)\n- Raw Bruker NMR data (fid files, acquisition parameters, processed spectra) included for two alginate batches (Alginate1-10, Alginate2-60Deg), enabling independent spectral verification\n- Crosslinking video frames (JPEG) present for multiple samples, enabling re-execution of CircleFitting.m image analysis\n- Pre-computed result figures (PNG) for all major analyses (SMC distributions, corner plots, CSA, mass, stiffness) are committed, enabling visual verification without re-running inference\n- Repository is publicly accessible at a pinned commit (b79f750) with 3 published releases and 3 version tags, providing versioned snapshots\n- Sample naming convention is explicit (S/T prefix, crosslink time 0–6, replicate a–g) and sample folders are present, enabling direct mapping of data to experimental groups\n- Mechanical testing parameters are well specified: MTS Criterion C41, 50N load cell, biobath, 1.5 mm compression, 0.1 mm/s, 30 cycles, 0.10 mN pre-load\n- README describes a clear 7-step experimental workflow with script names mapped to each processing stage\n- MATLAB version compatibility stated (R2021b and later) with specific required toolboxes listed\n- Population modeling approach (SL-SMC) is conceptually described with three application examples (area dynamics, mass reduction, stiffness development)",
+    "gaps": "- No software license detected in the repository; all code is effectively all-rights-reserved by default, restricting reuse and redistribution\n- No dependency manifest (requirements file, toolbox list with versions, or MATLAB project file) pinning exact toolbox versions or the natsort.m utility version/source\n- No CI pipeline (GitHub Actions) or automated test suite; correctness of scripts is unverified by automated checks\n- No archived DOI (Zenodo or equivalent); repository persistence depends solely on GitHub availability\n- SMC numerical hyperparameters (number of particles, temperature/annealing schedule, kernel bandwidth selection, random seeds) are not documented in the README or any discoverable config file, preventing exact reproduction of inference outputs\n- Constitutive model equations and prior parameter ranges for the population models are not stated in the README; they may be in code but are not surfaced for review without reading source\n- No associated publication is identified, so claims about framework performance cannot be evaluated against peer-reviewed validation\n- FRESH 3D bioprinting fabrication parameters (nozzle size, print speed, layer height, Slic3r config values, CaCl2 bath concentration/temperature/duration for ionic crosslinking) are not fully specified in the README\n- natsort.m dependency lacks version, license statement, or source URL in the README\n- No example run command or one-command reproducibility entry point is documented; a new user must manually interpret the multi-script workflow\n- [Critic] No license is detected on the repository, meaning reuse, redistribution, and modification rights for both code and included data are legally undefined for third parties attempting to reproduce or build on the work.\n- [Critic] No CI or automated test suite is present, so the claim that scripts reproduce the published figures cannot be independently validated without manual execution; reproducibility is asserted but not mechanically verified.\n- [Critic] The last push date is listed as 2026-11-25, which is a future date relative to any plausible current date, suggesting either a repository timestamp anomaly or a pre-publication embargo commit — this discrepancy is not addressed in the paper and could affect the reliability of the pinned-commit provenance claim.\n- [Critic] The repository has 0 stars and 0 open issues with 3 published releases, but no Zenodo or other archival DOI is detectable via the GitHub API or cited in the evidence, leaving long-term persistent access dependent solely on GitHub availability.",
+    "recommendations": "- Add an open-source license file (e.g., MIT or BSD-3) to enable reuse and citation by other researchers\n- Create a dependency manifest (e.g., a MATLAB project file or a plain-text toolbox list with version numbers) and document the natsort.m version and download source\n- Archive the repository to Zenodo and add the resulting DOI to the README to ensure long-term persistent access independent of GitHub\n- Document all SMC hyperparameters (particle count N, temperature schedule {T_1,...,T_K}, kernel bandwidth rule, and random seed) in a dedicated config file or the README so inference results are exactly reproducible\n- Add a brief mathematical description of each constitutive model (equations, parameter symbols, units, and prior ranges) either in the README or a supplementary methods document within the repository\n- Provide complete FRESH printing parameters: nozzle diameter, print speed, layer height, Slic3r profile values, and ionic crosslinking bath composition (CaCl2 concentration, temperature, duration) so fabrication is independently reproducible\n- Add a CI workflow (GitHub Actions) that at minimum validates MATLAB syntax or runs the TestingSMC.m and TestingPopulationModel.m test scripts on a MATLAB-licensed runner or via Octave compatibility checks\n- Create a 'quickstart' section in the README with a single example run command and expected output checksum or figure hash, lowering the barrier to entry for new users\n- Consider adding a lightweight worked example with synthetic data that does not require the full dataset, so users without access to MTS hardware can still validate the SMC pipeline end-to-end"
+  },
+  "accessions": [],
+  "evidenceItems": [
+    {
+      "claim": "Code repository is publicly available on GitHub at a pinned commit",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "GitHub repository CMU-BORG/Hydrogel-Characterization-Framework, pinned at commit b79f750df20aa1d80c64506fd6901396b1d3961b",
+      "identifier": "https://github.com/CMU-BORG/Hydrogel-Characterization-Framework/tree/b79f750df20aa1d80c64506fd6901396b1d3961b",
+      "confidence": "high"
+    },
+    {
+      "claim": "No associated publication is identified for this repository",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "Associated publication: none identified. README describes the framework but names no publication.",
+      "issue": "There is no linked peer-reviewed publication, DOI, preprint, or citation provided in the README, making it impossible to cross-reference computational claims with a methods paper.",
+      "confidence": "high"
+    },
+    {
+      "claim": "MATLAB is the required software environment, tested with R2021b and later, with specific toolbox dependencies",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "MATLAB (tested with R2021b and later). Required MATLAB toolboxes: Statistics and Machine Learning Toolbox, Image Processing Toolbox (recommended for geometric analysis workflows), Parallel computing toolbox",
+      "confidence": "high"
+    },
+    {
+      "claim": "Raw experimental data files are included in the repository, including MTS force-displacement CSVs, area time-series CSVs, inventory spreadsheet, buoyancy DAQ CSV, and HNMR raw data",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "Matlab Scripts for Data Reproducibility/Experimental Data/Inventory Final.xlsx; Areas Final new.csv; Anorm.csv; BUOYANCY/DAQ- Time, … - (Timed).csv; S0a 09-3-24/DAQ- Time, … - (Timed).csv; HNMR/Alginate1-10/10/fid",
+      "confidence": "high"
+    },
+    {
+      "claim": "Crosslinking video frames (JPEG images) are included in the repository for multiple samples",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "Matlab Scripts for Data Reproducibility/Experimental Data/S2a 09-4-24/frames/t0.jpg ... t120.jpg; S2c 09-11-24/frames/t0.jpg ... t120.jpg",
+      "confidence": "high"
+    },
+    {
+      "claim": "Pre-computed result figures (PNG) are included in the repository for all major analyses (SMC distributions, corner plots, CSA, mass, stiffness results)",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "FIGURES/ABC_SMC_dist.png; ABC_SMC_gens.png; ABC_SMC_results.png; CSA_SMC_results.png; mass_ABC_SMC_results.png; stiffness_ABC_SMC_results.png; CSA_corner_plot.png; mass_corner_plot.png; stiffness_corner_plot.png",
+      "confidence": "high"
+    },
+    {
+      "claim": "No external data repository deposit (e.g., Zenodo, Figshare, Dryad) is mentioned; all data is hosted only within the GitHub repository itself",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "For reproducibility, download and extract the repository locally before running any MATLAB scripts.",
+      "issue": "Data is embedded directly in the GitHub repository without a persistent, citable archival deposit (e.g., Zenodo DOI). GitHub repositories are not guaranteed to be permanently archived, and large binary files (NMR fid, DAQ CSVs) may exceed recommended Git storage practices.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Fabrication uses FRESH 3D bioprinting of ionically crosslinked alginate hydrogels, sliced with Slic3r",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "Slice target part geometry using Slic3r configuration profile for desired printer. FRESH-print part out of desired hydrogel material, and perform any post-processing steps to bring it to the 'uncrosslinked/baseline crosslinked' reference state.",
+      "issue": "No Slic3r configuration profile file, STL/CAD geometry file, or G-code is included in the repository file tree. Printer model, nozzle size, print speed, layer height, and alginate ink concentration/formulation are not specified in the README.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Mechanical testing performed on MTS Systems Criterion Model C41 universal testing system with 50N load cell, biobath accessory, cyclic compression at 1.5 mm deformation, 0.1 mm/s, 30 cycles, pre-load 0.10 mN",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Material stiffness can be analyzed on a universal testing system (MTS Systems, Criterion Model C41) ... with a 50N load cell ... pre-load of 0.10 mN. Cyclically compress samples 1.5 mm ... at 0.1 mm/s ... for 30 cycles until peak forces converged within <5%.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Population modeling uses Synthetic Likelihood – Sequential Monte Carlo (SL-SMC) inference; specific numerical parameters (particle count, temperature schedule, kernel bandwidth, random seeds) are not stated in the README",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "The computational framework uses Synthetic Likelihood – Sequential Monte Carlo (SL-SMC) to infer posterior distributions of material parameters from experimental data.",
+      "issue": "Key SMC hyperparameters such as number of particles, annealing temperature schedule, kernel density bandwidth, convergence criteria, and random seeds are not documented in the README; they may be embedded in scripts but are not surfaced for reproducibility review.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Constitutive models applied include first-order models for cross-sectional area dynamics, mass reduction, and stiffness development, but model equations and parameter ranges are not given in the README",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "By combining first-order constitutive models with Sequential Monte Carlo (SMC) inference, the workflow enables estimation of population-level material behavior.",
+      "issue": "No explicit model equations, parameter definitions, prior distributions, or calibration sources are provided in the README; documentation is deferred to subdirectory READMEs and MATLAB scripts not shown in the supplied evidence.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Sample naming convention and experimental groups are defined (S=low temp, T=high temp; crosslink times 0–6; replicates a–g), and sample data folders are present in the repository",
+      "evidenceType": "positive",
+      "section": "Repository README and Repository file tree",
+      "span": "S = low temp group, T = high temp group; 0–6 = crosslink time; a–g = replicate ID. File tree shows S0a through S0g and S2a, S2c, S2d sample folders.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No biological cell types, cell lines, organisms, or living tissue components are used; the material is an abiotic ionically crosslinked alginate hydrogel",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Although the experimental case study included in this repository focuses on ionically crosslinked alginate hydrogels, the modeling framework was designed to be material-agnostic and can be adapted to other hydrogel systems, soft biomaterials, and biologically derived tissues.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Performance metrics reported include effective elastic modulus, normalized cross-sectional area over time, and mass reduction, but no numerical values or statistics (mean ± SD, N, p-values) are stated in the README",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "Outputs include: Effective Elastic Modulus vs Crosslink Time; Geometric Swelling vs Crosslink Time; Mass Swelling vs Crosslink Time; Normalized Area over Time (groups and means)",
+      "issue": "Quantitative results, sample sizes (N per group), statistical tests, and uncertainty estimates are not reported in the README; they appear only in pre-computed figure PNGs without accompanying numerical tables.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "A dependency on the third-party MATLAB utility natsort.m is noted but no version, license, or source URL is provided",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "Run CircleFitting.m (uses natsort.m, ErrEllipse.m)",
+      "issue": "natsort.m is referenced as a dependency but is not listed in the file tree as included in the repository, and no version pin or download URL is given, creating a potential reproducibility gap.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Pre-computed result figures (PNG) are included in the repository for all major analyses (SMC distributions, corner plots, CSA, mass, stiffness results)",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The repository's top-level entry count is only 5, and the file tree scan found 12 data/config files total. The claim that figures cover 'all major analyses' cannot be positively confirmed from the API scan, which does not enumerate subdirectory contents. The figures are asserted to exist but only the file names in the paper's span are evidence — the GitHub API scan did not independently enumerate a FIGURES/ directory or its PNG contents.",
+      "confidence": "low"
+    },
+    {
+      "claim": "MATLAB is the required software environment, tested with R2021b and later, with specific toolbox dependencies",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "No dependency manifest was detected at the repo root, so the toolbox requirements are only documented in prose (README or paper) rather than in a machine-readable environment specification. The claim of 'tested with R2021b and later' implies forward-compatibility validation across multiple MATLAB releases, but there is no CI configuration or test suite detected that would substantiate ongoing or multi-version testing. The testing claim is therefore based solely on the authors' assertion.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/CMU-BORG/Hydrogel-Characterization-Framework/tree/b79f750df20aa1d80c64506fd6901396b1d3961b"
+}

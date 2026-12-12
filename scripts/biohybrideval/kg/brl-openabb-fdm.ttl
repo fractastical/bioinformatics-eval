@@ -1,0 +1,88 @@
+@prefix pk: <https://w3id.org/probknow/ontology/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/biohybrideval/claim/brl-openabb-fdm> a pk:Claim ;
+  rdfs:label "bristolroboticslab/OpenABB-FDM at 97fa80a469 is a reproducible, quantitatively validated biohybrid research artifact" ;
+  pk:context "https://github.com/bristolroboticslab/OpenABB-FDM/tree/97fa80a4690a9b7d9fd83ab0fcc891a16cf0646e" ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/materialDataScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/resolvabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/codeDesignScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/traceabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/constructSpecScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/reproPackageScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/performanceRigorScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/overall> .
+
+<https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/materialDataScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/materialDataScore" ;
+  rdfs:label "Biological Material & Data Disclosure" ;
+  pk:hasScore "0.4200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 950ea423cb9e3e32b81dbc714ad5b3cb891bce375a0745982ebe93740e10d16c" ;
+  prov:generatedAtTime "2026-12-12T15:05:52.324Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/resolvabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/resolvabilityScore" ;
+  rdfs:label "Dataset/Design Resolvability" ;
+  pk:hasScore "0.3800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 950ea423cb9e3e32b81dbc714ad5b3cb891bce375a0745982ebe93740e10d16c" ;
+  prov:generatedAtTime "2026-12-12T15:05:52.324Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/codeDesignScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/codeDesignScore" ;
+  rdfs:label "Code, Simulation & Design-File Availability" ;
+  pk:hasScore "0.4800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 950ea423cb9e3e32b81dbc714ad5b3cb891bce375a0745982ebe93740e10d16c" ;
+  prov:generatedAtTime "2026-12-12T15:05:52.324Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/traceabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/traceabilityScore" ;
+  rdfs:label "Protocol/Design-to-Code Traceability" ;
+  pk:hasScore "0.4400"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 950ea423cb9e3e32b81dbc714ad5b3cb891bce375a0745982ebe93740e10d16c" ;
+  prov:generatedAtTime "2026-12-12T15:05:52.324Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/constructSpecScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/constructSpecScore" ;
+  rdfs:label "Construct, Fabrication & Model Spec Clarity" ;
+  pk:hasScore "0.3200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 950ea423cb9e3e32b81dbc714ad5b3cb891bce375a0745982ebe93740e10d16c" ;
+  prov:generatedAtTime "2026-12-12T15:05:52.324Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/reproPackageScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/reproPackageScore" ;
+  rdfs:label "Reproducibility Package Quality" ;
+  pk:hasScore "0.2200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 950ea423cb9e3e32b81dbc714ad5b3cb891bce375a0745982ebe93740e10d16c" ;
+  prov:generatedAtTime "2026-12-12T15:05:52.324Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/performanceRigorScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/performanceRigorScore" ;
+  rdfs:label "Biohybrid Function Quantification & Validation Rigor" ;
+  pk:hasScore "0.5000"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 950ea423cb9e3e32b81dbc714ad5b3cb891bce375a0745982ebe93740e10d16c" ;
+  prov:generatedAtTime "2026-12-12T15:05:52.324Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/brl-openabb-fdm/assessment/overall> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/overall" ;
+  rdfs:label "Weighted overall rating (uncalibrated; not a probability)" ;
+  pk:hasScore "0.4174"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 950ea423cb9e3e32b81dbc714ad5b3cb891bce375a0745982ebe93740e10d16c" ;
+  prov:generatedAtTime "2026-12-12T15:05:52.324Z"^^xsd:dateTime .

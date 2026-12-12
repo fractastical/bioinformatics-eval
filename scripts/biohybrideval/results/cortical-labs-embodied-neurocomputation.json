@@ -1,0 +1,197 @@
+{
+  "subject": {
+    "slug": "cortical-labs-embodied-neurocomputation",
+    "repo": "Cortical-Labs/embodied-neurocomputation",
+    "commit": "6315299ece5e63d827107cf61c1ad63137d550d0",
+    "lab": "Cortical Labs",
+    "researchers": [
+      "Brett Kagan"
+    ],
+    "textSource": "arxiv",
+    "paperTitle": "Embodied Neurocomputation: A Framework for Interfacing Biological Neural Cultures with Scaled Task-Driven Validation",
+    "paperDoi": "10.48550/arXiv.2605.13315",
+    "arxivId": "2605.13315",
+    "linkBasis": "README cites the arXiv DOI."
+  },
+  "input": {
+    "slug": "cortical-labs-embodied-neurocomputation",
+    "sha256": "04793abb0272a1e1893866829d7b81946afe92491d0dea07bebc2b5691d21c80",
+    "chars": 50000,
+    "paperChars": 69828,
+    "repoFiles": 39,
+    "textSourceUsed": "arxiv",
+    "builtAt": "2026-12-12T14:34:04.735Z"
+  },
+  "inputSha256": "04793abb0272a1e1893866829d7b81946afe92491d0dea07bebc2b5691d21c80",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T14:59:31.850Z",
+  "seconds": 97,
+  "scores": {
+    "overallScore": 50,
+    "dimensionScores": {
+      "materialDataScore": 38,
+      "resolvabilityScore": 18,
+      "codeDesignScore": 52,
+      "traceabilityScore": 42,
+      "constructSpecScore": 68,
+      "reproPackageScore": 35,
+      "performanceRigorScore": 72
+    },
+    "summary": "This paper-backed experimental biohybrid study presents a well-described framework and methodology for large-scale neurocomputation parameter optimization across 26 iPSC-derived neural cultures, with source code publicly available in a pinned GitHub commit, a detailed manifest schema, and thorough encoding/feedback parameter specification in the paper. However, the most critical reproducibility gap is that the primary HDF5 dataset—4,000+ hours of recordings across 26 cultures—has no accession ID, download URL, or archive DOI (the README explicitly states 'TBD'), making independent replication of all quantitative results impossible at time of review. Additional gaps include missing DQN benchmark code and hyperparameters, absent XGBoost/SHAP model artifacts, proprietary CL-SDK/CL-API dependencies without pinned versions or open alternatives, and no CI, tests, or container for the code environment.",
+    "dataSourcesFound": 2,
+    "datasetsFound": 1,
+    "citationsFound": 30,
+    "findings": "- Source code for the navigation task (Gymnasium-compatible environment) is publicly available in the GitHub repository pinned at commit 6315299ece5e63d827107cf61c1ad63137d550d0\n- README provides a detailed manifest schema (manifest.csv) with 17 named columns covering trial, device, episode, encoding parameters, and reward fields\n- HDF5 dataset structure is precisely documented (experiment/, media-control/, culture-baseline/ hierarchy with stage and system-chip sub-directories)\n- Cell differentiation protocol is well described: iPSC → NSC → mature neurons at 90+ DIV, confirmed by PROX1, MAP2, FOXG1 immunostaining\n- Full culture breakdown is documented: 26 distinct BNN cultures across four groups (Stage 1 Groups 1–2: 7+9 cortical/hippocampal 1:1; Stage 2 Groups 3–4: 5+5 cortical-only)\n- Encoding parameter search space is explicitly tabulated (Table 1): min freq 2–5 Hz, max freq 40–100 Hz, amplitude 1.0–2.5 µA, pulse width 40–160 µs, tick rate 1–4 Hz, ticks/step 2–8\n- Feedback protocol is precisely specified: reinforcing burst (5×100 Hz, 80 ms) and plasticity-inducing random (p=1/3, 3–25 Hz), duration = 2× preceding interaction period\n- Optuna hyperparameter optimization framework is named and partially reproducible: ~1,296 combinations, Stage 2 = 256 trials × 4 replicates\n- Random seed for in-silico control is documented (seed 42) with environment variable flags specified in README\n- requirements.txt dependency manifest is present in the repository\n- An interactive example notebook (notebooks/example.ipynb) is referenced and apparently present among the 12 top-level entries\n- The arXiv DOI (10.48550/arXiv.2605.13315) resolves correctly via DataCite\n- Repository has a license file and was pushed 3 days before the scoring date, indicating active maintenance\n- Performance quantification uses N=26 cultures, compares biological agents against DQN under matched interaction budget, and identifies 12 consistently learning configurations with statistical comparison",
+    "gaps": "- The entire HDF5 recording dataset (experiment, media-control, culture-baseline) has no accession ID, Zenodo DOI, or download URL—README field reads 'TBD'; all quantitative results are unverifiable without this data\n- DQN silicon benchmark: no code, hyperparameters, architecture specification, or training configuration are provided in the repository or paper body, preventing replication of the key comparative result\n- XGBoost classifier used for SHAP-based parameter importance analysis: no trained model weights, feature encodings, or SHAP output files are deposited\n- CL-SDK, CL-API, and CL1 hardware are proprietary Cortical Labs infrastructure; no version numbers are pinned in requirements.txt or README, and no open-source simulator fully substitutes for the biological interface\n- No CI (GitHub Actions), no test suite, and no Dockerfile or container specification are present, making environment reproducibility dependent on matching undocumented system configurations\n- No tagged release or archived Zenodo snapshot of the code exists (0 releases, 0 tags per GitHub API signals)\n- The file tree provided shows only 2 of 39 files (.gitignore, LICENSE), and while 12 top-level entries exist, it is not confirmed that all scripts, notebooks, and config files referenced in the README (e.g., default.json, human_agent.py) are fully present and functional\n- Media control and culture baseline HDF5 recordings are described structurally but have no separate access path or accession beyond the unreleased main dataset\n- Passage numbers, seeding densities, and MEA electrode layout specifications are not fully reported in the available text excerpt, limiting complete culture protocol reproduction\n- [Critic] The GitHub repository has 0 published releases and 0 tags, so there is no versioned release anchoring the pinned commit to a specific paper submission; readers must manually resolve the raw commit hash with no semantic version label.\n- [Critic] No tests directory or CI workflows are detected in the repository, meaning the correctness of the navigation task implementation cannot be automatically verified against any reference behaviour described in the paper.\n- [Critic] The repository's license is present but listed as 'unrecognized', which may restrict reuse or reproduction of the code by third parties without further clarification from the authors.\n- [Critic] The source-file scan found no machine-detectable accession IDs in data/config files; raw electrophysiology recordings from the 26 BNN cultures do not appear to be deposited or linked in the repository, making independent reanalysis of the biological results not directly possible from the repository alone.",
+    "recommendations": "- Deposit the full HDF5 dataset to a persistent repository (Zenodo, Dryad, or OSF) with a DOI and update the README 'TBD' field immediately; include checksums (MD5/SHA256) per recording file\n- Release DQN benchmark code as a separate script or sub-directory in the repository with pinned hyperparameters (learning rate, replay buffer size, network architecture, epsilon schedule) matching the paper's interaction budget\n- Export and deposit the trained XGBoost model (e.g., as a .json or .pkl) and SHAP summary outputs so parameter importance claims can be independently verified\n- Pin CL-SDK and CL-API versions in requirements.txt (or a pyproject.toml with exact version constraints); provide a Docker or Conda environment file so reviewers without CL1 hardware can at least run the in-silico accelerated-time control path\n- Add a tagged GitHub release (e.g., v1.0.0) and create a Zenodo archive of the code with a DOI; cite both the code DOI and dataset DOI in the paper\n- Add a minimal test suite (pytest) covering the Gymnasium environment step/reset interface and the encoding/decoding functions, plus a GitHub Actions CI workflow to run them on each push\n- Document MEA electrode layout, cell seeding density (cells/cm²), and passage number range in a supplementary methods section or a machine-readable metadata file in the repository\n- Provide a one-command reproduce script (e.g., reproduce.sh or Makefile targets) that runs the in-silico control, loads the manifest, and regenerates key summary statistics from the deposited HDF5 data"
+  },
+  "accessions": [
+    {
+      "identifier": "10.48550/arXiv.2605.13315",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Embodied Neurocomputation: A Framework for Interfacing Biological Neural Cultures with Scaled Task-Driven Validation",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Resolved via DataCite (arXiv)"
+      ],
+      "apiUrl": "https://doi.org/10.48550/arXiv.2605.13315"
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "Source code for the navigation task implementation is available in the GitHub repository pinned at commit 6315299ece5e63d827107cf61c1ad63137d550d0",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "This repository contains the [source code](#source-code) for the implementation used in the study",
+      "identifier": "https://github.com/Cortical-Labs/embodied-neurocomputation/tree/6315299ece5e63d827107cf61c1ad63137d550d0",
+      "confidence": "high"
+    },
+    {
+      "claim": "The dataset of HDF5 recordings from navigation experiments, media controls, and baseline activity assays has no accession ID or download URL; the dataset access field is listed as 'TBD'",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "The dataset can be accessed from:\n```\nTBD\n```",
+      "issue": "No URL, DOI, or accession number is provided for the dataset; it is explicitly marked as 'TBD', making the data inaccessible for reproduction.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The paper states the dataset and experiment code will be released soon but provides no location or accession at time of publication",
+      "evidenceType": "partial",
+      "section": "Paper: Empirical Evaluation (Section 3), footnote 1",
+      "span": "The dataset and experiment code will be released soon.",
+      "issue": "No repository URL, DOI, or accession number is provided in the paper itself; only a vague future-release promise.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Biological substrate: cortical/hippocampal (1:1 ratio) human iPSC-derived neuron cultures were used in Stage 1; Group 1 used 7 cultures with PDMS ring, Group 2 used 9 cultures on astrocyte monolayer",
+      "evidenceType": "positive",
+      "section": "Paper: Empirical Evaluation (Section 3)",
+      "span": "For Group 1 we use seven cortical/hippocampal (1:1 ratio) cultures within a Polydimethylsiloxane (PDMS) ring, and nine cortical/hippocampal (1:1 ratio) cultures on astrocytes in a monolayer for Group 2.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Biological substrate: Stage 2 Groups 3 and 4 each used 5 cortical-only cultures in a monolayer; total of 26 distinct biological neural cultures used across the study",
+      "evidenceType": "positive",
+      "section": "Paper: Empirical Evaluation (Section 3)",
+      "span": "In both Groups 3 and 4, we use five cortical-only cultures in a monolayer... [and] 26 individual BNN cultures via the Cortical Labs CL1 platform",
+      "confidence": "high"
+    },
+    {
+      "claim": "Cell differentiation protocol: neurons derived from iPSCs via NSCs to mature neurons at 90+ days in vitro (DIV); cortical and hippocampal identity confirmed by PROX1, MAP2, FOXG1 immunostaining",
+      "evidenceType": "positive",
+      "section": "Paper: Figure 1 caption",
+      "span": "Timeline of neuronal differentiation from induced Pluripotent Stem Cells (iPSCs) via Neural Stem Cells (NSCs) to mature neurons at 90 days in vitro (DIV). Immunocytochemical characterization of neuronal identity. Micrographs show distinct labeling for PROX1, MAP2, and FOXG1, confirming the cortical and hippocampal makeup of the computational network.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Stimulation encoding parameters screened: min frequency (2–5 Hz), max frequency (40–100 Hz), amplitude (1.0–2.5 µA), pulse width (40–160 µs), tick rate (1–4 Hz), ticks per step (2–8); top parameters identified after two stages",
+      "evidenceType": "positive",
+      "section": "Paper: Results (Table 1)",
+      "span": "Min Frequency (Hz): 2.0, 3.0, 4.0, 5.0 ... Max Frequency (Hz): 40.0, 60.0, 80.0, 100.0 ... Amplitude (μA): 1.0, 2.0, 2.5 ... Pulse Width (μs): 40.0, 80.0, 160.0 ... Tick Rate (Hz): 1.0, 2.0, 4.0 ... Ticks per Step: 2, 4, 8",
+      "confidence": "high"
+    },
+    {
+      "claim": "Feedback stimulation protocol: reinforcing feedback uses five structured bursts of 100 Hz pulses (80 ms duration) spaced across the feedback duration; plasticity-inducing feedback uses random stimulation with p=1/3 activation probability and 3–25 Hz inter-stimulation intervals; feedback lasts twice the preceding interaction period",
+      "evidenceType": "positive",
+      "section": "Paper: Empirical Evaluation (Section 3)",
+      "span": "When reward value > 0, we deliver five structured bursts of 100 Hz pulses (80 ms duration) spaced across the feedback duration... we use random stimulation to the same regions, where each stimulation electrode has an activation probability of p = 1/3 and temporal pattern generated by sampling inter-stimulation intervals derived from a 3-25 Hz frequency range. For both modes, stimulation lasts twice as long as the preceding interaction period.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Hyperparameter optimization used Optuna framework; approximately 1,296 parameter combinations evaluated over 4,000 hours of real-time agent-environment interactions across 26 cultures; Stage 2 comprised 256 trials with 4x replicates",
+      "evidenceType": "positive",
+      "section": "Paper: Empirical Evaluation (Section 3)",
+      "span": "we evaluated approximately 1,300 parameter combinations, over 4,000 hours of real-time agent-environment interactions, to identify 12 configurations that consistently demonstrated learning... we performed multiple experimental replicates (4x) for each configuration in Stage 2, which results in a total of 256 trials.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Performance analysis used XGBoost classifier with binary objective and SHAP values to identify important encoding parameters; no model weights, trained classifier, or SHAP output files are deposited in the repository",
+      "evidenceType": "missing",
+      "section": "Paper: Results (Section 4.1)",
+      "span": "we fitted an XGBoost classifier with a binary objective to predict whether a parameter combination would yield a task score in the top 1%... We then applied Shapley Additive Explanations (SHAP)",
+      "issue": "No trained XGBoost model files, SHAP output data, or analysis scripts for this step are present in the repository file tree (only .gitignore and LICENSE listed).",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository file tree lists only 2 files (.gitignore and LICENSE) out of 39 total; the actual source code files, notebooks, manifests, figures, and configuration files referenced in the README are not shown in the provided file listing",
+      "evidenceType": "partial",
+      "section": "Repository file tree",
+      "span": ".gitignore (71 B)\nLICENSE",
+      "issue": "File tree is truncated or incomplete; key files referenced in README (requirements.txt, default.json, human_agent.py, notebooks/example.ipynb, manifest.csv, figs/framework.svg) cannot be confirmed as present.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The code depends on CL-SDK, CL-API, and Cortical Cloud service, which are proprietary Cortical Labs infrastructure; no version pinning or open-source alternative is provided for these dependencies",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "The navigation task is implemented as a Gymnasium compatible environment operating within the CL-API applications framework... Run with the CL-SDK simulator... Run on CL1 [device]",
+      "issue": "CL-SDK, CL-API, and CL1 hardware are proprietary; no version numbers, open-source mirrors, or emulator alternatives are specified, limiting reproducibility without access to Cortical Labs infrastructure.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Media control and culture baseline HDF5 recordings are described in the dataset structure but no accession or access path is provided",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "media-control/: Recordings from the matched media controls used in stage 2. culture-baseline/: Baseline activity assay recordings from neural cultures used in stage 2.",
+      "issue": "These control and baseline recordings are essential for reproducing comparisons but are inaccessible (dataset URL is 'TBD').",
+      "confidence": "high"
+    },
+    {
+      "claim": "Random seed for in-silico control runs is documented as optional (seed 42) in the README, and the accelerated time mode environment variable is specified",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "CL_SDK_ACCELERATED_TIME=1 CL_SDK_RANDOM_SEED=42 CL_SDK_REPLAY_START_OFFSET=0 \\ python3 -m cl.app.run . default.json ./outputs",
+      "confidence": "high"
+    },
+    {
+      "claim": "DQN silicon-based benchmark agents are described as comparison controls but no code, hyperparameters, or training details for the DQN agents are provided in the repository or paper body",
+      "evidenceType": "missing",
+      "section": "Paper: Results (Section 4)",
+      "span": "optimized biological agents can significantly outperform silicon-based Deep Q-Networks, which serves as a standardized benchmark for discrete action-space interactions, when evaluated over an equivalent number of training steps",
+      "issue": "No DQN implementation, hyperparameter configuration, training procedure, or trained model weights are deposited or referenced with an accession, preventing reproduction of the benchmark comparison.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Random seed for in-silico control runs is documented as optional (seed 42) in the README, and the accelerated time mode environment variable is specified",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The README snippet shows the seed and accelerated-time flag as part of a single example command, but the claim characterises the seed as 'optional'. If the seed is truly optional, in-silico control runs without a fixed seed are non-deterministic and not reproducible from the documented command alone. The evidence does not confirm whether the paper's reported in-silico control results were actually produced with or without the seed, so the reproducibility guarantee implied by citing the seed in the README is weaker than stated.",
+      "confidence": "low"
+    },
+    {
+      "claim": "Hyperparameter optimization used Optuna framework; approximately 1,296 parameter combinations evaluated over 4,000 hours of real-time agent-environment interactions across 26 cultures; Stage 2 comprised 256 trials with 4x replicates",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The span states '~1,300 parameter combinations' while the grid implied by the listed parameter values (4×4×3×3×3×3 = 1,296) matches, but the 4,000-hour figure is presented as a cumulative real-time total with no per-culture or per-trial breakdown provided. The evidence does not confirm how hours were distributed across the 26 cultures or how trials that failed early (e.g., due to culture health issues) were counted, leaving the headline figure potentially overclaimed as a uniform experimental effort.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/Cortical-Labs/embodied-neurocomputation/tree/6315299ece5e63d827107cf61c1ad63137d550d0"
+}

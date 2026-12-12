@@ -1,0 +1,181 @@
+{
+  "subject": {
+    "slug": "seasdbg-frjs",
+    "repo": "SeasDBG/FRJS",
+    "commit": "18e38f1413a64874dfb7157afd9d222b54dd252b",
+    "lab": "Disease Biophysics Group (Harvard)",
+    "researchers": [
+      "Kevin Kit Parker"
+    ],
+    "textSource": "pmc",
+    "paperTitle": "Recreating the heart's helical structure-function relationship with focused rotary jet spinning",
+    "paperDoi": "10.1126/science.abl6395",
+    "pmcId": "10077766",
+    "linkBasis": "Repository description: 'Codebase for the Focused Rotary Jet Spinning paper'; matched by title (author manuscript)."
+  },
+  "input": {
+    "slug": "seasdbg-frjs",
+    "sha256": "09025c08d1943b1e8b22cf02512f9083d999ba2b855629b3b42e7baf5047b4ae",
+    "chars": 40859,
+    "paperChars": 34170,
+    "repoFiles": 987,
+    "textSourceUsed": "pmc",
+    "builtAt": "2026-12-12T14:33:50.289Z"
+  },
+  "inputSha256": "09025c08d1943b1e8b22cf02512f9083d999ba2b855629b3b42e7baf5047b4ae",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T14:44:40.293Z",
+  "seconds": 92,
+  "scores": {
+    "overallScore": 46,
+    "dimensionScores": {
+      "materialDataScore": 38,
+      "resolvabilityScore": 42,
+      "codeDesignScore": 34,
+      "traceabilityScore": 48,
+      "constructSpecScore": 36,
+      "reproPackageScore": 22,
+      "performanceRigorScore": 68
+    },
+    "summary": "The FRJS repository provides publicly accessible Jupyter notebooks for PIV and deformation mapping analysis, with example output data (PNG maps and XUYV text files) demonstrating the pipeline structure, but omits raw .tif input data, any dependency manifest, license, CI, or containerization—making end-to-end reproduction impractical without substantial manual reconstruction. The associated Science paper reports quantified functional metrics (ejection fractions, deformation maps, ventricular twist, conduction velocities) with per-condition sample sizes and statistics, constituting solid functional rigor for a biohybrid study, but key fabrication parameters (gelatin concentration, crosslinking conditions, spinning parameters, stimulation voltage/pulse width, hiPSC line identity and passage) are absent from the disclosed text. Supporting movies (S1–S16) and raw video data central to PIV and deformation analyses lack any repository accession or DOI, representing the most critical data gap. The repository has not been updated since May 2022, carries no license, and no archived Zenodo snapshot was detected, limiting long-term accessibility.",
+    "dataSourcesFound": 2,
+    "datasetsFound": 1,
+    "citationsFound": 1,
+    "findings": "- Repository is publicly accessible on GitHub, pinned to a specific commit (18e38f14) and tagged with one release, providing a stable reference point\n- Three Jupyter notebooks are present covering the two primary analyses reported in the paper: PIV-based ejection fraction measurement and surface deformation mapping\n- Example analyzed output data are shipped in the repository (30 DeformationMap PNGs and 30+ DeformationXYUV TXT files for ExampleSample1/Condition1), enabling inspection of the expected output format\n- README clearly documents the required input file-tree structure and step-by-step execution order for both analysis pipelines\n- Paper reports per-condition sample sizes (n=8 for PIV/ejection fraction; n≥5 for deformation; n=7 for ventricular twist) with means, standard deviations, and statistical comparisons (P<0.05)\n- Cell sources (NRVMs and hiPSC-CMs) and differentiation timeline (15 days, spontaneous contractions at 7 days, sarcomeric α-actinin staining) are described in the paper\n- Associated publication DOI (10.1126/science.abl6395) resolves and is publicly accessible via PMC\n- Ejection fractions (CA: 1.6±1.1%, HA: 3.3±1.7%), calcium conduction velocities (LCV 14.9±5.8 cm/s, TCV 9.0±3.7 cm/s on laminar tissues), and apical shortening are quantified with variance, constituting genuine functional rigor",
+    "gaps": "- Raw .tif input video files required by all three notebooks are absent from the repository; only analyzed outputs are present, so the full pipeline cannot be executed\n- No dependency manifest (requirements.txt, environment.yml, Pipfile, or pyproject.toml) is provided; Python package names and versions are entirely undisclosed\n- No software license is detected in the repository, creating legal ambiguity for reuse and redistribution\n- Supporting movies (S1–S16) cited in the paper for PIV, deformation mapping, calcium imaging, and mechanical characterization have no deposited accession number or DOI; they are inaccessible outside the journal paywall\n- Specific gelatin concentration, crosslinking agent and conditions, and FRJS spinning parameters (rotation speed, orifice size, air pressure, deposition distance) are not stated in the disclosed paper text\n- hiPSC line identity, vendor/source, and passage number are not disclosed, precluding exact cell-source replication\n- Electrical stimulation parameters beyond frequency (1 Hz) — voltage amplitude, pulse width, electrode geometry — are absent from the main text\n- N for 3D ventricle conduction velocity measurements (CA: 8.3 cm/s, HA: 19.1 cm/s) is not reported\n- No containerization (Docker/Singularity), CI pipeline, or automated tests are present\n- No Zenodo or other archival DOI snapshot of the code repository was detected, leaving long-term accessibility dependent solely on GitHub\n- PIV processing scripts are hard-coded for exactly 2 conditions; the README explicitly notes that code modification is required for other comparisons, limiting generalizability without documentation of how to do so\n- [Critic] The repository has no detected license, meaning downstream reuse and reproducibility by third parties is legally ambiguous — users cannot confirm they are permitted to run or modify the analysis code.\n- [Critic] No dependency manifest (e.g., requirements.txt, environment.yml) is present in the repository, so the specific software environment (Python version, library versions) needed to re-execute the Jupyter notebooks is undocumented, creating a reproducibility gap for the PIV and deformation mapping analyses.\n- [Critic] The repository has not been updated since 2022-05-14 and has only 1 star and no CI/testing infrastructure, meaning there is no automated verification that the notebooks execute correctly against the sample data described in the README.",
+    "recommendations": "- Deposit raw .tif example data (even a single representative sample per condition) in a persistent repository (Zenodo, Figshare, or Dryad) with an accession DOI, and link it from the README\n- Add a requirements.txt or conda environment.yml with pinned package versions (e.g. openpiv, numpy, matplotlib, jupyter) to enable environment reconstruction\n- Add an OSI-approved license (e.g. MIT or Apache 2.0) to the repository root\n- Upload supplementary movies (S1–S16) to Zenodo or Figshare with a citable DOI and reference it in the paper/README\n- Report spinning fabrication parameters (rotation speed, orifice diameter, working distance, air flow rate, gelatin concentration, crosslinker, crosslinking duration) in a supplementary methods table\n- Disclose hiPSC line name, vendor catalog number, and passage range; include a brief protocol or reference for the 15-day differentiation\n- Report all electrical stimulation parameters (voltage, pulse width, electrode type/spacing) in the methods\n- Report N for 3D ventricle conduction velocity measurements and add variance/confidence intervals\n- Create a Zenodo archive of the pinned commit to ensure long-term accessibility independent of GitHub\n- Add a figure-to-notebook mapping table in the README so readers can directly locate the code generating each main-text figure\n- Parameterize the number of conditions in the PIV notebooks (remove the hard-coded 2-condition assumption) or document the required code changes clearly"
+  },
+  "accessions": [
+    {
+      "identifier": "10.1126/science.abl6395",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Recreating the heart’s helical structure-function relationship with focused rotary jet spinning",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [],
+      "apiUrl": "https://doi.org/10.1126/science.abl6395"
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "Code repository for PIV and deformation mapping analysis is available on GitHub at SeasDBG/FRJS",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "FRJS Code GitHub --- Code Base for the Analysis done for Focused Rotary Jet Spinning ---",
+      "identifier": "https://github.com/SeasDBG/FRJS",
+      "confidence": "high"
+    },
+    {
+      "claim": "Repository contains Jupyter notebooks for PIV analysis (VentriclePIV.ipynb), frame/phase averaging (FrameAverage.ipynb), and deformation mapping (Ventricle Deformation Mapping.ipynb)",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Run the sample ipynotebook labelled '1 - VentriclePIV.ipynb'... Run the sample ipynotebook labelled '2 -FrameAverage.ipynb'... Run the sample ipynotebook labelled 'Ventricle Deformation Mapping.ipynb'",
+      "confidence": "high"
+    },
+    {
+      "claim": "Repository includes example analyzed output data (DeformationMap PNGs and DeformationXYUV TXT files) but raw .tif input data files are not included in the repository",
+      "evidenceType": "partial",
+      "section": "Repository file tree",
+      "span": "DeformationMapping/Data/Analyzed/Condition1/ExampleSample1/DeformationMap0.png ... DeformationXYUV0.txt",
+      "issue": "Only example analyzed outputs and intermediate data are present; the raw microscopy .tif files needed to reproduce the analysis from scratch are not deposited and no external accession link is provided for them",
+      "confidence": "high"
+    },
+    {
+      "claim": "No software dependency list, environment specification, or Python package versions are provided for the Jupyter notebooks",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "README describes how to run notebooks but lists no dependencies, Python version, or required packages (e.g., OpenPIV, NumPy, SciPy versions)",
+      "issue": "Without a requirements.txt, conda environment file, or equivalent, the software environment cannot be reproduced",
+      "confidence": "high"
+    },
+    {
+      "claim": "Primary neonatal rat ventricular myocytes (NRVMs) were used as one cell source for seeding ventricle scaffolds",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Building helically aligned models of the left ventricle",
+      "span": "gelatin fiber scaffolds were then seeded with either primary neonatal rat ventricular myocytes (NRVMs) or human induced pluripotent stem cell–derived cardiomyocytes (hiPSC-CMs)",
+      "confidence": "high"
+    },
+    {
+      "claim": "hiPSC-CMs were differentiated in vitro for 15 days before seeding, forming spontaneous contractions after 7 days and staining positive for sarcomeric α-actinin",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Building helically aligned models of the left ventricle",
+      "span": "hiPSC-CMs were differentiated in vitro for 15 days total before seeding, forming visible spontaneous contractions after 7 days and staining positive for sarcomeric α-actinin",
+      "confidence": "high"
+    },
+    {
+      "claim": "Passage number, batch count, and specific hiPSC line identity/source are not disclosed in the paper text provided",
+      "evidenceType": "missing",
+      "section": "Paper: Results – Building helically aligned models of the left ventricle",
+      "span": "seeded with either primary neonatal rat ventricular myocytes (NRVMs) or human induced pluripotent stem cell–derived cardiomyocytes (hiPSC-CMs)",
+      "issue": "No passage number, lot/batch information, or specific cell line identifier (beyond acknowledgment of W.T. Pu for hiPSC lines) is provided; reproducibility of biological results requires this information",
+      "confidence": "high"
+    },
+    {
+      "claim": "PIV measurements of cardiac output used n=8 ventricle samples per condition (CA and HA), with ejection fractions of 1.6±1.1% (CA) and 3.3±1.7% (HA), P<0.05",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Cardiac output and ejection fractions",
+      "span": "values of 11.7 ± 8.9 μl/s and 24.3 ± 13.5 μl/s (n = 8 samples each) for CA and HA ventricle scaffolds... yielded average EFs of 1.6 ± 1.1% and 3.3 ± 1.7% in the CA and HA case, respectively (n = 8 samples each), with a maximum EF of 5.9% observed in the helical case",
+      "confidence": "high"
+    },
+    {
+      "claim": "Deformation mapping was performed for n≥5 ventricles per condition; ventricular twist measurements used n=7 ventricles per condition",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Ventricular deformation / Ventricular twist",
+      "span": "n ≥ 5 ventricles for each condition... CA scaffolds showed minimal twist (1.35 ± 1.1°, n = 7 ventricles). Conversely, HA scaffolds displayed approximately four times as much twist (5.4 ± 3.6°, n = 7 ventricles)",
+      "confidence": "high"
+    },
+    {
+      "claim": "Field stimulation parameters used were 1 Hz; voltage, pulse width, and electrode configuration are not stated in the main text",
+      "evidenceType": "partial",
+      "section": "Paper: Results – Ventricular deformation",
+      "span": "displacement by submerging these ventricles into a solution containing nonspecifically adherent fluorescent beads... during 1-Hz field stimulation",
+      "issue": "Only frequency (1 Hz) is mentioned; voltage amplitude, pulse width, and electrode geometry are not stated in the main text, limiting replication of the stimulation protocol",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Scaffold fiber composition is gelatin; mechanical properties were designed to match human heart tissue, but specific gelatin concentration, crosslinking conditions, and spinning parameters are not given in the main text",
+      "evidenceType": "partial",
+      "section": "Paper: Results – Building helically aligned models of the left ventricle",
+      "span": "Fiber scaffolds were designed to have mechanical properties consistent with those of human heart tissues (fig. S7 and table S2). After fiber manufacture, gelatin fiber scaffolds were then seeded",
+      "issue": "Specific gelatin formulation, polymer concentration, crosslinking chemistry/duration, and FRJS spinning parameters (rotation speed, air pressure, orifice size) are not provided in the main text; referenced to supplementary figures/tables not included in the provided text",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Raw video/microscopy data (movies S1–S16) supporting PIV, deformation mapping, calcium imaging and other results are referenced in the paper but no data repository accession or DOI is provided for these datasets",
+      "evidenceType": "missing",
+      "section": "Paper: Results",
+      "span": "movie S1 ... movie S16 (referenced throughout results sections)",
+      "issue": "Movies are cited as supplementary materials but no Zenodo, Figshare, Dryad, or other repository accession is provided; it is unclear where these files are publicly accessible",
+      "confidence": "high"
+    },
+    {
+      "claim": "Calcium wave conduction velocities were measured on laminar tissues (n=9 samples): LCV 14.9±5.8 cm/s, TCV 9.0±3.7 cm/s; and on 3D ventricles: CA 8.3 cm/s, HA 19.1 cm/s, but N for 3D ventricle CV measurements is not stated",
+      "evidenceType": "partial",
+      "section": "Paper: Results – Calcium wave propagation",
+      "span": "LCVs and TCVs of 14.9 ± 5.8 cm/s and 9.0 ± 3.7 cm/s, respectively (n = 9 samples)... CA scaffolds displayed only modest CVs (8.3 cm/s)... HA ventricles showed increased CVs (19.1 cm/s)",
+      "issue": "Sample size (N) for the 3D ventricle calcium conduction velocity measurements is not reported; no statistical test result is provided for the 3D CV comparison",
+      "confidence": "medium"
+    },
+    {
+      "claim": "README notes that the PIV processing scripts are coded for exactly 2 conditions and require manual code modification to compare more conditions",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "processing scripts for producing ejection fractions and cardiac output comparisons are coded for comparing 2 conditions explicitly. To compare more, adjusts need to be made to the code, in the regions noted",
+      "issue": "Hard-coded assumption of exactly 2 conditions limits generalizability and reproducibility for different experimental designs without undocumented code edits",
+      "confidence": "high"
+    },
+    {
+      "claim": "Repository contains Jupyter notebooks for PIV analysis (VentriclePIV.ipynb), frame/phase averaging (FrameAverage.ipynb), and deformation mapping (Ventricle Deformation Mapping.ipynb)",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The GitHub API scan of the repository shows only 3 top-level entries and no dependency manifests detected. With only 3 top-level entries, it is unclear whether all three notebooks (VentriclePIV.ipynb, FrameAverage.ipynb, Ventricle Deformation Mapping.ipynb) are present as distinct files at the top level, or whether they reside in subdirectories not enumerated. The claim cannot be fully verified from the available API signals alone.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/SeasDBG/FRJS/tree/18e38f1413a64874dfb7157afd9d222b54dd252b"
+}

@@ -10,8 +10,20 @@
     "email-report": "tsx ./src/regenReport.ts --email",
     "paper": "tsx ./src/paper.ts",
     "zenodo-deposit": "tsx ./src/zenodoDeposit.ts",
+    "add-paper-entropy": "tsx ./src/addHigherOrderEntropy.ts",
+    "neuro-paper": "tsx ./src/neuroPaper.ts",
+    "neuro-rescore": "tsx ./src/neuroRescore.ts",
+    "merge-neurobio": "tsx ./src/mergeNeurobio.ts",
+    "neuro-rescore-wetware": "tsx ./src/neuroRescoreWetware.ts",
+    "neuro-validate": "tsx ./src/neuroValidate.ts",
+    "neuro-deposit": "tsx ./src/addNeuroPaper.ts",
+    "neuro-publish": "tsx ./src/neuroPublish.ts",
     "outreach-digest": "tsx ./src/outreachDigest.ts",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "github-issue-digest": "tsx ./src/githubIssueDigest.ts",
+    "outreach-issues": "tsx ./src/outreachIssues.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "biohybrid-eval": "tsx ./src/biohybridEval.ts",
+    "biohybrid-report": "tsx ./src/biohybridReport.ts"
   },
   "devDependencies": {
     "@types/node": "catalog:",
@@ -21,7 +33,11 @@
   "dependencies": {
     "@replit/connectors-sdk": "^0.4.1",
     "@workspace/db": "workspace:*",
+    "@workspace/eval-core": "workspace:*",
     "@workspace/integrations-anthropic-ai": "workspace:*",
+    "@workspace/neuro-config": "workspace:*",
+    "@workspace/zenodo": "workspace:*",
+    "openai": "^6.42.0",
     "drizzle-orm": "catalog:",
     "pdfkit": "^0.18.0"
   }

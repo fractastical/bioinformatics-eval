@@ -1,0 +1,176 @@
+{
+  "subject": {
+    "slug": "cortical-labs-cl-sdk",
+    "repo": "Cortical-Labs/cl-sdk",
+    "commit": "8ca25a7c5fb5c71d0098eda1a970f26ebd32c76b",
+    "lab": "Cortical Labs",
+    "researchers": [
+      "Brett Kagan"
+    ],
+    "textSource": "repo",
+    "paperTitle": null,
+    "paperDoi": null,
+    "linkBasis": "SDK/simulator repository; no associated publication named."
+  },
+  "input": {
+    "slug": "cortical-labs-cl-sdk",
+    "sha256": "f6ce8dcc79fd92854f83c2d33bb2da3bec625f8206b73d771faaf43701b7673e",
+    "chars": 21998,
+    "paperChars": 0,
+    "repoFiles": 151,
+    "textSourceUsed": "repo",
+    "builtAt": "2026-12-12T14:34:02.565Z"
+  },
+  "inputSha256": "f6ce8dcc79fd92854f83c2d33bb2da3bec625f8206b73d771faaf43701b7673e",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T14:56:27.754Z",
+  "seconds": 76,
+  "scores": {
+    "overallScore": 52,
+    "dimensionScores": {
+      "materialDataScore": 44,
+      "resolvabilityScore": 38,
+      "codeDesignScore": 78,
+      "traceabilityScore": 62,
+      "constructSpecScore": 41,
+      "reproPackageScore": 63,
+      "performanceRigorScore": 50
+    },
+    "summary": "This is a standalone SDK/simulator repository (Cortical Labs cl-sdk) with no associated publication, classified as subject type (c). The code availability is reasonably strong: the repository is publicly accessible, pinned to a specific commit, carries a license, includes a dependency manifest (pyproject.toml), a substantial README, one tagged release, and a broad test suite covering neurons, stimulation, recording, analysis, and visualisation. However, no example recording datasets are deposited at any public archive, the companion developer-guide repository (cl-api-doc) is referenced but not pinned, the proprietary CL1 hardware interface ('cl-api' wheel) is unavailable publicly, and no CI/CD pipeline is present. As a pure tool repository with no quantified functional results of its own, dimension 7 scores at the neutral ~50. The main reproducibility gaps are the absence of deposited example data, unpinned dependency versions in pyproject.toml, no Zenodo/DOI archive snapshot, and the inaccessible hardware-side package.",
+    "dataSourcesFound": 1,
+    "datasetsFound": 0,
+    "citationsFound": 0,
+    "findings": "- Repository is pinned to a specific commit hash (8ca25a7c5fb5c71d0098eda1a970f26ebd32c76b), providing a reproducible snapshot\n- Publicly accessible GitHub repository with 174 stars, 1 published release, and 1 tag\n- License file is present (unrecognized but present), satisfying a basic open-distribution requirement\n- Dependency manifest pyproject.toml is present, declaring the package and extras\n- Substantial README (~5820 bytes) documents installation, environment variables, simulation modes, custom data sources, and replay functionality\n- Comprehensive test suite present covering neurons loop, read, stimulation, recording, data buffer, simulator data source, timing, and visualisation components\n- Analysis metrics implemented in source: criticality, bursts, functional connectivity, DCT, information entropy, Lempel-Ziv complexity, spike-triggered histograms\n- Synthetic spike simulation uses a Poisson distribution with fully configurable, documented parameters (mean, percentile threshold, random seed) enabling deterministic reproducibility without a recording file\n- Accelerated time mode and custom SimulatorDataSource interface documented, supporting offline and CI-friendly testing\n- Developer guide Jupyter notebooks available in a referenced separate repository (cl-api-doc)\n- CHANGELOG.md present, documenting version history\n- Third-party license notices (THIRD_PARTY_NOTICES.md, LICENSES/) included\n- Documentation build system included with pdoc, with pre-rendered images of analysis outputs in docs/images/",
+    "gaps": "- No example recording datasets deposited at any public repository or archive (Zenodo, Figshare, Dryad, etc.); replay-mode simulation requires a recording file not publicly available\n- Companion developer-guide repository (cl-api-doc) is referenced but not pinned to a specific commit or release, limiting end-to-end reproducibility of the notebooks\n- The proprietary 'cl-api' hardware interface package (required for real CL1 hardware operation) is distributed only as a local wheel on CL1 systems and is not publicly accessible\n- No CI/CD pipeline (GitHub Actions workflows) detected, so test suite execution on clean environments is unverified automatically\n- pyproject.toml dependency versions are not pinned (no lockfile such as requirements.txt with hashes or poetry.lock supplied), risking environment drift\n- No Zenodo/DOI archived snapshot of the repository, reducing long-term citability and archival stability\n- Biological material details (cell type, species, passage, culture protocol) underlying the CL1 hardware recordings are entirely absent from the repository\n- Documentation images (avalanche shape collapse, branching ratio, criticality, etc.) are pre-rendered but their generating data and scripts are not deposited or traceable within the repository\n- No calibration sources, numerical integrator specifications, or constitutive model parameters for the biological simulation are documented\n- [Critic] No CI/CD pipeline (GitHub Actions or equivalent) is detected, so there is no automated evidence that the SDK installs correctly, that the test suite passes, or that the analysis metric implementations produce correct outputs against known reference data.\n- [Critic] The PyPI package 'cl-sdk' availability and version correspondence with the pinned commit were not verified live; it is unknown whether the published PyPI package matches the pinned repository state.\n- [Critic] The cl-api-doc repository containing the developer guide Jupyter notebooks was not fetched or verified via the GitHub API, so its existence, contents, and executability remain unconfirmed.\n- [Critic] The simulator's Poisson-based synthetic spike generation parameters are described in configuration, but no validation against real neuronal spike statistics or benchmarks is cited, leaving the biological fidelity of the simulator unsubstantiated.",
+    "recommendations": "- Deposit at least one example recording file (or a minimal synthetic recording) to a public archive (Zenodo) with a DOI, enabling full replay-mode testing without CL1 hardware\n- Pin the cl-api-doc companion repository to a specific commit or tagged release in the README to fix the developer guide reproducibility surface\n- Add a GitHub Actions CI workflow that installs dependencies, runs pytest, and optionally builds documentation on each push and pull request\n- Provide a pinned dependency lockfile (e.g., pip-compile output or requirements-lock.txt with hashes) alongside pyproject.toml to prevent environment drift\n- Archive the repository to Zenodo and add the resulting DOI badge to the README to satisfy long-term citability requirements\n- Document the biological material provenance (cell type, species, differentiation protocol, passage range) used to generate the recordings the SDK is designed to replay, even if only in a companion methods note or docs page\n- Add a worked end-to-end example (script or notebook) that uses the Poisson synthetic data source, runs an analysis metric, and asserts expected output values — linking each docs/images plot to a reproducible generating command\n- Consider open-sourcing or publishing a stub/mock version of the 'cl-api' hardware interface to allow full software-stack testing without physical hardware access"
+  },
+  "accessions": [],
+  "evidenceItems": [
+    {
+      "claim": "The repository is pinned at a specific commit hash, providing a reproducible snapshot of the SDK",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "GitHub repository Cortical-Labs/cl-sdk, pinned at commit 8ca25a7c5fb5c71d0098eda1a970f26ebd32c76b",
+      "identifier": "8ca25a7c5fb5c71d0098eda1a970f26ebd32c76b",
+      "confidence": "high"
+    },
+    {
+      "claim": "The SDK is installable via pip from PyPI as 'cl-sdk' and requires Python 3.12 or later",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "This SDK requires Python 3.12 or later. ... pip3 install cl-sdk",
+      "confidence": "high"
+    },
+    {
+      "claim": "The simulator uses cortical neuron recordings from a CL1 hardware system; cell type and biological material details are not disclosed in the repository",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "This package provides an implementation of the CL API to assist with local development of applications that can run on a Cortical Labs CL1 system.",
+      "issue": "No disclosure of cell type, species, source, passage number, differentiation protocol, culture duration, or number of biological constructs used in the CL1 hardware system",
+      "confidence": "high"
+    },
+    {
+      "claim": "Simulation can replay from recording files, but no example recording datasets are deposited at any public repository",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "Spikes and samples are simulated by replaying recordings as set by the CL_SDK_REPLAY_PATH environment variable",
+      "issue": "No accession ID, DOI, or repository link (e.g., Zenodo, DANDI, Figshare) provided for example or reference recording files",
+      "confidence": "high"
+    },
+    {
+      "claim": "Developer guide Jupyter notebooks are available in a separate GitHub repository cl-api-doc",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "git clone https://github.com/Cortical-Labs/cl-api-doc.git ... you can open and run the *.ipynb notebooks directly in Visual Studio Code",
+      "identifier": "https://github.com/Cortical-Labs/cl-api-doc",
+      "confidence": "high"
+    },
+    {
+      "claim": "The developer guide repository (cl-api-doc) is referenced but not pinned to a specific commit or release, limiting reproducibility",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "git clone https://github.com/Cortical-Labs/cl-api-doc.git",
+      "issue": "No commit hash, tag, or release version specified for the cl-api-doc repository, so the exact notebook content at time of this SDK commit is not guaranteed reproducible",
+      "confidence": "high"
+    },
+    {
+      "claim": "No associated publication is identified for this SDK/simulator repository",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "Associated publication: none identified. SDK/simulator repository; no associated publication named.",
+      "issue": "No paper DOI or citation is provided, making it impossible to cross-reference biological methods, performance measurements, or validation data",
+      "confidence": "high"
+    },
+    {
+      "claim": "The simulator generates synthetic spike data based on a Poisson distribution with configurable parameters including mean sample value, spike percentile threshold, and random seed",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "randomly generated samples and spikes are produced on the fly that are based on a Poisson distribution ... CL_SDK_SAMPLE_MEAN: Mean samples value (default 170) ... CL_SDK_SPIKE_PERCENTILE: Percentile threshold for sample values, above which will correspond to a spike (default 99.995) ... CL_SDK_RANDOM_SEED: Random seed (default 42)",
+      "confidence": "high"
+    },
+    {
+      "claim": "The CL1 hardware system requires a proprietary 'cl-api' package installed from a local wheel file, which is not publicly available",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "the cl-api package is required to be installed from the local file included on the CL1 at /opt/cl-api-whl/cl_api-*.whl",
+      "issue": "The cl-api package enabling hardware interfacing is only available on CL1 hardware and not publicly deposited, preventing full reproduction of hardware-dependent functionality without proprietary access",
+      "confidence": "high"
+    },
+    {
+      "claim": "Analysis metrics including criticality, bursts, functional connectivity, DCT, information entropy, Lempel-Ziv complexity, and spike-triggered histograms are implemented in source code",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "src/cl/analysis/_metrics/_criticality.py, _bursts.py, _functional_connectivity.py, _discrete_cosine_transform.py, _information_entropy.py, _lempel_ziv_complexity.py, _spike_triggered_histogram.py",
+      "confidence": "high"
+    },
+    {
+      "claim": "No calibration sources, constitutive model parameters, or numerical integrator specifications for the simulator are documented",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "randomly generated samples and spikes are produced on the fly that are based on a Poisson distribution",
+      "issue": "No documentation of how Poisson distribution parameters were derived from biological data, no numerical integrator time step, no calibration dataset referenced",
+      "confidence": "medium"
+    },
+    {
+      "claim": "A test suite is provided covering neurons loop, read, stimulation, recording, data buffer, simulator data source, and visualisation",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "tests/cl/test_neurons_loop.py, test_neurons_read.py, test_neurons_stim.py, test_recordings.py, test_data_buffer_datastream.py, test_simulator_data_source.py, test_visualisation_engine.py",
+      "confidence": "high"
+    },
+    {
+      "claim": "Performance measurements, force/stress, contraction strain, learning/task performance, or any biological experimental results are absent from the repository",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "SDK/simulator repository; no associated publication named.",
+      "issue": "No quantitative biological performance metrics (e.g., neuronal firing rates from CL1, task learning curves, closed-loop control outcomes) with N, controls, or statistics are provided anywhere in the repository",
+      "confidence": "high"
+    },
+    {
+      "claim": "Documentation images include plots for avalanche shape collapse, branching ratio, bursts, criticality, DCT, functional connectivity, and spike-triggered histograms, but their generating data are not deposited",
+      "evidenceType": "partial",
+      "section": "Repository file tree",
+      "span": "docs/images/plot_avalanche_shape_collapse.png, plot_branching_ratio.png, plot_bursts.png, plot_criticality_dcc.png, plot_functional_connectivity.png, plot_spikes_stims.png, spike_triggered_histograms.png",
+      "issue": "Pre-rendered PNG images are included but the underlying raw data or recording files used to generate them are not deposited at any public repository",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Analysis metrics including criticality, bursts, functional connectivity, DCT, information entropy, Lempel-Ziv complexity, and spike-triggered histograms are implemented in source code",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The evidence confirms the existence of source file paths with the expected names, but the GitHub API scan did not inspect the contents of those files. The claim that these metrics are fully and correctly *implemented* (rather than merely stubbed, placeholder, or partially implemented) is not directly verified — only the filenames are confirmed.",
+      "confidence": "low"
+    },
+    {
+      "claim": "A test suite is provided covering neurons loop, read, stimulation, recording, data buffer, simulator data source, and visualisation",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The GitHub API confirms a tests directory is present, but no CI/GitHub Actions workflows were detected, meaning there is no evidence that these tests are executed or pass. The claim that the test suite provides meaningful coverage is therefore indirect — file presence alone does not confirm functional test coverage.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/Cortical-Labs/cl-sdk/tree/8ca25a7c5fb5c71d0098eda1a970f26ebd32c76b"
+}

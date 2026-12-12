@@ -1,0 +1,194 @@
+{
+  "subject": {
+    "slug": "seasdbg-calciumsparks",
+    "repo": "SeasDBG/calciumsparks",
+    "commit": "55a38f97973c49160ab6af36a24cbdb8c2a4e8d9",
+    "lab": "Disease Biophysics Group (Harvard)",
+    "researchers": [
+      "Kevin Kit Parker"
+    ],
+    "textSource": "repo",
+    "paperTitle": null,
+    "paperDoi": null,
+    "linkBasis": "No associated publication named in the repository."
+  },
+  "input": {
+    "slug": "seasdbg-calciumsparks",
+    "sha256": "719ade542d0d2527baa0a7f1083168c32568aa5ade9b5de9f6c49927d8a31f84",
+    "chars": 11404,
+    "paperChars": 0,
+    "repoFiles": 25,
+    "textSourceUsed": "repo",
+    "builtAt": "2026-12-12T14:33:49.135Z"
+  },
+  "inputSha256": "719ade542d0d2527baa0a7f1083168c32568aa5ade9b5de9f6c49927d8a31f84",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T14:40:57.442Z",
+  "seconds": 65,
+  "scores": {
+    "overallScore": 39,
+    "dimensionScores": {
+      "materialDataScore": 38,
+      "resolvabilityScore": 28,
+      "codeDesignScore": 52,
+      "traceabilityScore": 44,
+      "constructSpecScore": 22,
+      "reproPackageScore": 28,
+      "performanceRigorScore": 50
+    },
+    "summary": "This is a standalone Python tool repository (Disease Biophysics Group, Harvard) for calcium spark detection and analysis from confocal video data, with no associated publication. The repository is publicly accessible at a pinned commit with an MIT license and a minimal README, but it ships no raw data, no example inputs, no pinned dependency versions, no CI/tests, and no archived DOI (Zenodo/figshare). The cell-area notebook contains hardcoded absolute Windows paths and references BBBC008-trained models without documenting training provenance or evaluation metrics. As a pure analysis tool with no quantified performance benchmarks reported in the repository itself, the functional rigor dimension is treated as non-applicable (~50).",
+    "dataSourcesFound": 1,
+    "datasetsFound": 1,
+    "citationsFound": 0,
+    "findings": "- Repository is publicly accessible on GitHub at a pinned commit (55a38f9) with an MIT license\n- Core Python package dependencies are enumerated in the README (opencv-python, numpy, matplotlib, scipy, pandas, pillow, xlsxwriter, openpyxl)\n- Default detection parameters are explicitly hardcoded in GUI.py: detection threshold 3.5, magnification 64×, camera pixel size 6.5 µm, pixel binning 1, kernel size 31\n- Pre-trained deep learning segmentation models (BBBC008.hdf5, BBBC008_combined.hdf5) are shipped directly in the repository, providing at least partial model transparency\n- An ImageJ macro (z_stack_max.ijm) for z-stack preprocessing is included, documenting one preprocessing step\n- The GUI exposes advanced parameters (num_rows=4, num_cols=4, min_area=4 pixels) with inline comments explaining their roles\n- The BBBC008 dataset is referenced, providing a named external data source for model training",
+    "gaps": "- No raw experimental data (confocal video recordings) are deposited or linked; no accession number or data repository is provided\n- No associated publication is named or linked anywhere in the repository\n- No biological material disclosure: cell type, species, passage number, differentiation protocol, and construct counts are entirely absent\n- PyQt5 (required for GUI.py) is not listed in the README package requirements\n- No version pins for any Python dependency (opencv-python, numpy, scipy, tensorflow, etc.); no dependency manifest (requirements.txt, pyproject.toml, environment.yml) at repo root\n- TensorFlow is listed as required but no version constraint is specified\n- No performance benchmarks, detection accuracy metrics, false positive/negative rates, or comparison to ground truth are reported anywhere in the repository\n- Hardcoded absolute Windows paths in cell_area/calc_cell_area.ipynb (e.g., 'E:/Calcium Sparks/...') make the notebook non-portable\n- No example input data or expected output files are provided to verify correct execution\n- BBBC008 model training provenance is undocumented: training splits, augmentation, hyperparameters, and evaluation metrics are absent\n- No CI (GitHub Actions), no test suite, no Dockerfile, and no archived snapshot (Zenodo DOI) detected\n- ImageJ/Fiji version and auto-brightness/contrast procedure are unspecified, making the mandatory preprocessing step underspecified\n- No published releases or tags; 0 stars, indicating limited community validation\n- The .DS_Store file and compiled .pyc bytecode files are committed, indicating incomplete .gitignore hygiene\n- [Critic] The repository has 0 published releases and 0 tags, meaning the pinned commit is the only versioning mechanism; there is no formal versioned release corresponding to the paper's submission or publication date.\n- [Critic] No tests directory or CI pipeline is present, so correctness of the analysis code cannot be automatically verified against any reference outputs.\n- [Critic] The BBBC008 dataset accession cited in the repository source could not be automatically verified and requires manual confirmation that the specific dataset version used in validation is publicly accessible.\n- [Critic] The README is very small (~1269 bytes), which suggests minimal documentation; it is unclear whether sufficient usage instructions exist to reproduce the reported analyses without additional domain knowledge.",
+    "recommendations": "- Add a requirements.txt or environment.yml with pinned version numbers for all dependencies (including PyQt5 and TensorFlow) to enable exact environment reproduction\n- Deposit representative example confocal video data (even a single short clip) to a public repository (Zenodo, figshare, or OSF) and link the accession in the README\n- Archive the entire repository to Zenodo and add a DOI badge to the README\n- Document BBBC008 model training: provide the train/val/test split, training script or notebook, hyperparameters, and quantitative evaluation metrics (IoU, Dice) on a held-out set\n- Replace hardcoded absolute paths in calc_cell_area.ipynb with relative paths or configurable path variables\n- Add a brief Methods section to the README describing the biological context: target cell type, species, microscope settings, and acquisition parameters\n- Create a minimal end-to-end worked example with synthetic or publicly licensed data, documenting expected outputs (spark counts, heatmap images) so reviewers can verify correct installation\n- Specify the ImageJ/Fiji version and exact auto-brightness/contrast procedure required before running the pipeline\n- Add GitHub Actions CI to run at minimum an import smoke-test on each push\n- Publish a tagged release (e.g., v1.0.0) to improve citeability and version tracking"
+  },
+  "accessions": [
+    {
+      "identifier": "BBBC008",
+      "repository": "Unknown (from repo source)",
+      "type": "unknown",
+      "resolved": false,
+      "title": null,
+      "accessStatus": "unknown",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Automatic verification not supported for this identifier type; confirm manually"
+      ],
+      "apiUrl": null
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "Code repository is publicly available on GitHub at a pinned commit",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Repository URL: https://github.com/SeasDBG/calciumsparks/tree/55a38f97973c49160ab6af36a24cbdb8c2a4e8d9",
+      "identifier": "55a38f97973c49160ab6af36a24cbdb8c2a4e8d9",
+      "confidence": "high"
+    },
+    {
+      "claim": "No associated publication is named or linked in the repository",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "Associated publication: none identified. No associated publication named in the repository.",
+      "issue": "Without an associated publication, biological context, experimental conditions, and validation results cannot be traced or verified",
+      "confidence": "high"
+    },
+    {
+      "claim": "No biological material disclosure is provided: no cell type, species, passage number, differentiation protocol, or number of constructs/cultures is described",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "A Python-based module for analyzing calcium sparks from full-frame confocal video data.",
+      "issue": "The repository provides only analysis software; no cell type (e.g., cardiomyocytes), species, passage, culture protocol, or biological replicate counts are documented anywhere in the repository",
+      "confidence": "high"
+    },
+    {
+      "claim": "Raw data (confocal video recordings) are required as input but no raw data deposit or accession is provided",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "The process requires raw data to be auto-adjusted for Brightness/Contrast in ImageJ and saved as AVI files beforehand... Select individual sample or folder of samples to analyze. Samples should be a stack of images corresponding to full-frame confocal recordings (e.g., TIFs)",
+      "issue": "No Zenodo, Figshare, Dryad, or other repository link or accession is given for example or validation raw data; reproducibility cannot be confirmed without input data",
+      "confidence": "high"
+    },
+    {
+      "claim": "Pre-trained deep learning models for cell/tissue area segmentation are included in the repository, referencing the BBBC008 dataset",
+      "evidenceType": "partial",
+      "section": "Repository file tree",
+      "span": "cell_area/trained_models/BBBC008.hdf5 (474568 B); cell_area/trained_models/BBBC008_combined.hdf5 (474568 B)",
+      "identifier": "BBBC008",
+      "issue": "The models are included as binary HDF5 files but no training code, training data split, hyperparameters, training duration, or model performance metrics are documented in the repository",
+      "confidence": "high"
+    },
+    {
+      "claim": "Python package dependencies are specified for the core analysis pipeline",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "pip install opencv-python numpy matplotlib scipy pandas pillow xlsxwriter openpyxl",
+      "confidence": "high"
+    },
+    {
+      "claim": "TensorFlow is required for cell/tissue area model use but no version constraint is specified",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "For cell and tissue area model use, TensorFlow is required: pip install tensorflow",
+      "issue": "No version pin is provided for TensorFlow; the HDF5 model files may be incompatible with newer TensorFlow versions, reducing reproducibility",
+      "confidence": "high"
+    },
+    {
+      "claim": "PyQt5 is required for the GUI but is not listed in the README package requirements",
+      "evidenceType": "missing",
+      "section": "Repository README / Leading source files (GUI.py)",
+      "span": "from PyQt5.QtWidgets import (...) [in GUI.py]; pip install opencv-python numpy matplotlib scipy pandas pillow xlsxwriter openpyxl [in README]",
+      "issue": "PyQt5 is imported in GUI.py but omitted from the documented pip install instructions, creating an incomplete dependency specification",
+      "confidence": "high"
+    },
+    {
+      "claim": "No version pins are provided for any Python dependency (opencv-python, numpy, scipy, etc.)",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "pip install opencv-python numpy matplotlib scipy pandas pillow xlsxwriter openpyxl",
+      "issue": "No requirements.txt or pinned versions are provided; the analysis pipeline may behave differently across library versions",
+      "confidence": "high"
+    },
+    {
+      "claim": "Default detection parameters are hardcoded in GUI.py: detection threshold 3.5, image magnification 64x, camera pixel size 6.5 µm, pixel binning 1, kernel size 31",
+      "evidenceType": "positive",
+      "section": "Leading source files (GUI.py)",
+      "span": "self.detection_threshold = 3.5; self.image_magnification = 64; self.camera_pixel_size = 6.5; self.pixel_binning = 1; self.kernel_size = 31",
+      "confidence": "high"
+    },
+    {
+      "claim": "No performance measurements (e.g., detection accuracy, false positive/negative rates, comparison to ground truth) are reported or linked anywhere in the repository",
+      "evidenceType": "missing",
+      "section": "Repository README / Repository file tree",
+      "span": "A Python-based module for analyzing calcium sparks from full-frame confocal video data. It provides a set of functions for processing videos, detecting sparks, and generating analysis results.",
+      "issue": "No benchmark results, validation datasets, or quantitative performance metrics are provided; the tool's accuracy cannot be independently evaluated",
+      "confidence": "high"
+    },
+    {
+      "claim": "Hardcoded absolute file paths in the cell area notebook reference a local Windows drive and are not portable",
+      "evidenceType": "partial",
+      "section": "Leading source files (cell_area/calc_cell_area.ipynb)",
+      "span": "spark_image_path = 'E:/Calcium Sparks/Calcium_Spark_Analysis_Runs/Analyzed Data 20250304 Code Updates/25.03.03 Calcium/Images/'",
+      "issue": "Hardcoded local paths make the notebook non-reproducible without manual path editing; no relative path or configuration file is provided",
+      "confidence": "high"
+    },
+    {
+      "claim": "No stimulation, fabrication, or actuation protocol parameters are described in the repository",
+      "evidenceType": "missing",
+      "section": "Repository README / Repository file tree",
+      "span": "A Python-based module for analyzing calcium sparks from full-frame confocal video data.",
+      "issue": "As a pure analysis software repository with no linked publication, no information on electrical/optical/chemical stimulation parameters, scaffold composition, or experimental setup is provided",
+      "confidence": "medium"
+    },
+    {
+      "claim": "An ImageJ macro for z-stack maximum projection is included but no ImageJ/Fiji version is specified",
+      "evidenceType": "partial",
+      "section": "Repository file tree",
+      "span": "cell_area/z_stack_max.ijm (754 B)",
+      "issue": "The macro file is present but no ImageJ/Fiji version requirement is documented, and instructions for its use in the preprocessing workflow are absent from the README",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Python package dependencies are specified for the core analysis pipeline (span: \"pip install opencv-python numpy matplotlib scipy pandas pillow xlsxwriter openpyxl\")",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The dependency list is specified only as a manual pip install command (likely in the README), not in a formal dependency manifest (requirements.txt, setup.py, pyproject.toml, or environment.yml). The GitHub API signals confirm no dependency manifest was detected at the repo root. This means reproducible environment reconstruction is not guaranteed — version pinning is absent, so dependency compatibility over time is not enforced.",
+      "confidence": "low"
+    },
+    {
+      "claim": "Default detection parameters are hardcoded in GUI.py: detection threshold 3.5, image magnification 64x, camera pixel size 6.5 µm, pixel binning 1, kernel size 31",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "Hardcoded GUI defaults reflect only the out-of-box configuration, not necessarily the parameters used in any reported experiments. If the paper presents results without explicitly stating these defaults were used unchanged, citing hardcoded GUI defaults as evidence of experimental parameterization is indirect and potentially overclaimed.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/SeasDBG/calciumsparks/tree/55a38f97973c49160ab6af36a24cbdb8c2a4e8d9"
+}

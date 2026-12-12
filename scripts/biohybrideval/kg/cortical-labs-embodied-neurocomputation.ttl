@@ -1,0 +1,89 @@
+@prefix pk: <https://w3id.org/probknow/ontology/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation> a pk:Claim ;
+  rdfs:label "Cortical-Labs/embodied-neurocomputation at 6315299ece is a reproducible, quantitatively validated biohybrid research artifact" ;
+  pk:context "https://github.com/Cortical-Labs/embodied-neurocomputation/tree/6315299ece5e63d827107cf61c1ad63137d550d0" ;
+  pk:context "https://doi.org/10.48550/arXiv.2605.13315" ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/materialDataScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/resolvabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/codeDesignScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/traceabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/constructSpecScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/reproPackageScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/performanceRigorScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/overall> .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/materialDataScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/materialDataScore" ;
+  rdfs:label "Biological Material & Data Disclosure" ;
+  pk:hasScore "0.3800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 04793abb0272a1e1893866829d7b81946afe92491d0dea07bebc2b5691d21c80" ;
+  prov:generatedAtTime "2026-12-12T14:59:31.850Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/resolvabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/resolvabilityScore" ;
+  rdfs:label "Dataset/Design Resolvability" ;
+  pk:hasScore "0.1800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 04793abb0272a1e1893866829d7b81946afe92491d0dea07bebc2b5691d21c80" ;
+  prov:generatedAtTime "2026-12-12T14:59:31.850Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/codeDesignScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/codeDesignScore" ;
+  rdfs:label "Code, Simulation & Design-File Availability" ;
+  pk:hasScore "0.5200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 04793abb0272a1e1893866829d7b81946afe92491d0dea07bebc2b5691d21c80" ;
+  prov:generatedAtTime "2026-12-12T14:59:31.850Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/traceabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/traceabilityScore" ;
+  rdfs:label "Protocol/Design-to-Code Traceability" ;
+  pk:hasScore "0.4200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 04793abb0272a1e1893866829d7b81946afe92491d0dea07bebc2b5691d21c80" ;
+  prov:generatedAtTime "2026-12-12T14:59:31.850Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/constructSpecScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/constructSpecScore" ;
+  rdfs:label "Construct, Fabrication & Model Spec Clarity" ;
+  pk:hasScore "0.6800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 04793abb0272a1e1893866829d7b81946afe92491d0dea07bebc2b5691d21c80" ;
+  prov:generatedAtTime "2026-12-12T14:59:31.850Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/reproPackageScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/reproPackageScore" ;
+  rdfs:label "Reproducibility Package Quality" ;
+  pk:hasScore "0.3500"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 04793abb0272a1e1893866829d7b81946afe92491d0dea07bebc2b5691d21c80" ;
+  prov:generatedAtTime "2026-12-12T14:59:31.850Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/performanceRigorScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/performanceRigorScore" ;
+  rdfs:label "Biohybrid Function Quantification & Validation Rigor" ;
+  pk:hasScore "0.7200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 04793abb0272a1e1893866829d7b81946afe92491d0dea07bebc2b5691d21c80" ;
+  prov:generatedAtTime "2026-12-12T14:59:31.850Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-embodied-neurocomputation/assessment/overall> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/overall" ;
+  rdfs:label "Weighted overall rating (uncalibrated; not a probability)" ;
+  pk:hasScore "0.5037"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 04793abb0272a1e1893866829d7b81946afe92491d0dea07bebc2b5691d21c80" ;
+  prov:generatedAtTime "2026-12-12T14:59:31.850Z"^^xsd:dateTime .

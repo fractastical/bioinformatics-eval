@@ -1,0 +1,342 @@
+/**
+ * BioHybridEval report + records builder.
+ *
+ * Reads scripts/biohybrideval/results/*.json (written by biohybridEval.ts),
+ * validates the corpus (every subject present, current rubric, all seven
+ * dimensions numeric, overall recomputes) and HARD-ERRORS otherwise. Emits:
+ *   - scripts/biohybrideval/biohybrideval-assessments.{csv,json}
+ *   - scripts/biohybrideval/kg/<slug>.ttl  (ProbKnow-style assessment graphs;
+ *     local only, NOT published to any nanopublication network)
+ *   - generated-artifacts/biohybrideval/BioHybridEval-Report.pdf
+ *
+ * Run: pnpm --filter @workspace/scripts run biohybrid-report
+ */
+
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createWriteStream } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import PDFDocument from "pdfkit";
+import type { PipelineResult } from "@workspace/eval-core";
+import { BIOHYBRID_CONFIG, BIOHYBRID_RUBRIC_VERSION, CONTENT_KEY, REPRO_KEYS } from "./biohybrid/config.js";
+import { CORPUS, DIRECTORY_CHECKED_AT, DIRECTORY_URL, PINNED_ON, type Subject } from "./biohybrid/corpus.js";
+import type { InputMeta } from "./biohybridEval.js";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, "../..");
+const RESULT_DIR = path.join(ROOT, "scripts/biohybrideval/results");
+const REC_DIR = path.join(ROOT, "scripts/biohybrideval");
+const PDF_OUT = path.join(ROOT, "generated-artifacts/biohybrideval/BioHybridEval-Report.pdf");
+const REPORT_DATE = "2026-12-12";
+const REPORT_EDITION = "0.1.0";
+const NS = "https://w3id.org/biohybrideval/";
+const PK = "https://w3id.org/probknow/ontology/";
+
+interface Result extends PipelineResult {
+  subject: Subject;
+  input: InputMeta;
+  inputSha256: string;
+  model: string;
+  scoredAt: string;
+}
+
+interface Row {
+  r: Result;
+  s: Subject;
+  dims: Record<string, number>;
+  overall: number;
+  rep: number;
+  func: number;
+  group: "A" | "B";
+}
+
+// PDFKit standard fonts are WinAnsi-only: map common non-WinAnsi glyphs to ASCII.
+function ascii(t: string): string {
+  return t
+    .replace(/[\u2248]/g, "~").replace(/[\u2212]/g, "-").replace(/[\u0394]/g, "delta ")
+    .replace(/[\u2264]/g, "<=").replace(/[\u2265]/g, ">=").replace(/[\u2192]/g, "->")
+    .replace(/[\u00b5\u03bc]/g, "u").replace(/[\u00b1]/g, "+/-")
+    .replace(/[^\x00-\xff\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2022\u00d7]/g, "?");
+}
+
+async function loadRows(): Promise<Row[]> {
+  const rows: Row[] = [];
+  const errors: string[] = [];
+  for (const s of CORPUS) {
+    let r: Result;
+    try {
+      r = JSON.parse(await readFile(path.join(RESULT_DIR, `${s.slug}.json`), "utf8")) as Result;
+    } catch {
+      errors.push(`${s.slug}: result missing`);
+      continue;
+    }
+    if (r.rubricVersion !== BIOHYBRID_RUBRIC_VERSION) errors.push(`${s.slug}: rubric ${r.rubricVersion}`);
+    if (r.subject.commit !== s.commit) errors.push(`${s.slug}: scored commit differs from corpus pin`);
+    const dims: Record<string, number> = {};
+    let overall = 0;
+    for (const d of BIOHYBRID_CONFIG.dimensions) {
+      const v = r.scores.dimensionScores[d.key];
+      if (typeof v !== "number" || !Number.isFinite(v)) errors.push(`${s.slug}: ${d.key} not numeric`);
+      dims[d.key] = v;
+      overall += v * d.weight;
+    }
+    if (Math.round(overall) !== r.scores.overallScore) errors.push(`${s.slug}: overall ${r.scores.overallScore} != recomputed ${overall.toFixed(1)}`);
+    const repW = REPRO_KEYS.reduce((a, k) => a + BIOHYBRID_CONFIG.dimensions.find((d) => d.key === k)!.weight, 0);
+    const rep = REPRO_KEYS.reduce((a, k) => a + dims[k] * BIOHYBRID_CONFIG.dimensions.find((d) => d.key === k)!.weight, 0) / repW;
+    const group = r.input.textSourceUsed === "pmc" || r.input.textSourceUsed === "arxiv" ? "A" : "B";
+    rows.push({ r, s, dims, overall, rep, func: dims[CONTENT_KEY], group });
+  }
+  if (errors.length) throw new Error(`Corpus validation failed:\n${errors.join("\n")}`);
+  return rows;
+}
+
+const DIM_SHORT: Record<string, string> = {
+  materialDataScore: "Mat", resolvabilityScore: "Res", codeDesignScore: "Code",
+  traceabilityScore: "Trace", constructSpecScore: "Spec", reproPackageScore: "Pkg", performanceRigorScore: "Func",
+};
+
+// ---------------------------------------------------------------- records
+function csvCell(v: unknown): string {
+  const s = String(v ?? "");
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+const ttlStr = (s: string) => `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n")}"`;
+
+async function writeRecords(rows: Row[]) {
+  await mkdir(path.join(REC_DIR, "kg"), { recursive: true });
+  const flat = rows.map(({ r, s, dims, overall, rep, func, group }) => ({
+    slug: s.slug, repository: s.repo, commit: s.commit, repository_url: `https://github.com/${s.repo}/tree/${s.commit}`,
+    lab: s.lab, researchers: s.researchers.join("; "), paper_title: s.paperTitle ?? "", paper_doi: s.paperDoi ?? "",
+    evidence_basis: r.input.textSourceUsed, group, input_sha256: r.inputSha256, input_chars: r.input.chars,
+    rubric_version: r.rubricVersion, model: r.model, scored_at: r.scoredAt,
+    ...Object.fromEntries(BIOHYBRID_CONFIG.dimensions.map((d) => [d.key, dims[d.key]])),
+    overall: Number(overall.toFixed(2)), reproducibility: Number(rep.toFixed(2)), function_rigor: func,
+    accessions_found: r.accessions.length, accessions_resolved: r.accessions.filter((a) => a.resolved).length,
+    evidence_items: r.evidenceItems.length,
+    result_file: `scripts/biohybrideval/results/${s.slug}.json`, graph_file: `scripts/biohybrideval/kg/${s.slug}.ttl`,
+  }));
+  const cols = Object.keys(flat[0]);
+  await writeFile(path.join(REC_DIR, "biohybrideval-assessments.csv"),
+    [cols.join(","), ...flat.map((f) => cols.map((c) => csvCell((f as Record<string, unknown>)[c])).join(","))].join("\n") + "\n");
+  await writeFile(path.join(REC_DIR, "biohybrideval-assessments.json"), JSON.stringify(flat, null, 2));
+
+  for (const { r, s, dims, overall } of rows) {
+    const claim = `${NS}claim/${s.slug}`;
+    const lines = [
+      `@prefix pk: <${PK}> .`, `@prefix prov: <http://www.w3.org/ns/prov#> .`,
+      `@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .`, `@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .`, ``,
+      `<${claim}> a pk:Claim ;`,
+      `  rdfs:label ${ttlStr(`${s.repo} at ${s.commit.slice(0, 10)} is a reproducible, quantitatively validated biohybrid research artifact`)} ;`,
+      `  pk:context ${ttlStr(`https://github.com/${s.repo}/tree/${s.commit}`)} ;`,
+      ...(s.paperDoi ? [`  pk:context ${ttlStr(`https://doi.org/${s.paperDoi}`)} ;`] : []),
+      ...BIOHYBRID_CONFIG.dimensions.map((d) => `  pk:hasAssessment <${claim}/assessment/${d.key}> ;`),
+      `  pk:hasAssessment <${claim}/assessment/overall> .`, ``,
+    ];
+    const assess = (key: string, label: string, score: number) => [
+      `<${claim}/assessment/${key}> a pk:Assessment ;`,
+      `  pk:assessmentType ${ttlStr(`biohybrideval/${BIOHYBRID_RUBRIC_VERSION}/${key}`)} ;`,
+      `  rdfs:label ${ttlStr(label)} ;`,
+      `  pk:hasScore "${(score / 100).toFixed(4)}"^^xsd:decimal ;`,
+      `  pk:assessedBy ${ttlStr(r.model)} ;`,
+      `  prov:wasAttributedTo ${ttlStr(`BioHybridEval ${BIOHYBRID_RUBRIC_VERSION} pipeline (${r.model})`)} ;`,
+      `  prov:used ${ttlStr(`input sha256 ${r.inputSha256}`)} ;`,
+      `  prov:generatedAtTime "${r.scoredAt}"^^xsd:dateTime .`, ``,
+    ];
+    for (const d of BIOHYBRID_CONFIG.dimensions) lines.push(...assess(d.key, d.label, dims[d.key]));
+    lines.push(...assess("overall", "Weighted overall rating (uncalibrated; not a probability)", overall));
+    await writeFile(path.join(REC_DIR, "kg", `${s.slug}.ttl`), lines.join("\n"));
+  }
+}
+
+// ---------------------------------------------------------------- PDF
+const INK = "#111418", MUTED = "#5b6470", RULE = "#c8ced6", HEAD = "#1a2230", LINK = "#1f4e99";
+const MARGIN = 60;
+const SERIF = "Times-Roman", SERIF_B = "Times-Bold", SERIF_I = "Times-Italic", SANS = "Helvetica", SANS_B = "Helvetica-Bold";
+
+type Doc = PDFKit.PDFDocument;
+const W = (d: Doc) => d.page.width - MARGIN * 2;
+function ensure(d: Doc, h: number) { if (d.y + h > d.page.height - MARGIN - 20) d.addPage(); }
+function h1(d: Doc, t: string) { ensure(d, 50); d.moveDown(0.7); d.font(SERIF_B).fontSize(13).fillColor(HEAD).text(ascii(t), MARGIN, d.y); d.moveDown(0.3); }
+function h2(d: Doc, t: string) { ensure(d, 40); d.moveDown(0.4); d.font(SERIF_B).fontSize(11).fillColor(HEAD).text(ascii(t), MARGIN, d.y, { width: W(d) }); d.moveDown(0.15); }
+function p(d: Doc, t: string, opts: { italic?: boolean; size?: number; color?: string } = {}) {
+  d.font(opts.italic ? SERIF_I : SERIF).fontSize(opts.size ?? 10.5).fillColor(opts.color ?? INK)
+    .text(ascii(t), MARGIN, d.y, { width: W(d), align: "justify", lineGap: 2 });
+  d.moveDown(0.4);
+}
+function bullets(d: Doc, items: string[], size = 9.8) {
+  for (const it of items) {
+    ensure(d, 24);
+    d.font(SERIF).fontSize(size).fillColor(INK).text(ascii(`\u2022  ${it}`), MARGIN + 8, d.y, { width: W(d) - 8, lineGap: 1.5 });
+    d.moveDown(0.15);
+  }
+  d.moveDown(0.25);
+}
+function link(d: Doc, label: string, url: string, size = 9) {
+  d.font(SANS).fontSize(size).fillColor(LINK).text(ascii(label), MARGIN, d.y, { width: W(d), link: url, underline: false });
+  d.fillColor(INK);
+}
+
+function table(d: Doc, headers: string[], rows: string[][], widths: number[], size = 8.4) {
+  const total = widths.reduce((a, b) => a + b, 0);
+  const scale = W(d) / total;
+  const ws = widths.map((w) => w * scale);
+  const leftCols = headers[0] === "#" ? 2 : 1;
+  const drawRow = (cells: string[], bold: boolean): void => {
+    d.font(bold ? SANS_B : SANS).fontSize(size);
+    const h = Math.max(...cells.map((c, i) => d.heightOfString(ascii(c), { width: ws[i] - 6 }))) + 6;
+    if (d.y + h + 4 > d.page.height - MARGIN - 20) {
+      d.addPage();
+      if (!bold) drawRow(headers, true);
+      d.font(bold ? SANS_B : SANS).fontSize(size);
+    }
+    const y = d.y;
+    let x = MARGIN;
+    cells.forEach((c, i) => {
+      d.fillColor(bold ? HEAD : INK).text(ascii(c), x + 3, y + 3, { width: ws[i] - 6, align: i < leftCols ? "left" : "center" });
+      x += ws[i];
+    });
+    d.moveTo(MARGIN, y + h).lineTo(MARGIN + W(d), y + h).strokeColor(RULE).lineWidth(0.5).stroke();
+    d.y = y + h;
+  };
+  drawRow(headers, true);
+  for (const r of rows) drawRow(r, false);
+  d.x = MARGIN;
+  d.moveDown(0.6);
+}
+
+function firstSentences(t: string, n = 3): string {
+  const s = (t || "").replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+(?=[A-Z(])/);
+  return s.slice(0, n).join(" ").trim();
+}
+function bulletList(t: string, max: number): string[] {
+  return (t || "").split(/\n+/).map((l) => l.replace(/^\s*[-*\u2022\d.)]+\s*/, "").trim()).filter((l) => l.length > 8).slice(0, max);
+}
+const f1 = (n: number) => n.toFixed(1);
+const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+
+function buildPdf(rows: Row[]): Promise<void> {
+  const ranked = [...rows].sort((a, b) => b.overall - a.overall);
+  const A = ranked.filter((r) => r.group === "A");
+  const B = ranked.filter((r) => r.group === "B");
+  const doc = new PDFDocument({ size: "A4", margins: { top: MARGIN, bottom: MARGIN, left: MARGIN, right: MARGIN }, bufferPages: true,
+    info: { Title: "BioHybridEval: Reproducibility and Function-Validation Ratings for Biohybrid Robotics Code", Author: "Joel Dietz (Project Delphi)" } });
+  const out = createWriteStream(PDF_OUT);
+  doc.pipe(out);
+
+  // Title
+  doc.font(SERIF_B).fontSize(18).fillColor(HEAD).text("BioHybridEval", MARGIN, 80, { width: W(doc), align: "center" });
+  doc.moveDown(0.2);
+  doc.font(SERIF).fontSize(13).text("Reproducibility and Function-Validation Ratings for Biohybrid Robotics Code and Publications", { width: W(doc), align: "center" });
+  doc.moveDown(0.8);
+  doc.font(SERIF).fontSize(11).fillColor(INK).text("Joel Dietz", { width: W(doc), align: "center" });
+  doc.font(SERIF_I).fontSize(10).fillColor(INK).text("Project Delphi", { width: W(doc), align: "center" });
+  doc.moveDown(0.3);
+  doc.font(SERIF_I).fontSize(10).fillColor(MUTED).text(`Report edition ${REPORT_EDITION} \u2022 Rubric ${BIOHYBRID_RUBRIC_VERSION} \u2022 ${REPORT_DATE}`, { width: W(doc), align: "center" });
+  doc.moveDown(1.2);
+
+  const n = rows.length;
+  h1(doc, "Abstract");
+  p(doc, `BioHybridEval rates research code from biohybrid robotics and living-machine laboratories, together with the publication each repository accompanies, on seven weighted dimensions. Six dimensions measure transparency and reproducibility: disclosure of biological materials and data, resolvability of datasets and design files, availability of code and design files, traceability from reported results to code, specification of the construct or model, and reproducibility packaging. The seventh, weighted 25%, measures scientific-content rigor: whether the function of the biohybrid system, or of the model used to design it, is quantified and validated against controls or real measurements. The corpus is every distinct repository (${n}) listed in a public directory of biohybrid-robotics researchers, each pinned to an exact commit. ${A.length} subjects were evaluated with the open full text of their associated publication; ${B.length} had no open publication and were evaluated on repository evidence alone. Mean overall rating is ${f1(mean(rows.map((r) => r.overall)))} (range ${f1(ranked[ranked.length - 1].overall)}-${f1(ranked[0].overall)}); mean reproducibility rating ${f1(mean(rows.map((r) => r.rep)))}; mean function-rigor rating ${f1(mean(rows.map((r) => r.func)))}. Ratings are criterion-referenced judgements produced by a language-model pipeline from the supplied evidence. They are not probabilities, and no upstream code was executed.`);
+
+  h1(doc, "1  Corpus");
+  p(doc, `Subjects come from the Biohybrids directory (${DIRECTORY_URL}, data checked ${DIRECTORY_CHECKED_AT}), which lists ${24} researchers and their laboratories' public GitHub repositories, compiled from the speaker list of the 2026 biohybrid-robotics conference. The directory lists 21 repository entries; one (the nano-micromotor analysis tool) appears under two researchers, giving ${n} distinct repositories. Each repository was pinned to its default-branch HEAD commit on ${PINNED_ON}. The associated publication was identified from the repository README or description and matched in Europe PMC, Crossref or arXiv; the basis for each link is recorded in the catalogue. One link (the skeletal-muscle actuator repository) is inferred from the repository description because its README is empty.`);
+  p(doc, `Group A (${A.length} subjects): the open full text of the associated publication was available, from PubMed Central (including NIH author manuscripts) or arXiv. Group B (${B.length} subjects): no associated publication was identified (tools, SDKs, documentation and utilities), or the publication is paywalled; for the ${rows.filter((r) => r.r.input.textSourceUsed === "repo+abstract").length} paywalled papers only the abstract was supplied. The groups are ranked separately because Group B subjects were judged on less evidence.`);
+
+  h1(doc, "2  Method");
+  p(doc, "For each subject an evaluation text was assembled: a header stating the repository, pinned commit, laboratory and publication link basis; the repository README, file tree and the first 3,000 characters of up to three leading source files, all read at the pinned commit; then the publication full text, the abstract, or nothing. The text is capped at 50,000 characters and its SHA-256 hash is recorded with every rating so the input can be verified. Publication text is not redistributed.");
+  p(doc, "The text then passes through a four-stage pipeline built on claude-sonnet-4-6. (1) An extraction agent lists evidence items (positive, partial or missing), each with section and quoted span, and candidate identifiers. (2) Live GitHub signals are fetched for the repository: license, releases, tags, dependency manifests, tests and README depth. These reflect the live default branch at scoring time, not the pinned commit. (3) Identifiers found in the text or repository (DOIs, Zenodo records, GEO/SRA/ENA, DANDI, ModelDB and similar) are resolved against their registries. (4) A scoring agent rates the seven dimensions using the rubric guideposts, while a critic agent independently challenges positive evidence and unresolved identifiers; challenges are appended to the gaps. The weighted overall rating is recomputed from the dimension ratings in code rather than taken from the model.");
+  p(doc, "Each subject was scored once. The extraction stage reads the first 35,000 characters of the evaluation text and the scoring stage reads the first 20,000, so material late in long papers (for example data-availability statements after the references) can be missed. Ratings therefore reflect the supplied evidence as read by the pipeline.");
+
+  h2(doc, "Rubric");
+  table(doc, ["Dimension", "Weight", "Scores highly when"],
+    [
+      ["Biological material & data disclosure", "15", "Cell/tissue source, construct counts and raw force/video/trajectory data are deposited with identifiers"],
+      ["Dataset/design resolvability", "12", "Cited DOIs, accessions, CAD/mesh links and dataset downloads resolve and match"],
+      ["Code, simulation & design-file availability", "12", "Licensed, archived/tagged code with pinned toolchain plus design files needed to rebuild the device"],
+      ["Protocol/design-to-code traceability", "15", "Each figure and processing step maps to a script that loads declared inputs"],
+      ["Construct, fabrication & model spec clarity", "14", "Scaffold, fabrication, stimulation or model/integrator parameters are fully stated"],
+      ["Reproducibility package quality", "7", "Pinned environment, per-figure commands, example inputs and expected outputs"],
+      ["Biohybrid function quantification & validation rigor", "25", "Force, speed, lifespan, sim-to-real error or learning are quantified with N, controls and statistics"],
+    ], [150, 40, 260]);
+  p(doc, "The function dimension has an applicability gate. A tool, SDK, documentation or utility repository that reports no functional result of its own is non-applicable and receives about 50, neither rewarded nor penalized. A tool that validates its own accuracy can score above 50. Videos, single demonstrations or simulations without measured comparison earn nothing on their own. Three ratings are reported for each subject: Reproducibility (dimensions 1-6 renormalized to 100), Function (dimension 7 alone) and Overall (the weighted seven-dimension mean). Function ratings near 50 should be read as 'not applicable or not quantified', not as a middling performance.", { size: 10 });
+
+  h1(doc, "3  Results");
+  const head = ["#", "Subject (repository)", "Rep", "Func", "Overall", ...BIOHYBRID_CONFIG.dimensions.slice(0, 6).map((d) => DIM_SHORT[d.key])];
+  const toRow = (r: Row, i: number) => [String(i + 1), r.s.repo, f1(r.rep), String(r.func), f1(r.overall), ...REPRO_KEYS.map((k) => String(r.dims[k]))];
+  h2(doc, `Group A: publication full text available (${A.length})`);
+  table(doc, head, A.map(toRow), [16, 150, 30, 30, 36, 26, 26, 28, 30, 26, 26], 7.8);
+  ensure(doc, 200);
+  h2(doc, `Group B: repository evidence only (${B.length})`);
+  table(doc, head, B.map(toRow), [16, 150, 30, 30, 36, 26, 26, 28, 30, 26, 26], 7.8);
+  p(doc, "Rep = Reproducibility (dims 1-6 renormalized); Func = function quantification & validation rigor; Mat = material & data disclosure; Res = resolvability; Code = code & design-file availability; Trace = traceability; Spec = construct/model specification; Pkg = reproducibility package. All values are 0-100 ratings.", { size: 8.8, color: MUTED, italic: true });
+
+  const dimMeans = BIOHYBRID_CONFIG.dimensions.map((d) => ({ d, a: mean(A.map((r) => r.dims[d.key])), b: mean(B.map((r) => r.dims[d.key])) }));
+  h2(doc, "Dimension means by group");
+  table(doc, ["Dimension", "Group A mean", "Group B mean", "All"],
+    dimMeans.map(({ d, a, b }) => [d.label, f1(a), f1(b), f1(mean(rows.map((r) => r.dims[d.key])))]), [220, 70, 70, 60]);
+  const weakest = [...dimMeans].sort((x, y) => mean(rows.map((r) => r.dims[x.d.key])) - mean(rows.map((r) => r.dims[y.d.key])))[0];
+  const nonApp = rows.filter((r) => r.func >= 45 && r.func <= 55).length;
+  p(doc, `Across all ${n} subjects the lowest-rated dimension is "${weakest.d.label}" (mean ${f1(mean(rows.map((r) => r.dims[weakest.d.key])))}). Group A means overall ${f1(mean(A.map((r) => r.overall)))} versus ${f1(mean(B.map((r) => r.overall)))} for Group B; the difference partly reflects the larger body of evidence available for Group A and should not be read as a quality comparison between laboratories. ${nonApp} subjects received a function rating between 45 and 55, the band used for non-applicable or unquantified functional claims.`);
+
+  h1(doc, "4  Worked examples");
+  const ex = [A[0], A[A.length - 1], [...B].sort((a, b) => b.rep - a.rep)[0]].filter((x, i, arr) => x && arr.indexOf(x) === i);
+  const exLabel = ["Highest overall rating with publication text", "Lowest overall rating with publication text", "Highest reproducibility rating on repository evidence alone"];
+  ex.forEach((r, i) => {
+    h2(doc, `${exLabel[i]}: ${r.s.repo}`);
+    p(doc, `Overall ${f1(r.overall)}, Reproducibility ${f1(r.rep)}, Function ${r.func}. ${firstSentences(r.r.scores.summary, 4)}`, { size: 10 });
+    const fs = bulletList(r.r.scores.findings, 3), gs = bulletList(r.r.scores.gaps, 3);
+    if (fs.length) { doc.font(SERIF_I).fontSize(9.8).fillColor(MUTED).text("Findings cited by the scorer", MARGIN, doc.y); bullets(doc, fs, 9.5); }
+    if (gs.length) { doc.font(SERIF_I).fontSize(9.8).fillColor(MUTED).text("Gaps cited by the scorer", MARGIN, doc.y); bullets(doc, gs, 9.5); }
+  });
+
+  h1(doc, "5  Catalogue of evaluated subjects");
+  p(doc, "Each entry lists the pinned repository (linked), the associated publication and how it was linked, the evidence basis, all seven ratings, the input hash, and an excerpt of the scorer's summary, gaps and recommendations. The full record for each subject, including every evidence item and resolved identifier, is in the accompanying results file named after its slug.", { size: 10 });
+  ranked.forEach((r, i) => {
+    ensure(doc, 150);
+    h2(doc, `${i + 1}. ${r.s.repo}  (Group ${r.group})`);
+    link(doc, `https://github.com/${r.s.repo}/tree/${r.s.commit}`, `https://github.com/${r.s.repo}/tree/${r.s.commit}`, 8.5);
+    doc.moveDown(0.15);
+    p(doc, `${r.s.lab}; ${r.s.researchers.join(", ")}. Publication: ${r.s.paperTitle ? `"${r.s.paperTitle}"` : "none identified"}${r.s.paperDoi ? ` (doi:${r.s.paperDoi})` : ""}. ${r.s.linkBasis} Evidence basis: ${({ pmc: "publication full text (PMC)", arxiv: "publication full text (arXiv)", "repo+abstract": "repository plus abstract", repo: "repository only" } as Record<string, string>)[r.r.input.textSourceUsed]}; input ${r.r.input.chars.toLocaleString("en-US")} characters, sha256 ${r.r.inputSha256.slice(0, 16)}...`, { size: 9.3, color: MUTED });
+    p(doc, `Ratings: Overall ${f1(r.overall)} | Rep ${f1(r.rep)} | Func ${r.func} | ` + REPRO_KEYS.map((k) => `${DIM_SHORT[k]} ${r.dims[k]}`).join(" | ") + `. Identifiers resolved: ${r.r.accessions.filter((a) => a.resolved).length}/${r.r.accessions.length}. Evidence items: ${r.r.evidenceItems.length}.`, { size: 9.5 });
+    p(doc, firstSentences(r.r.scores.summary, 3), { size: 9.8 });
+    const gaps = bulletList(r.r.scores.gaps, 3), recs = bulletList(r.r.scores.recommendations, 2);
+    if (gaps.length) { doc.font(SERIF_I).fontSize(9.5).fillColor(MUTED).text("Main gaps", MARGIN, doc.y); bullets(doc, gaps, 9.2); }
+    if (recs.length) { doc.font(SERIF_I).fontSize(9.5).fillColor(MUTED).text("Recommendations", MARGIN, doc.y); bullets(doc, recs, 9.2); }
+  });
+
+  h1(doc, "6  Limitations");
+  bullets(doc, [
+    "Ratings are produced by one language-model pipeline (claude-sonnet-4-6) in a single pass per subject. Test-retest and cross-model agreement were not measured for this corpus. Small differences between subjects (a few points) should not be interpreted.",
+    "Spot check: for four subjects (skeletal-muscle actuator, CL API documentation, SORS, xenobots) the author compared scorer statements about licenses, releases, CI and deposited files against the GitHub API and the inputs; they matched. The check found two identifier-extraction errors, both corrected before final scoring: Zenodo GitHub-badge numbers (which carry the GitHub repository id) were being read as Zenodo DOIs, and Crossref funder-registry IDs (10.13039/...) were being treated as data DOIs. The pipeline now drops both and, where a badge is present, substitutes the repository's real Zenodo archive DOI (for xenobots, 10.5281/zenodo.4435617). A related fix makes identifiers found only in repository files go through the same registry check as those in the paper text (previously they were listed as unverified). The two affected subjects were re-scored.",
+    "No repository code was built or executed. Reproducibility ratings judge whether reproduction is documented and packaged, not whether it succeeds.",
+    "Group B subjects were judged on README, file tree and leading source files only, and three of them are documentation or small utilities. Their ratings are not comparable to Group A ratings.",
+    "The scoring stage reads the first 20,000 characters of each input. Supplementary materials, data-availability statements placed late in a paper, and repository files beyond the first three source files were not seen.",
+    "Repository signals (license, releases, tests) were fetched from the live default branch at scoring time; the evaluation text was read at the pinned commit. They agree unless the repository changed between pinning and scoring.",
+    "Publication links were found by title or README citation. One link is inferred from a repository description. Repositories can accompany several papers; only one was evaluated per repository.",
+    "The corpus is defined by one directory of conference speakers and is not a representative sample of biohybrid robotics.",
+    "Scoring of a laboratory's code is not a judgement of its science. Paywalled papers could not be supplied, which lowers evidence availability rather than demonstrating missing disclosure.",
+  ], 9.6);
+
+  h1(doc, "7  Records and availability");
+  p(doc, `Per-subject results (rubric, input hash, all evidence items, resolved identifiers, dimension ratings and scorer text), a flat assessment table in CSV and JSON, and one RDF/Turtle assessment graph per subject are produced with this report. Each graph links a claim (the pinned repository) to eight assessments (seven dimensions plus overall) with the rating serialized as pk:hasScore = rating/100, assessor and generation time. These graphs are local records under the namespace ${NS}; they have not been signed or published to a nanopublication network. Rubric ${BIOHYBRID_RUBRIC_VERSION} is pre-1.0 and may change after validation.`);
+  p(doc, "Disclosure: the ratings, summaries and recommendations were generated with AI assistance (Anthropic Claude); a sample of scorer statements was checked against the inputs and repositories (Section 6). None of the evaluated repositories belongs to the author's GitHub account.", { size: 10 });
+
+  // page numbers
+  const range = doc.bufferedPageRange();
+  for (let i = range.start; i < range.start + range.count; i++) {
+    doc.switchToPage(i);
+    doc.font(SANS).fontSize(8).fillColor(MUTED).text(`BioHybridEval ${REPORT_EDITION} \u2022 ${i + 1} / ${range.count}`, MARGIN, doc.page.height - MARGIN + 20, { width: W(doc), align: "center", lineBreak: false });
+  }
+  doc.end();
+  return new Promise((res, rej) => { out.on("finish", () => res()); out.on("error", rej); });
+}
+
+async function main() {
+  const rows = await loadRows();
+  await writeRecords(rows);
+  await mkdir(path.dirname(PDF_OUT), { recursive: true });
+  await buildPdf(rows);
+  console.log(`Wrote ${rows.length} records and ${PDF_OUT}`);
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });

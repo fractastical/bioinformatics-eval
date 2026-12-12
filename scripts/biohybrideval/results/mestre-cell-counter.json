@@ -1,0 +1,163 @@
+{
+  "subject": {
+    "slug": "mestre-cell-counter",
+    "repo": "rafamestre/cell-counter",
+    "commit": "e10a44178c4a9e6ef4d33c95f7600c223c3ae603",
+    "lab": "Biohybrid Futures",
+    "researchers": [
+      "Rafael Mestre"
+    ],
+    "textSource": "repo",
+    "paperTitle": null,
+    "paperDoi": null,
+    "linkBasis": "No README and no associated publication."
+  },
+  "input": {
+    "slug": "mestre-cell-counter",
+    "sha256": "ce7088fbdec515e5025555fc39e1829135b1465e8350b4689aee5058a8a7866a",
+    "chars": 3944,
+    "paperChars": 0,
+    "repoFiles": 11,
+    "textSourceUsed": "repo",
+    "builtAt": "2026-12-12T14:34:08.037Z"
+  },
+  "inputSha256": "ce7088fbdec515e5025555fc39e1829135b1465e8350b4689aee5058a8a7866a",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T15:04:33.113Z",
+  "seconds": 58,
+  "scores": {
+    "overallScore": 29,
+    "dimensionScores": {
+      "materialDataScore": 32,
+      "resolvabilityScore": 28,
+      "codeDesignScore": 18,
+      "traceabilityScore": 22,
+      "constructSpecScore": 20,
+      "reproPackageScore": 8,
+      "performanceRigorScore": 50
+    },
+    "summary": "This is a standalone tool repository (cell-counter) with no associated publication, no README, no license, and no dependency manifest, representing a near-minimal code dump. The single Python script (count.py) implements Canny edge detection and Hough circle transform for cell counting, but all critical parameters (Hough thresholds, color feature bounds) are hard-coded with no rationale, and the deprecated NumPy dtype syntax (np.bool, np.int) renders the code non-functional on any NumPy ≥ 1.24 installation. No ground-truth annotations, quantitative performance metrics, or biological metadata are provided, making independent validation or reproduction effectively impossible without substantial manual reconstruction.",
+    "dataSourcesFound": 0,
+    "datasetsFound": 0,
+    "citationsFound": 0,
+    "findings": "- The repository is publicly accessible and pinned to a specific commit (e10a44178c4a9e6ef4d33c95f7600c223c3ae603), providing a fixed reference point.\n- A single functional Python script (count.py) is present, implementing a recognizable computer-vision pipeline (Canny + Hough circles + color-based filtering) that covers the core algorithmic steps.\n- Example images are included in the repository (normal.jpg, resized_normal.jpg, Canny.png, Hough.png, Result.png, screenshot1-4.png), giving at least one worked example input and partial visual output.\n- The code uses well-established, open-source libraries (OpenCV, NumPy, Matplotlib, PIL), which are freely available.",
+    "gaps": "- No README file is present; there is no description of purpose, usage instructions, input/output format, or any contextual information.\n- No license file is present, making the legal reuse status of the code undefined.\n- No dependency manifest (requirements.txt, conda environment file, setup.py) is provided, and no library versions are pinned; the deprecated np.bool and np.int syntax causes runtime errors on NumPy ≥ 1.24.\n- No associated publication is identified, so the biological context, cell type, species, imaging protocol, and intended use case are entirely unknown.\n- Hard-coded Hough transform parameters (dp=1, minDist=20, param1=90, param2=13, minRadius=20, maxRadius=35) and color thresholds (150<R<220, 140<G<190, 160<B<210) are unexplained with no derivation, calibration procedure, or sensitivity analysis.\n- No ground-truth annotations are provided for any example image, and no quantitative performance metrics (precision, recall, F1, counting error) are reported or computable from the repository.\n- No containerization (Dockerfile), CI pipeline, or automated tests are present.\n- The repository has not been updated in over 75 months (last push 2020-10-11), increasing the risk of further dependency drift.\n- No external data archive (Zenodo, Figshare, etc.) or DOI is associated with the repository.\n- The number of biological replicates or image conditions for which the tool was validated is not stated anywhere.\n- [Critic] The repository has 11 top-level entries but no README or dependency manifest, so the purpose and contents of the 10 files other than count.py are entirely undocumented — if any of those files are required inputs, calibration data, or auxiliary scripts, their role in the reported results cannot be assessed.\n- [Critic] No ground-truth validation data or benchmark results are present in the repository, making it impossible to assess the accuracy of the Hough circle transform parameterisation (dp=1, minDist=20, param1=90, param2=13, minRadius=20, maxRadius=35) for the specific cell type and imaging conditions described in the paper.\n- [Critic] The repository carries no license, meaning the code's reusability and redistribution status are legally undefined, which is a reproducibility concern for any downstream audit or replication attempt.",
+    "recommendations": "- Add a comprehensive README describing the tool's purpose, the biological context (cell type, imaging modality, magnification), installation steps, and a worked example with expected output.\n- Add a LICENSE file (e.g., MIT or Apache 2.0) to clarify reuse rights.\n- Provide a pinned dependency manifest (e.g., requirements.txt with explicit version pins such as opencv-python==4.8.0, numpy==1.23.5) and fix deprecated np.bool/np.int to np.bool_/np.int_ for NumPy ≥ 1.24 compatibility.\n- Document and justify all hard-coded parameters (Hough circle settings, color thresholds) in comments or a configuration file, ideally with a brief sensitivity analysis showing robustness to parameter variation.\n- Supply ground-truth annotated images and a quantitative evaluation script reporting precision, recall, and counting error so users can assess tool accuracy.\n- Add a Dockerfile or conda environment file and a CI workflow (GitHub Actions) that runs a minimal smoke test on the included example image.\n- Archive the repository to Zenodo or a similar platform to obtain a citable DOI and ensure long-term accessibility.\n- Deposit any additional validation images (beyond the single example) in a citable data repository (e.g., Zenodo, Figshare) with metadata describing the imaging conditions and cell biology context."
+  },
+  "accessions": [],
+  "evidenceItems": [
+    {
+      "claim": "No README file is present in the repository, providing no documentation of purpose, usage, dependencies, or context.",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "The repository has no README at this commit.",
+      "issue": "Complete absence of README means there is no documentation of what the tool does, how to run it, what inputs it expects, or what outputs it produces.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No associated publication is identified for this repository.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "Associated publication: none identified.",
+      "issue": "Without an associated publication, the biological context, experimental conditions, and validation of the cell-counting approach cannot be assessed.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository contains a single Python script (count.py) implementing cell detection via Canny edge detection and Hough circle transform using OpenCV.",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "count.py (4172 B); edges = cv2.Canny(img_g,50,100,L2gradient=False); circles = cv2.HoughCircles(img_g,cv2.HOUGH_GRADIENT,dp=1,minDist=20,param1=90,param2=13,minRadius=20,maxRadius=35)",
+      "confidence": "high"
+    },
+    {
+      "claim": "Python package dependencies (cv2/OpenCV, numpy, matplotlib, PIL) are used but no requirements.txt, conda environment file, or version specifications are provided.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "import cv2; import numpy as np; import matplotlib.pyplot as plt; import PIL",
+      "issue": "No dependency manifest (requirements.txt, setup.py, environment.yml) is present, making it impossible to reproduce the exact software environment.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The cell type, species, biological material, and imaging protocol for the cells being counted are not disclosed anywhere in the repository.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "count.py; normal.jpg; resized_normal.jpg (no metadata or documentation present)",
+      "issue": "No information about cell line, species, passage number, culture conditions, staining protocol, or microscopy modality is provided.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Hard-coded color feature thresholds are used for circle classification (150<R<220, 140<G<190, 160<B<210) with no explanation of their derivation or calibration.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "if (150<features[i,0]<220)and(140<features[i,1]<190)and(160<features[i,2]<210):",
+      "issue": "No calibration data, rationale, or generalizability assessment is provided for these thresholds; they appear tuned to a specific unlabelled image.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Hard-coded Hough circle transform parameters (dp=1, minDist=20, param1=90, param2=13, minRadius=20, maxRadius=35) are used with no documented rationale or sensitivity analysis.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "circles = cv2.HoughCircles(img_g,cv2.HOUGH_GRADIENT,dp=1,minDist=20,param1=90,param2=13,minRadius=20,maxRadius=35)",
+      "issue": "No explanation of how these parameters were chosen, what cell size/resolution they correspond to, or how performance varies with parameter changes.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository contains example images (normal.jpg, resized_normal.jpg, Canny.png, Hough.png, Result.png, screenshot1-4.png) but no ground-truth annotations or quantitative performance metrics.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "Canny.png; Hough.png; Result.png; normal.jpg; resized_normal.jpg; screenshot1.png; screenshot2.png; screenshot3.png; screenshot4.png",
+      "issue": "No ground-truth cell count labels, precision/recall metrics, or validation dataset are provided, making reproducibility and accuracy assessment impossible.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The code uses deprecated NumPy boolean dtype syntax (np.bool, np.int) which is removed in NumPy >= 1.24, creating a reproducibility barrier.",
+      "evidenceType": "partial",
+      "section": "Repository file tree",
+      "span": "features = np.zeros( (nbCircles,3), dtype=np.int); selectedCircles = np.zeros( (nbCircles), np.bool)",
+      "issue": "np.bool and np.int were deprecated in NumPy 1.20 and removed in 1.24; the code will raise TypeError on modern NumPy versions with no documented workaround.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No raw data (microscopy images beyond the single example), trajectories, or quantitative output files are deposited in any external repository (Zenodo, Figshare, etc.).",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "(entire file listing of 11 files contains no data deposit references or accession IDs)",
+      "issue": "No data availability statement and no external data deposit; reproducibility with other datasets is not possible.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The number of constructs, organisms, cultures, or biological replicates for which the tool was validated is not stated.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "(no documentation present in any file)",
+      "issue": "Without N values or validation experiments, the statistical robustness of the counting method cannot be evaluated.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No license file is present in the repository.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "(file listing contains no LICENSE file)",
+      "issue": "Absence of a license means the legal terms for reuse, modification, or redistribution are undefined.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The showCircles function definition is truncated in the available source listing, suggesting the full code may be incomplete or the listing cut off.",
+      "evidenceType": "partial",
+      "section": "Repository file tree",
+      "span": "for i in range(nbCircl (truncated)",
+      "issue": "The source listing ends mid-function; while this may be a truncation of the evidence supplied rather than the file itself, it warrants noting for reproducibility review.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The repository contains a single Python script (count.py) implementing cell detection via Canny edge detection and Hough circle transform using OpenCV.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The claim is accurate as far as it goes, but the confidence rating of [high] may be slightly overclaimed given the repository's minimal provenance signals: no README, no license, no tests, no dependency manifest, no CI, no published releases or tags, and no archived snapshot. The repository has 11 top-level entries, meaning count.py is one of several files whose roles and relationships are undocumented. The script's fitness for purpose (accuracy, generalisability, validation against ground-truth cell counts) is entirely undemonstrated by the repository itself. If the paper claims this tool was used to generate quantitative results, that claim is only weakly supported by a single undocumented, unvalidated script last pushed 75 months ago with 1 star and no community uptake.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/rafamestre/cell-counter/tree/e10a44178c4a9e6ef4d33c95f7600c223c3ae603"
+}

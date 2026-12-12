@@ -1,0 +1,175 @@
+{
+  "subject": {
+    "slug": "cortical-labs-cl-api-doc",
+    "repo": "Cortical-Labs/cl-api-doc",
+    "commit": "a6726472cb3375ebcd836ec2dd239ebff7a1624a",
+    "lab": "Cortical Labs",
+    "researchers": [
+      "Brett Kagan"
+    ],
+    "textSource": "repo",
+    "paperTitle": null,
+    "paperDoi": null,
+    "linkBasis": "Documentation repository; no associated publication."
+  },
+  "input": {
+    "slug": "cortical-labs-cl-api-doc",
+    "sha256": "2a2b2275985e9c7b5023ac43759d345d8249603692c0c63e65d707063f0681a0",
+    "chars": 11008,
+    "paperChars": 0,
+    "repoFiles": 13,
+    "textSourceUsed": "repo",
+    "builtAt": "2026-12-12T14:34:03.257Z"
+  },
+  "inputSha256": "2a2b2275985e9c7b5023ac43759d345d8249603692c0c63e65d707063f0681a0",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T14:57:50.804Z",
+  "seconds": 79,
+  "scores": {
+    "overallScore": 29,
+    "dimensionScores": {
+      "materialDataScore": 8,
+      "resolvabilityScore": 18,
+      "codeDesignScore": 28,
+      "traceabilityScore": 38,
+      "constructSpecScore": 22,
+      "reproPackageScore": 18,
+      "performanceRigorScore": 50
+    },
+    "summary": "This repository is an explicitly pre-release API documentation SDK for the Cortical Labs CL1 platform (a living-neuron MEA computing system), with no associated publication and no deposited experimental data. The repository provides useful illustrative Jupyter notebooks demonstrating the closed-loop API (spike detection, recording to HDF5, stimulation, raw data reading) with concrete hardware specifications (64 electrodes, 25 kHz, 16-bit samples, 0.195 µV/LSB), but is severely incomplete: no biological material disclosure, no dependency manifest or license, no example data files, no stimulation parameter documentation, no version pinning for the proprietary 'cl' package, and no performance or validation results. As a standalone SDK/documentation repository with no associated study text, dimension 7 is treated as non-applicable (≈50), and the transparency dimensions are scored against what the repository itself provides, which remains at an early pre-release level.",
+    "dataSourcesFound": 0,
+    "datasetsFound": 0,
+    "citationsFound": 0,
+    "findings": "- Hardware acquisition parameters are concretely specified: 64-electrode MEA, 25,000 frames/second, 40 µs frame interval, 16-bit signed samples, 0.195 µV/LSB conversion factor (CL-05).\n- Spike object schema is documented with channel, timestamp, and 75-sample (1 ms pre + 2 ms post) µV waveform offset by rolling mean (CL-01).\n- Closed-loop API design is well-illustrated: configurable ticks_per_second, stop_after_seconds/frames, per-electrode stimulation via neurons.stim() (CL-01).\n- Recording subsystem writes to HDF5 with PyTables/h5py access; root.samples and spike tables are shown (CL-02).\n- In-memory ring buffer supports up to 5 seconds of past data accessible via neurons.read() (CL-05).\n- Real-time visualiser is provided as a standalone HTML/JS module suggesting a browser-based data stream interface (CL-04).\n- Repository is publicly accessible at a pinned commit (a6726472) with 380 stars and an active GitHub Issues channel for community feedback.\n- README explicitly acknowledges pre-release status and incompleteness, setting honest expectations.",
+    "gaps": "- No biological material disclosure whatsoever: cell type, species, tissue source, passage number, differentiation/culture protocol, culture duration, construct counts, and MEA chip batch details are entirely absent.\n- No raw experimental data (spike recordings, electrode traces, example HDF5 files) deposited anywhere; no accession numbers or external data links of any kind.\n- The proprietary 'cl' Python package has no version number, no PyPI/conda package name, no installation instructions, and no dependency manifest at the repository root.\n- No license file detected; the repository cannot legally be reused or redistributed.\n- Stimulation notebook (CL-06) is essentially empty: no voltage, current, pulse width, frequency, waveform shape, or charge-balance parameters documented.\n- On-device spike detection algorithm, threshold settings, and any filtering pipeline are undisclosed.\n- No performance or validation measurements anywhere: spike rates, firing statistics, signal-to-noise ratios, or task-performance metrics with N, controls, or statistics are absent.\n- No CI/CD, no test suite, no Dockerfile, no tagged releases, and no archived DOI (e.g., Zenodo snapshot).\n- No pinned dependency versions for any Python package used in the notebooks (numpy, matplotlib, tables, h5py).\n- No example data files or expected outputs are shipped, making notebook execution impossible without proprietary CL1 hardware.\n- [Critic] The repository has no license file detected, meaning the legal terms under which the API documentation and any associated code can be reused, reproduced, or built upon are undefined — this is relevant for reproducibility claims in a paper citing this repository as a resource.\n- [Critic] No dependency manifest is present in the repository, so the specific versions of PyTables, h5py, numpy, or other libraries required to reproduce the described workflows (HDF5 reading, spike array handling) are unspecified and cannot be independently reconstructed.\n- [Critic] The repository has no tests directory and no CI configuration, meaning none of the documented API behaviors (loop ticks, stim calls, ring buffer reads, HDF5 output format) have publicly verifiable automated validation against any version of the actual hardware or software.",
+    "recommendations": "- Publish the 'cl' package on PyPI or conda-forge with a versioned release and provide a requirements.txt or pyproject.toml with pinned dependencies for all notebooks.\n- Add a LICENSE file (e.g., Apache 2.0 or MIT) to enable legal reuse.\n- Deposit at least one example HDF5 recording file (even synthetic/anonymised) on Zenodo or figshare with a DOI, and reference it in the notebooks so users can run the data-analysis cells without live hardware.\n- Document all stimulation parameters in CL-06 (pulse amplitude in µV or µA, pulse width in µs, waveform shape, inter-pulse interval, charge balance method).\n- Disclose the spike detection algorithm: threshold method (e.g., multiple of RMS noise), filter settings (bandpass cutoff, order), and any refractory period.\n- Provide biological material metadata in the README or a dedicated METHODS.md: cell type (e.g., iPSC-derived cortical neurons), species, supplier, passage/differentiation day range, seeding density, and culture media.\n- Create a tagged GitHub release and an archived Zenodo snapshot of the repository to ensure long-term citability and version stability.\n- Add a CI workflow (GitHub Actions) to at least lint and statically check notebooks (e.g., nbformat validation) so notebook integrity is verified on each push.\n- Document any simulator or hardware-emulation mode that would allow notebook execution without a physical CL1 device, lowering the barrier for reviewers and collaborators.\n- Include quantitative performance benchmarks (e.g., closed-loop latency distribution, spike detection false-positive rate on labelled data) with N and variance to begin building a validation record."
+  },
+  "accessions": [],
+  "evidenceItems": [
+    {
+      "claim": "Repository is explicitly described as pre-release documentation with many things not yet documented or documented fully, and no associated publication is identified.",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "Many important things have yet to be documented (or documented fully), and this repository will be updated as we head towards our product launch in March, and beyond.",
+      "issue": "No associated peer-reviewed publication is linked; the repository is pre-release documentation only, making independent reproducibility evaluation against published claims impossible.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The CL1 platform uses lab-grown human cortical neurons ('brain cells') as the biological computing substrate.",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "anyone with a little bit of Python coding experience will be able to rapidly iterate on low-latency closed loop brain cell experiment designs",
+      "issue": "Cell type is referred to only colloquially as 'brain cells'; no species, cell line, passage number, differentiation protocol, culture duration, or batch count is disclosed anywhere in the repository.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The CL1 system records from 64 electrodes at a fixed rate of 25,000 frames per second (one frame every 40 µs), with raw 16-bit signed samples converted to µV by multiplying by 0.195.",
+      "evidenceType": "positive",
+      "section": "Repository file tree / CL-05. Reading Raw Data.ipynb",
+      "span": "A frame contains a single sample from each of the 64 electrodes. The system runs at a fixed 25,000 frames per second - one every 40 µs. To convert the raw sample value to µV, multiply it by 0.195.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Spike detection is performed on-device; spike objects expose channel, timestamp, and a 75-sample (1 ms before + 2 ms from detection) numpy array of µV values, offset by rolling mean.",
+      "evidenceType": "positive",
+      "section": "Repository file tree / CL-01. Detecting and Reacting to Spikes.ipynb",
+      "span": "Spike objects expose the following properties: channel, timestamp, samples — Numpy array of 75 floating point µV sample values around timestamp. Sample values are provided in floating point µV, and have been offset by the rolling mean sample value of the channel to centre the waveform around zero.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The closed-loop API ('neurons.loop') supports configurable ticks per second and can automatically stop after a specified duration; stimulation is triggered per electrode via neurons.stim().",
+      "evidenceType": "positive",
+      "section": "Repository file tree / CL-01. Detecting and Reacting to Spikes.ipynb",
+      "span": "with cl.open() as neurons: for tick in neurons.loop(ticks_per_second=1000, stop_after_seconds=5): for spike in tick.analysis.spikes: neurons.stim(spike.channel, 1)",
+      "confidence": "high"
+    },
+    {
+      "claim": "Recordings are saved to HDF5 files and can be read with PyTables or h5py; recorded data includes raw samples (root.samples) and spikes.",
+      "evidenceType": "positive",
+      "section": "Repository file tree / CL-02. Recording.ipynb",
+      "span": "Recordings can be opened with standard PyTables and h5py HDF5 libraries, both of which are provided. Using PyTables is recommended. Raw samples can be easily retrieved from a recording: h5_file.root.samples[0:1]",
+      "confidence": "high"
+    },
+    {
+      "claim": "No stimulation parameters (voltage, frequency, pulse width, waveform shape) are documented; the stimulation notebook is essentially empty.",
+      "evidenceType": "missing",
+      "section": "Repository file tree / CL-06. Stimulation.ipynb",
+      "span": "CL-06. Stimulation.ipynb (859 B)",
+      "issue": "The stimulation notebook is only 859 bytes, indicating it contains little or no content. No stimulation voltage, current, pulse width, frequency, or waveform parameters are disclosed anywhere in the repository.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No raw experimental data (spike recordings, raw electrode traces, example HDF5 files) are deposited in any public repository or referenced with an accession number.",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "This repository contains an early look at the CL API documentation for the Cortical Labs CL1 platform.",
+      "issue": "No data deposit (Zenodo, Figshare, DANDI, etc.) or accession ID is mentioned anywhere in the repository. All notebooks reference live hardware connections (cl.open()) with no bundled example data.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The 'cl' Python package is required to run all notebooks, but no version number, installation instructions, PyPI/conda package name, or dependency list is provided.",
+      "evidenceType": "missing",
+      "section": "Repository file tree / CL-00. Hello, Neurons.ipynb; CL-01. Detecting and Reacting to Spikes.ipynb",
+      "span": "import cl",
+      "issue": "The proprietary 'cl' library is imported throughout but is not available on any public index; no version pinning, requirements.txt, environment.yml, or installation guide is present in the repository.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No biological material disclosure is provided: cell type, species, tissue source, passage number, differentiation/culture protocol, culture duration, number of constructs/MEA chips, or batch counts are entirely absent.",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "For more detailed information relating to our work, please refer to the further information page on our website.",
+      "issue": "All biological characterisation is deferred to an external website with no archived or versioned content; none of the required ARRIVE/reproducibility fields appear in the repository itself.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No performance measurements (spike rates, firing statistics, learning/task performance, signal-to-noise ratios) with N, controls, or statistics are reported anywhere in the repository.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "CL-00. Hello, Neurons.ipynb ... CL-06. Stimulation.ipynb",
+      "issue": "The repository is purely API documentation; no quantitative experimental results, effect sizes, statistical tests, or sample sizes are reported.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The on-device spike detection algorithm, threshold settings, and any filtering parameters are not disclosed.",
+      "evidenceType": "missing",
+      "section": "Repository file tree / CL-01. Detecting and Reacting to Spikes.ipynb",
+      "span": "A Spike object is created for each spike detected by the system",
+      "issue": "Spike detection is described as happening on-device but the algorithm, threshold criteria, bandpass filter specifications, and configurable parameters are not documented anywhere in the repository.",
+      "confidence": "high"
+    },
+    {
+      "claim": "A real-time visualiser is provided as a standalone HTML/JavaScript module (CL-04), suggesting a browser-based WebSocket or similar data stream interface.",
+      "evidenceType": "partial",
+      "section": "Repository file tree / CL-04. Real-Time Visualisation.ipynb",
+      "span": "CL-04. Example Visualiser.html (912 B); CL-04. Example Visualiser.mjs (4462 B)",
+      "issue": "The visualiser files are present but the data stream protocol, port numbers, authentication, and format are not documented in the README; the associated notebook (CL-04) would need to be inspected for completeness.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The system supports reading up to 5 seconds of past data from an in-memory ring buffer accessible via neurons.read().",
+      "evidenceType": "positive",
+      "section": "Repository file tree / CL-05. Reading Raw Data.ipynb",
+      "span": "It is possible to read from up to 5 seconds in the past: frames = neurons.read(25000, neurons.timestamp() - 25000)",
+      "confidence": "high"
+    },
+    {
+      "claim": "The CL1 system records from 64 electrodes at a fixed rate of 25,000 frames per second (one frame every 40 µs), with raw 16-bit signed samples converted to µV by multiplying by 0.195.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The cited span is documentation prose, not independently verified hardware specification or calibration data. The 0.195 µV/bit conversion factor and 25 kHz rate are asserted in the API documentation without reference to a datasheet, calibration certificate, or peer-reviewed characterization of the CL1 hardware. The repository has no releases, no tags, no CI, and no dependency manifest, so the documentation cannot be cross-checked against a versioned, validated codebase. The claim is internally consistent but rests entirely on unverified vendor documentation.",
+      "confidence": "low"
+    },
+    {
+      "claim": "Spike detection is performed on-device; spike objects expose channel, timestamp, and a 75-sample (1 ms before + 2 ms from detection) numpy array of µV values, offset by rolling mean.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The span describes the software API contract (what the spike object exposes) but provides no evidence about the on-device detection algorithm, its threshold logic, noise floor, or false-positive/negative rates. Claiming detection is 'performed on-device' without any characterization of the detection algorithm or its validation is an overclaim relative to the evidence, which only documents the data structure returned to the user.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/Cortical-Labs/cl-api-doc/tree/a6726472cb3375ebcd836ec2dd239ebff7a1624a"
+}

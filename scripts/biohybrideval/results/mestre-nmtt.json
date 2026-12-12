@@ -1,0 +1,203 @@
+{
+  "subject": {
+    "slug": "mestre-nmtt",
+    "repo": "rafamestre/NMTT-nanomicromotor-tracking-tool",
+    "commit": "6f4f0fa28d9c5c51db7d8bcfb7a10c4593d2d924",
+    "lab": "Biohybrid Futures",
+    "researchers": [
+      "Rafael Mestre"
+    ],
+    "textSource": "repo",
+    "paperTitle": null,
+    "paperDoi": null,
+    "linkBasis": "Tool repository with a Zenodo software DOI; cites application papers but no paper presenting the tool."
+  },
+  "input": {
+    "slug": "mestre-nmtt",
+    "sha256": "6fefb39abb4e56f48b57a487fd1ef96de66e753bdabcdbe42df967e88aae1721",
+    "chars": 16965,
+    "paperChars": 0,
+    "repoFiles": 4,
+    "textSourceUsed": "repo",
+    "builtAt": "2026-12-12T14:34:07.695Z"
+  },
+  "inputSha256": "6fefb39abb4e56f48b57a487fd1ef96de66e753bdabcdbe42df967e88aae1721",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T15:03:31.271Z",
+  "seconds": 71,
+  "scores": {
+    "overallScore": 55,
+    "dimensionScores": {
+      "materialDataScore": 42,
+      "resolvabilityScore": 68,
+      "codeDesignScore": 71,
+      "traceabilityScore": 62,
+      "constructSpecScore": 55,
+      "reproPackageScore": 38,
+      "performanceRigorScore": 50
+    },
+    "summary": "NMTT is a standalone Python tracking tool (type-c repository) with a resolved Zenodo software DOI (10.5281/zenodo.5905482), a tagged release, a license, a dependency manifest, and a thorough README describing all parameters and outputs. However, the repository ships no example video or sample dataset, making immediate reproducibility testing impossible without external materials; the pixel-to-micrometer scale is hard-coded to a single microscope value (9.6 px/µm) with no calibration example supplied. No unit tests, CI, or Dockerfile are present, and the companion analysis tool (NMAT) is referenced without a pinned version. As a pure tracking utility with no quantified accuracy validation of its own (e.g., tracking error against ground-truth trajectories), dimension 7 is treated as non-applicable (~50).",
+    "dataSourcesFound": 1,
+    "datasetsFound": 0,
+    "citationsFound": 2,
+    "findings": "- Zenodo software DOI (10.5281/zenodo.5905482) is publicly resolved and matches the described v1.0.0 release.\n- Source code is fully public on GitHub, pinned to a specific commit, and has one tagged release (v1.0.0).\n- A license file is present (confirmed via GitHub API, unrecognized type but present).\n- Python dependencies are declared in requirements.txt, enabling basic environment reconstruction.\n- README is comprehensive (~13 KB): covers installation, step-by-step usage, all global variables with explanations and defaults, and a full output file inventory.\n- Eight OpenCV tracker types are supported and documented; default (CSRT) is well-motivated.\n- Key algorithmic parameters (JUMP_THRESHOLD=0.5, SECONDS_STOPPED=0.7, SCALE=9.6 px/µm) are exposed at the top of the script with inline comments explaining their physical meaning.\n- Output format is fully specified: per-particle bounding box, pixel trajectories, µm-normalised trajectories, motion distance, error log, contrast log, summary CSV, and annotated video.\n- Companion analysis tool NMAT is referenced for downstream MSD/MSAD analysis, extending the ecosystem.\n- The tool has been applied in a peer-reviewed publication (Patiño Padial et al., JACS 2024), indicating real-world validation.",
+    "gaps": "- No example or sample video/dataset is included in the repository; a new user cannot run the tool end-to-end without supplying their own microscopy footage.\n- No data or videos from the cited application paper (JACS 2024) are deposited alongside the tool.\n- The pixel-to-micrometer scale (SCALE = 9.6) is hard-coded to one specific microscope with no calibration procedure or example calibration image provided.\n- Dependency versions in requirements.txt are not pinned (no version specifiers confirmed), reducing long-term environment reproducibility.\n- No unit tests, integration tests, or CI configuration (GitHub Actions) are present.\n- No Dockerfile or conda environment YAML is provided; only a bare requirements.txt and manual conda commands in the README.\n- The companion tool NMAT is referenced without a pinned version or archived DOI, creating an unresolvable dependency for the full analysis pipeline.\n- No tool-description paper exists; the repository cites only application papers, making formal methodological traceability harder.\n- The repository has not been updated in ~25 months (last push 2024-11-15) and has zero stars/open issues, limiting community-based error discovery.\n- Cross-platform compatibility is stated but only Windows testing is confirmed; Linux/macOS behavior is unverified.\n- [Critic] No tests directory or CI pipeline is present in the repository, meaning the correctness of tracking outputs (distances, trajectories, scale conversions) cannot be automatically verified against known ground-truth data.\n- [Critic] The hard-coded scale value (9.6 pixels/µm) is derived from a single undocumented microscope/magnification configuration; no calibration protocol or reference image is provided in the repository to help users derive the correct value for their own setup.\n- [Critic] The unresolved accession 441255314 (from repo source) has not been confirmed manually, leaving uncertain whether any associated dataset or supplementary resource is genuinely publicly accessible.",
+    "recommendations": "- Add at least one short example video (synthetic or real, even a few seconds) with expected output files so users can verify their installation produces correct results.\n- Pin all dependency versions in requirements.txt (e.g., opencv-python==4.5.5.64) and optionally provide a conda environment.yml to improve long-term reproducibility.\n- Provide a calibration example: include a sample calibration image or grid with the known µm/pixel value, and document how to derive SCALE for a new microscope.\n- Add a minimal test suite (e.g., pytest with a synthetic trajectory) and configure GitHub Actions CI so regressions are caught automatically.\n- Provide a Dockerfile or conda environment file for one-command environment setup.\n- Pin or archive a specific version of NMAT in the README (e.g., a Zenodo DOI or commit hash) so the full tracking-to-analysis pipeline is reproducible.\n- Write a short tool-description paper or at minimum a JOSS submission to give the tool a citable methods reference independent of application papers.\n- Add an accuracy/validation section to the README (or a companion notebook) benchmarking tracking error against manually annotated ground-truth trajectories from the example video.\n- Consider depositing the example data from the JACS 2024 application on Zenodo and linking it in the README to demonstrate real-world tool output."
+  },
+  "accessions": [
+    {
+      "identifier": "10.5281/zenodo.5905482",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "rafamestre/NMTT-nanomicromotor-tracking-tool: NMTT v1.0.0",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Resolved via DataCite (Zenodo)"
+      ],
+      "apiUrl": "https://doi.org/10.5281/zenodo.5905482"
+    },
+    {
+      "identifier": "441255314",
+      "repository": "Unknown (from repo source)",
+      "type": "unknown",
+      "resolved": false,
+      "title": null,
+      "accessStatus": "unknown",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Automatic verification not supported for this identifier type; confirm manually"
+      ],
+      "apiUrl": null
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "The NMTT tool is archived on Zenodo with a software DOI (v1.0.0).",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Rafael Mestre. (2022). rafamestre/NMTT-nanomicromotor-tracking-tool: NMTT v1.0.0 (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.5905482",
+      "identifier": "10.5281/zenodo.5905482",
+      "confidence": "high"
+    },
+    {
+      "claim": "The source code is publicly available on GitHub as a single Python script (NMTT_v1.py).",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "NMTT_v1.py (26752 B)",
+      "confidence": "high"
+    },
+    {
+      "claim": "Python dependencies are specified in a requirements.txt file.",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "requirements.txt (106 B)",
+      "confidence": "high"
+    },
+    {
+      "claim": "The tool depends on OpenCV, easygui, seaborn, numpy, tqdm, and csv; Python 3.6+ is required.",
+      "evidenceType": "partial",
+      "section": "Repository README / NMTT_v1.py",
+      "span": "It's recommended to use Python 3.6 or higher... pip install -r requirements.txt... import numpy as np; import cv2; import easygui; import seaborn as sns; import csv; from tqdm import tqdm",
+      "issue": "requirements.txt content is not shown in the evidence; exact pinned package versions are not visible in the supplied text.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The tool uses OpenCV's CSRT tracker by default; eight tracker types are supported (BOOSTING, MIL, KCF, TLD, MEDIANFLOW, GOTURN, MOSSE, CSRT).",
+      "evidenceType": "positive",
+      "section": "NMTT_v1.py",
+      "span": "TRACKER_TYPES = ['BOOSTING', 'MIL','KCF', 'TLD', 'MEDIANFLOW', 'GOTURN', 'MOSSE', 'CSRT']; TRACKER_TYPE = TRACKER_TYPES[7] #Best performing one is CSRT",
+      "confidence": "high"
+    },
+    {
+      "claim": "The pixel-to-micrometer scale is hard-coded to 9.6 pixels/µm, derived from a specific microscope; users must change this for their own setup.",
+      "evidenceType": "positive",
+      "section": "NMTT_v1.py",
+      "span": "SCALE = 9.6 #in pixel/micron ... The 'scale' settings below are from a specific microscope with a specific magnification. The scale in pixel/micron should be changed for each microscope.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No sample/example video or dataset is included in the repository to allow immediate reproducibility testing.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "Repository contains only 4 files: LICENSE, NMTT_v1.py, README.md, requirements.txt",
+      "issue": "No example input video, ground-truth trajectories, or test dataset are provided; users cannot verify correct installation or reproduce example outputs without supplying their own data.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The tool has been used in at least one published paper (Patiño Padial et al., JACS 2024), but no associated data or videos from that paper are deposited alongside the tool.",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "Patiño Padial, T., Del Grosso, E., Gentile, S., Baranda Pellejero, L., Mestre, R., Paffen, L. J., ... & Ricci, F. (2024). Synthetic DNA-based Swimmers Driven by Enzyme Catalysis. Journal of the American Chemical Society, 146(18), 12664-12671.",
+      "issue": "No link to raw video data or trajectory files from the application paper is provided in the repository.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "There is no associated methods/tool-description paper; the repository cites only application papers.",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "Associated publication: none identified. Tool repository with a Zenodo software DOI; cites application papers but no paper presenting the tool.",
+      "issue": "Absence of a peer-reviewed methods paper describing algorithmic validation, accuracy benchmarks, or performance characterization reduces independent reproducibility evaluation.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The tool is stated to be compatible with Windows, Linux, and macOS, but has only been tested on Windows.",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "This code should be compatible with Windows, Linux and MacOS, however, it has only been tested in a Windows machine.",
+      "issue": "Cross-platform compatibility is unverified; Linux/macOS users may encounter untested behavior, particularly with OpenCV GUI and ffmpeg.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Key tracking parameters (JUMP_THRESHOLD=0.5, SECONDS_STOPPED=0.7) are defined with recommended defaults but must be manually tuned per experiment.",
+      "evidenceType": "positive",
+      "section": "NMTT_v1.py / Repository README",
+      "span": "JUMP_THRESHOLD = 0.5 ... SECONDS_STOPPED = 0.7 ... It is recommended to not change this values unless there is significant misbehaviour during tracking",
+      "confidence": "high"
+    },
+    {
+      "claim": "Output files include per-particle bounding box, motion distance, pixel-coordinate trajectories, micrometer-normalised trajectories, an error log, and a summary CSV; a tracking video is also saved.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "myfile_p*X*_boundingBox.txt | The position of the bounding box in time... myfile_p*X*_motion.txt | The total distance in micrometers vs time... myfile_TRACKING_trackername.avi | The video with the trackings... myfile_trackingResults.csv is created in the same folder",
+      "confidence": "high"
+    },
+    {
+      "claim": "A companion analysis tool (NMAT) for downstream MSD, MSAD, and motion-parameter extraction is referenced but is a separate repository with no pinned version specified.",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "I recommend to use my Nano-micromotor analysis tool (NMAT) (https://github.com/rafamestre/NMAT-nanomicromotor-analysis-tool), which accepts the motion results produced by NMTT",
+      "issue": "No specific version, commit hash, or DOI is given for NMAT, making the full analysis pipeline only partially reproducible.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "No unit tests, continuous integration configuration, or automated validation scripts are present in the repository.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "Repository contains only 4 files: LICENSE, NMTT_v1.py, README.md, requirements.txt",
+      "issue": "Absence of tests means correctness of tracking output cannot be automatically verified after installation.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The tool uses OpenCV's CSRT tracker by default; eight tracker types are supported (BOOSTING, MIL, KCF, TLD, MEDIANFLOW, GOTURN, MOSSE, CSRT).",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The claim that CSRT is the 'best performing one' is asserted by a code comment rather than supported by any benchmarking data or referenced evaluation in the paper. This is an unsupported performance claim embedded in the provenance evidence.",
+      "confidence": "low"
+    },
+    {
+      "claim": "Key tracking parameters (JUMP_THRESHOLD=0.5, SECONDS_STOPPED=0.7) are defined with recommended defaults but must be manually tuned per experiment.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The recommendation to 'not change these values unless there is significant misbehaviour' is asserted without documented validation data showing the defaults generalise across motor types, speeds, or imaging conditions. The basis for these specific default values is not evidenced beyond the code comment itself.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/rafamestre/NMTT-nanomicromotor-tracking-tool/tree/6f4f0fa28d9c5c51db7d8bcfb7a10c4593d2d924"
+}

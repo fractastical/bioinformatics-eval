@@ -1,0 +1,200 @@
+{
+  "subject": {
+    "slug": "cmu-borg-skeletal-muscle-actuator",
+    "repo": "CMU-BORG/compliant-skeleton-muscle-actuator",
+    "commit": "9aba2d230e403335c11422139d3cde1a3074579e",
+    "lab": "Biohybrid and Organic Robotics Group (CMU)",
+    "researchers": [
+      "Victoria Webster-Wood"
+    ],
+    "textSource": "pmc",
+    "paperTitle": "Modular assembly and repair of biohybrid machines using force-enhanced skeletal muscle actuators",
+    "paperDoi": "10.1126/sciadv.aeg6317",
+    "pmcId": "13826969",
+    "linkBasis": "Repository description ('modular biohybrid machines using force-enhanced skeletal muscle') matches the paper title; README is empty, so the link is inferred, not stated by the repository."
+  },
+  "input": {
+    "slug": "cmu-borg-skeletal-muscle-actuator",
+    "sha256": "8ec810eb4c83f41f7bc0bca5343965efc1dd0428fdecd785fe94f184f0dc2848",
+    "chars": 50000,
+    "paperChars": 100971,
+    "repoFiles": 24,
+    "textSourceUsed": "pmc",
+    "builtAt": "2026-12-12T14:33:51.134Z"
+  },
+  "inputSha256": "8ec810eb4c83f41f7bc0bca5343965efc1dd0428fdecd785fe94f184f0dc2848",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T16:18:49.207Z",
+  "seconds": 99,
+  "scores": {
+    "overallScore": 54,
+    "dimensionScores": {
+      "materialDataScore": 42,
+      "resolvabilityScore": 58,
+      "codeDesignScore": 52,
+      "traceabilityScore": 38,
+      "constructSpecScore": 68,
+      "reproPackageScore": 18,
+      "performanceRigorScore": 72
+    },
+    "summary": "This paper-backed experimental biohybrid study (Type a) shares CAD files for all compliant skeleton variants and Python analysis scripts under an MIT license with three tagged releases, providing a reasonable starting point for reproducibility. However, the repository lacks a README, dependency manifests, and any raw experimental data deposit (force traces, video recordings, passive deflection measurements), so the analysis scripts cannot be run without substantial manual reconstruction. The paper itself provides well-specified biological materials, culture protocols, and quantified actuator performance with appropriate statistics and controls, earning solid marks for construct specification and performance rigor. The primary reproducibility bottleneck is the absence of a data archive (no Zenodo/Figshare DOI, no raw data files), combined with hardcoded calibration constants and no documented linkage between scripts and specific figures.",
+    "dataSourcesFound": 2,
+    "datasetsFound": 0,
+    "citationsFound": 11,
+    "findings": "- Repository is publicly accessible under MIT license with 3 tagged releases and 3 version tags, providing a versioned reference point\n- CAD files in STEP format are present for all experimental conditions: 10 mm, 15 mm, and 20 mm compliant skeletons (comparable stiffness and comparable strain variants), muscle ring master molds, electrical stimulation insert, and iron-PDMS insert mold\n- Python analysis scripts cover all major analysis pipelines: video tracking of actuator contractions (videoTracker.py), live/dead cell fluorescence analysis (liveDeadAnalysis.py), spontaneous contraction signal analysis (spontaneousSignalAnalysis.py), and overlay utilities\n- Paper provides complete cell line specification: C2C12 skeletal myoblasts at 10^7 cells/ml in fibrin-Matrigel hydrogel (thrombin 2 U/ml, fibrinogen 4 mg/ml, 30% Matrigel)\n- Full culture timeline stated: GM for 3 days, DM for 14 days, with ACA supplementation protocol tapering from 3 mg/ml to 1 mg/ml at day 7\n- Compliant skeleton stiffness values are quantitatively reported with means, SDs, and statistical comparisons (N=3 per group)\n- Magnetic interface characterization includes six quantified metrics with N=10 and standard deviations (lateral/transverse translational and rotational tolerances, axial and shear retention forces)\n- Actuator performance reported with N and variance: active normalized forces 0.92–1.70 mN/mm², active strains 8.1–10.4%, absolute forces 1.67–3.11 mN\n- Passive deflection time-course reported on days 0, 7, and 14 with N=5–6 per group and statistical significance levels\n- Immunofluorescence morphological data reported with biological replicates (N=27–54 for width, N=15–30 for sarcomere length) across multiple conditions\n- FEM simulation software explicitly named: ANSYS 2024 R2 for Von Mises strain; Rhinoceros 3D 8 for renderings\n- DOI 10.1126/sciadv.aeg6317 resolves publicly",
+    "gaps": "- Repository has no README file, providing zero installation instructions, usage documentation, dependency versions, or description of what each script does\n- No dependency manifest (requirements.txt, environment.yml, pyproject.toml) is present, so the Python package versions (cv2, pandas, numpy, matplotlib, tqdm, seaborn, tkinter) are entirely unpinned\n- No raw experimental data are deposited anywhere: force traces, passive deflection measurements, video recordings of spontaneous contractions, and immunofluorescence images are absent from both the repository and any cited external archive\n- videoTracker.py contains hardcoded calibration constants (KNOWN_DIST = 26000 µm, PIX_TO_DIST derived from pixel widths [894, 895, 896]) with no documentation linking these to specific experimental videos or how to recalibrate for new data\n- No mapping between scripts and specific figures/results is provided anywhere — it is impossible to determine which script reproduces which figure without manual inference\n- SLA printing parameters for the compliant silicone skeletons (layer thickness, exposure time, resin formulation, printer model) are absent from both the repository and the paper text supplied\n- No CI/CD pipeline, no test suite, and no Dockerfile are present, so script correctness cannot be automatically verified\n- No example input data or expected output files are shipped with the scripts, preventing any end-to-end validation\n- No Zenodo or other archival DOI is associated with the repository, leaving long-term accessibility dependent solely on GitHub\n- The repository-to-paper link is inferred from title matching rather than stated explicitly (README is empty), creating ambiguity about which repository version corresponds to which paper submission\n- [Critic] The README is reported as missing or empty: no usage instructions, dependency versions, or environment specifications are documented in the repository, making independent re-execution of the Python analysis scripts difficult to verify without the paper itself.\n- [Critic] No dependency manifest is present at the repository root, so the specific Python package versions required by the analysis scripts (e.g., for video tracking or live/dead analysis) are unspecified and cannot be confirmed to match the analysis environment used in the paper.\n- [Critic] The statistical test type (e.g., ANOVA, t-test, Tukey HSD) used to derive P-values for skeleton stiffness comparisons, passive deflection time points, myotube width, and sarcomere length is not specified in the cited spans, making independent verification of the significance thresholds reported difficult.\n- [Critic] The number of biological replicates contributing to the active normalized force and active strain values (0.92–1.70 mN/mm² and 8.1–10.4%) is not stated in the cited span, preventing assessment of the statistical robustness of these headline performance figures.\n- [Critic] The cited span for myotube orientation (19° ± 5°) does not report the sample size (N) or number of biological replicates used to derive this value, unlike the width and sarcomere length measurements which specify N = 27–54 and N = 15–30 respectively.",
+    "recommendations": "- Add a README documenting: (1) the associated paper DOI, (2) the purpose of each script and CAD file, (3) which script/CAD file corresponds to which figure, (4) installation instructions, and (5) a quick-start example\n- Create a requirements.txt or conda environment.yml with pinned package versions for all Python dependencies (opencv-python, pandas, numpy, matplotlib, tqdm, seaborn)\n- Deposit raw experimental data (force measurement traces, passive deflection time-series, representative video recordings, immunofluorescence images) on Zenodo or Figshare with a citable DOI, and cross-reference from the repository README and paper\n- Document and externalize all hardcoded calibration parameters in videoTracker.py (KNOWN_DIST, pixel widths) into a configuration file (JSON/YAML) with explanation of how to determine these values for new experimental setups\n- Add a figure-to-script mapping table in the README or as a separate REPRODUCE.md file, explicitly linking each main text and supplementary figure to the script(s) and input data needed to regenerate it\n- Document SLA printing parameters for compliant skeletons (printer model, resin, layer thickness, exposure settings) either in the repository as a fabrication notes file or in the paper supplementary methods\n- Archive the repository on Zenodo at each tagged release to ensure long-term accessibility independent of GitHub availability\n- Add at least one example dataset (even a single representative video clip and corresponding expected output CSV) so users can validate their installation before running on their own data\n- Consider adding a GitHub Actions CI workflow that at minimum runs syntax checks and import tests on the Python scripts to catch dependency breakage over time"
+  },
+  "accessions": [
+    {
+      "identifier": "10.1126/sciadv.aeg6317",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Modular assembly and repair of biohybrid machines using force-enhanced skeletal muscle actuators",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [],
+      "apiUrl": "https://doi.org/10.1126/sciadv.aeg6317"
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "Repository contains CAD files (.stp) for all compliant skeleton variants (10 mm, 15 mm, 20 mm), muscle ring master molds, electrical stimulation insert, and iron-PDMS insert mold",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "CAD/10 mm compliant skeleton.stp, CAD/15 mm comparable stiffness compliant skeleton.stp, CAD/15 mm comparable strain compliant skeleton.stp, CAD/20 mm comparable strain compliant skeleton.stp, CAD/Electrical stimulation insert.stp, CAD/Iron-PDMS insert mold.stp (and associated hangers/well inserts/molds)",
+      "confidence": "high"
+    },
+    {
+      "claim": "Repository contains Python analysis scripts for video tracking of actuator contractions, live/dead cell analysis, spontaneous contraction signal analysis, and overlay utilities",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "live dead analysis/liveDeadAnalysis.py, spontaneous contraction analysis/spontaneousSignalAnalysis.py, video traking/overlay.py, video traking/tag_all.py, video traking/track.py, video traking/videoTracker.py",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository has no README file, so no installation instructions, dependency versions, or usage documentation are provided",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "(The repository has no README at this commit.)",
+      "issue": "No README means Python package dependencies (versions of cv2, pandas, numpy, matplotlib, tqdm, etc.), Python version, OS requirements, and usage instructions are entirely absent, preventing reproducible execution of the analysis scripts",
+      "confidence": "high"
+    },
+    {
+      "claim": "Video tracker uses hardcoded pixel-to-distance calibration constant KNOWN_DIST = 26000 µm for a window frame width, with PIX_TO_DIST derived from mean pixel widths [894, 895, 896]",
+      "evidenceType": "partial",
+      "section": "Repository file tree",
+      "span": "KNOWN_DIST = 26000 # um, window frame width; PIX_TO_DIST = KNOWN_DIST / np.mean([894, 895, 896])",
+      "issue": "Calibration values are hardcoded for one specific imaging setup; no documentation of which experimental condition these values correspond to or how to recalibrate for different setups",
+      "confidence": "high"
+    },
+    {
+      "claim": "Cell line used is C2C12 skeletal myoblasts at 10^7 cells/ml in fibrin-Matrigel hydrogel (thrombin 2 U/ml, fibrinogen 4 mg/ml, 30% Matrigel), cultured in GM for 3 days then DM for 14 days",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Actuator fabrication summary",
+      "span": "Muscle actuators consisting of 10^7 cells/ml, thrombin (2 U/ml), fibrinogen (4 mg/ml), and 30% of Matrigel were mixed and cast into ring-shaped molds to create muscle actuators. Cast actuators were cultured in growth medium (GM) for 3 days before transferring to stereolithography (SLA)–printed silicone compliant skeletons… and cultured in differentiation medium (DM) for 14 days.",
+      "confidence": "high"
+    },
+    {
+      "claim": "6-aminocaproic acid (ACA) was supplemented in media at a tapering concentration starting at 3 mg/ml and reducing to 1 mg/ml at day 7 of differentiation to reduce extracellular matrix degradation",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Actuator fabrication summary",
+      "span": "The media were supplemented with 6-aminocaproic acid (ACA) to initially reduce extracellular matrix degradation. We used a tapering ACA concentration to improve actuator yield rate over the maturation period, starting from 3 mg/ml and reducing to 1 mg/ml at day 7 of differentiation (see fig. S1 and table S5).",
+      "confidence": "high"
+    },
+    {
+      "claim": "Compliant skeleton stiffness values: comparable stiffness group had no significant difference (P > 0.05) across 10, 15, 20 mm with values of 2.06 ± 0.12, 2.25 ± 0.14, and 2.19 ± 0.15 mN/mm respectively (N=3); comparable strain group had statistically significant stiffness differences (P < 0.05) with flexure lengths 4.88, 5.99, 7.99 mm",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Compliant skeleton and magnetic interface characterization",
+      "span": "skeletons with pillar distances of 10, 15, and 20 mm had identical flexure lengths, resulting in stiffness with no statistically significant difference (P > 0.05) for each design of 2.06 ± 0.12, 2.25 ± 0.14, and 2.19 ± 0.15 mN/mm, respectively… comparable strain group, skeletons with pillar distances of 10, 15, and 20 mm had proportionally increasing flexure lengths of 4.88, 5.99, and 7.99 mm, respectively, resulting in statistically significant differences (P < 0.05) in stiffness. N = 3.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Magnetic interface self-alignment characterization: maximum lateral translational deviation dL = 4.59 ± 0.10 mm, transverse dT = 1.55 ± 0.13 mm; lateral rotational θL = 8.26° ± 0.44°, transverse θT = 6.48° ± 0.21°; retention force 84.08 ± 2.61 mN axial, 74.20 ± 10.14 mN shear (N=10)",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Compliant skeleton and magnetic interface characterization",
+      "span": "the magnetic attraction of the interfaces induced spontaneous alignment… from a maximum lateral deviation of dL = 4.59 ± 0.10 mm and a maximum transverse deviation dT = 1.55 ± 0.13 mm… maximum lateral deviation of θL = 8.26° ± 0.44° and a maximum transverse deviation θT = 6.48° ± 0.21°… force required to disassemble the magnetic interface was 84.08 ± 2.61 mN under axial loads and 74.20 ± 10.14 mN under shear loads. N = 10.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Active normalized forces of 0.92 to 1.70 mN/mm² and active strains of 8.1 to 10.4% were achieved across skeleton conditions, with absolute forces of 1.67 to 3.11 mN",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Biohybrid actuator force and stroke",
+      "span": "The biohybrid actuators cultured on compliant skeletons generated active normalized forces per cross-sectional area of 0.92 to 1.70 mN/mm² and active strains of 8.1 to 10.4%... The force required to disassemble the magnetic interface was… capable of withstanding the millinewton-scale absolute forces generated by the muscle actuators (1.67 to 3.11 mN).",
+      "confidence": "high"
+    },
+    {
+      "claim": "Passive deflection and force measurements were taken on days 0, 7, and 14 with N = 5 to 6 per skeleton group; passive deflection increased day 0 to day 7 (P < 0.001) and decreased day 7 to day 14 (P < 0.05) across most conditions",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Passive deflection of compliant skeletons",
+      "span": "The amount of passive deflection increased from day 0 to day 7 (P < 0.001) across all conditions but decreased from day 7 to day 14 (P < 0.05) across all conditions except the 10-mm skeletons. N = 5 to 6.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Immunofluorescence showed myotube orientation of 19° ± 5° offset to longitudinal axis; myotube width was significantly thicker (P < 0.05) in 15-mm conditions vs. static culture control; sarcomere length had one significant difference (P < 0.05) between 20- and 10-mm comparable stiffness; N = 27 to 54 (3–6 biological replicates) for width, N = 15 to 30 for sarcomere length",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Compliant skeletons produce highly aligned and striated myotubes",
+      "span": "myotubes were oriented with a 19° ± 5° offset to the actuator's longitudinal axis… significantly thicker (P < 0.05) myotubes in the 15-mm compliant skeleton conditions compared to a static culture control… one notable significant difference (P < 0.05) found between the 20- and 10-mm muscle actuators in the comparable stiffness group. N = 27 to 54 (three to six biological replicates)… N = 15 to 30 (three to six biological replicates).",
+      "confidence": "high"
+    },
+    {
+      "claim": "FEM simulations used ANSYS 2024 R2 for Von Mises strain analysis and DOF analysis of compliant skeletons; renderings used Rhinoceros 3D 8",
+      "evidenceType": "positive",
+      "section": "Paper: Results – Fig. 3 caption",
+      "span": "Simulations (ANSYS 2024 R2) of comparable stiffness and comparable strain skeletons under 25% strain… All renderings were created using Rhinoceros 3D 8 (Robert McNeel & Associates).",
+      "confidence": "high"
+    },
+    {
+      "claim": "Raw experimental data (force traces, passive deflection measurements, video recordings of spontaneous contractions) are referenced in supplementary figures and movies but no data repository deposit or accession number is provided",
+      "evidenceType": "missing",
+      "section": "Paper: Results",
+      "span": "Throughout the maturation period, the actuators exhibited spontaneous contractions (figs. S5 and S6 and movie S2)… fig. S4… fig. S1 and table S5",
+      "issue": "Raw data files (force traces, video recordings, microscopy images) supporting the figures are not deposited in a public repository with an accession number; supplementary materials are referenced but no Zenodo/Figshare/Dryad DOI or similar identifier is provided",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository contains no requirements file, environment specification, or documentation of Python package versions needed to run the analysis scripts",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "24 files listed: no requirements.txt, setup.py, environment.yml, Pipfile, or similar dependency specification file present",
+      "issue": "Scripts import cv2, pandas, numpy, matplotlib, seaborn, tqdm, tkinter, etc. but no version constraints are documented, making exact reproduction of analysis environment impossible",
+      "confidence": "high"
+    },
+    {
+      "claim": "The compliant skeletons are described as SLA-printed silicone but no printing parameters (layer thickness, exposure time, resin formulation, printer model) or silicone material properties are specified in the repository",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "Cast actuators were cultured in growth medium (GM) for 3 days before transferring to stereolithography (SLA)–printed silicone compliant skeletons with iron-laden polydimethylsiloxane (PDMS) pillar inserts",
+      "issue": "CAD/STP files are provided but no fabrication process parameters (SLA printer model, silicone resin type/supplier, cure parameters, iron loading fraction in PDMS) are documented in the repository or in an accessible supplementary file with an accession number",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Repository contains CAD files (.stp) for all compliant skeleton variants (10 mm, 15 mm, 20 mm), muscle ring master molds, electrical stimulation insert, and iron-PDMS insert mold",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The GitHub API scan reports only 5 top-level entries and no candidate data/config files scanned, with no source-file inventory returned. The claim lists at least 6 named .stp files plus associated hangers/well inserts/molds. The API response does not confirm the presence or completeness of these specific files within the repository tree at the cited commit; the file-level contents were not verified.",
+      "confidence": "low"
+    },
+    {
+      "claim": "Repository contains Python analysis scripts for video tracking of actuator contractions, live/dead cell analysis, spontaneous contraction signal analysis, and overlay utilities",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The GitHub API scan reports 5 top-level entries and no source-file data/accession scan results. The claim enumerates at least 6 specific .py files across multiple subdirectories. The API response does not confirm these files exist at the cited commit; file-level contents were not verified.",
+      "confidence": "low"
+    },
+    {
+      "claim": "Passive deflection increased day 0 to day 7 (P < 0.001) and decreased day 7 to day 14 (P < 0.05) across most conditions",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The cited span states the decrease from day 7 to day 14 held 'across all conditions except the 10-mm skeletons,' but the positive evidence claim summarizes this as 'across most conditions.' This slightly softens the specificity of the exception: the paper identifies a named, specific exception (10-mm skeletons), not merely 'most conditions,' which could mislead about the universality of the day-7-to-day-14 trend.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/CMU-BORG/compliant-skeleton-muscle-actuator/tree/9aba2d230e403335c11422139d3cde1a3074579e",
+  "rubricVersion": "0.1.0"
+}

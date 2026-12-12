@@ -1,0 +1,210 @@
+{
+  "subject": {
+    "slug": "kriegman-reconfigurable-organisms",
+    "repo": "skriegman/reconfigurable_organisms",
+    "commit": "9a5d685c2f26259122683d304e1ac98d54bac805",
+    "lab": "Blackiston Lab",
+    "researchers": [
+      "Douglas Blackiston"
+    ],
+    "textSource": "pmc",
+    "paperTitle": "A scalable pipeline for designing reconfigurable organisms",
+    "paperDoi": "10.1073/pnas.1910837117",
+    "pmcId": "6994979",
+    "linkBasis": "Directory description names Kriegman, Blackiston et al.; matched by title in Europe PMC (open access)."
+  },
+  "input": {
+    "slug": "kriegman-reconfigurable-organisms",
+    "sha256": "bddde508b3c5c64db3fb4e9d44498a0459259c05a0700a29e22100ae3eac4ea1",
+    "chars": 42376,
+    "paperChars": 35711,
+    "repoFiles": 239,
+    "textSourceUsed": "pmc",
+    "builtAt": "2026-12-12T14:34:09.858Z"
+  },
+  "inputSha256": "bddde508b3c5c64db3fb4e9d44498a0459259c05a0700a29e22100ae3eac4ea1",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T15:07:30.479Z",
+  "seconds": 94,
+  "scores": {
+    "overallScore": 46,
+    "dimensionScores": {
+      "materialDataScore": 28,
+      "resolvabilityScore": 38,
+      "codeDesignScore": 58,
+      "traceabilityScore": 45,
+      "constructSpecScore": 42,
+      "reproPackageScore": 35,
+      "performanceRigorScore": 62
+    },
+    "summary": "This paper-backed design-pipeline study (category b) provides public evolutionary-design code in a CC0-licensed GitHub repository with a functional README and embedded Voxelyze physics engine, but lacks a tagged release, archived DOI, dependency manifest, CI, and tests. Biological material disclosure is weak: Xenopus laevis cell sources and organism counts are mentioned but culture timelines, injection concentrations, cautery parameters, and incubation durations are deferred entirely to an SI Appendix that cannot be verified (its DOI is unresolvable). Raw trajectory, video, and microscopy data for the six in vivo organisms are not deposited in any named repository with an accession number. Performance quantification is moderate — 100 evolutionary trials are reported with a robustness filter comparison and a sim-to-real contact-ground metric (52.7% → 93.3%), but absolute speed values, confidence intervals, and statistical test details are missing from the main text.",
+    "dataSourcesFound": 2,
+    "datasetsFound": 0,
+    "citationsFound": 18,
+    "findings": "- Repository is publicly accessible under CC0-1.0 license with 766 stars and confirmed live at pinned commit 9a5d685\n- Voxelyze physics engine and VoxCad GUI are fully embedded in the repository under _voxcad/, making the core simulator self-contained\n- Experiment scripts (e.g., Locomotion_pass2.py) are present in exp/ and accept reproducible seed and runtime arguments\n- README provides step-by-step installation, compilation, and run instructions including locale fix for non-US machines\n- 100 independent evolutionary trials are explicitly reported with different random seeds conceptually described, and robustness filter methodology (SD=0.4π phase perturbation, 2 Hz CPG) is stated\n- Simulation parameters including gravity scaling, drag per voxel face, and 10-second evaluation period are described in the paper\n- Biological material identity (Xenopus laevis, blastula pluripotent stem cells, cardiac progenitor cells/cardiomyocytes) is specified in the paper\n- Six organisms built and evaluated 27 times in vivo is stated, giving a concrete N\n- Sim-to-real contact improvement metric (52.7% → 93.3%) provides quantitative pipeline validation across design passes\n- Paper is open access (CC BY) and full text is available via PMC",
+    "gaps": "- No raw experimental data (trajectory traces, microscopy images, videos of in vivo locomotion) deposited in any named data repository; no accession number or data DOI provided\n- SI Appendix DOI (10.1073/pnas.1910837117/-/DCSupplemental) is unresolvable, meaning key protocol details (statistical test types, injection parameters, drag calibration values, fabrication timeline) cannot be independently verified\n- No dependency manifest (requirements.txt, environment.yml, or Pipfile) present in repository; only partial pinning (networkx==1.11, Python 2.7) stated in README prose\n- No tagged releases or Zenodo/figshare archive with a citable DOI for the code\n- No CI (GitHub Actions) or automated tests detected; correctness of pipeline cannot be automatically verified\n- Specific random seeds used for the 100 evolutionary trials are not recorded or disclosed\n- Fabrication protocol quantities absent from main text: cautery electrode power/duration/temperature, incubation period duration, cell seeding density, microsurgery timing\n- Notch ICD mRNA injection parameters (concentration, volume, injection timing, embryo stage, batch n) not stated in main text\n- Absolute locomotion speed values (mm/s or body lengths/s) not reported; only relative displacement comparisons available\n- No Dockerfile or containerized environment provided; Python 2.7 + Qt4 stack is now severely deprecated (EOL), making reproduction increasingly difficult\n- Repository has not been updated since 2020-02-19 (83 months ago) with no documented maintenance or compatibility notes for modern systems\n- [Critic] The supplemental data DOI (10.1073/pnas.1910837117/-/DCSupplemental) did not resolve in Crossref or DataCite, leaving any supplemental datasets, videos, or extended methods unverified as publicly accessible.\n- [Critic] No dependency manifest (e.g., requirements.txt, environment.yml, conda lock file) is present in the repository, making it impossible to confirm that the specific Python/library versions used in the reported experiments can be reconstructed.\n- [Critic] The repository contains no raw biological data or in vivo tracking data from the 27 locomotion evaluations; there is no linked dataset accession for the empirical organism performance curves, so the biological results are not independently verifiable from the repository.",
+    "recommendations": "- Deposit all raw in vivo experimental data (trajectory CSVs, video recordings, microscopy images) to Zenodo or figshare with a citable DOI and link it from the README\n- Resolve SI Appendix accessibility by ensuring the supplementary PDF is permanently hosted with a stable DOI or mirrored in the repository\n- Add an environment.yml or requirements.txt with fully pinned dependencies, and ideally provide a Dockerfile or conda lock file to encapsulate the Python 2.7/Qt4 environment\n- Create a versioned GitHub release or Zenodo software archive (with DOI) pinned to this commit to ensure long-term citeability\n- Record and commit all 100 evolutionary trial random seeds in a configuration file so trials can be exactly replicated\n- Add fabrication protocol quantitative details to a supplementary data file in the repository: cautery parameters, incubation duration, cell seeding density, Notch ICD injection volume and concentration\n- Report absolute locomotion speeds with confidence intervals and name the statistical tests used (test statistic, degrees of freedom, p-value) in the main text or a deposited analysis script\n- Add a CI workflow (GitHub Actions) with a minimal smoke-test that runs one evolutionary generation to verify pipeline integrity on dependency updates\n- Provide a worked example with expected output checksums so reviewers can verify a short run produces the documented result\n- Add compatibility notes or a migration guide for running the Python 2.7 codebase on modern systems (e.g., via Docker), given the 83-month gap since last update"
+  },
+  "accessions": [
+    {
+      "identifier": "10.1073/pnas.1910837117",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "A scalable pipeline for designing reconfigurable organisms",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [],
+      "apiUrl": "https://doi.org/10.1073/pnas.1910837117"
+    },
+    {
+      "identifier": "10.1073/pnas.1910837117/-/DCSupplemental",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": false,
+      "title": null,
+      "accessStatus": "not_found",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "DOI 10.1073/pnas.1910837117/-/DCSupplemental not found in Crossref or DataCite"
+      ],
+      "apiUrl": null
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "The evolutionary design pipeline code is available in a public GitHub repository",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "git clone https://github.com/skriegman/reconfigurable_organisms.git",
+      "identifier": "https://github.com/skriegman/reconfigurable_organisms/tree/9a5d685c2f26259122683d304e1ac98d54bac805",
+      "confidence": "high"
+    },
+    {
+      "claim": "The simulation physics engine used is Voxelyze, embedded within the VoxCad GUI, and both are included in the repository under _voxcad/",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Compile both VoxCad (GUI) and Voxelyze (physics engine). ./rebuild_everything.sh ... Install the voxelyze library. cd Voxelyze / make / make installusr",
+      "confidence": "high"
+    },
+    {
+      "claim": "The pipeline requires Python 2.7 (via Anaconda) and networkx version 1.11, along with specific Qt4 libraries, but no pinned full dependency list (requirements.txt or environment.yml) is present in the repository",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "The first step is to install Anaconda as your python 2.7 distribution on a linux machine. But revert Anaconda's networkx <2.0. pip install networkx==1.11. Install Qt and QMake, specifically these packages: libqt4-dev, qt4-qmake, libqwt-dev, freeglut3-dev and zlib1g-dev.",
+      "issue": "Only a subset of dependencies are explicitly listed; no full requirements file or conda environment specification is provided, making complete environment reconstruction difficult.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Experiment scripts (e.g., Locomotion_pass2.py) are provided in the exp/ directory and accept seed and runtime as arguments",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "cd ../exp / PYTHONPATH=$HOME/reconfigurable_organisms/ $HOME/anaconda/bin/python Locomotion_pass2.py 1 1",
+      "confidence": "high"
+    },
+    {
+      "claim": "Biological material: Xenopus laevis pluripotent stem cells harvested from blastula stage embryos and Xenopus cardiac progenitor cells (cardiomyocyte precursors) were used to build the living machines",
+      "evidenceType": "positive",
+      "section": "Paper: Results",
+      "span": "Pluripotent stem cells are first harvested from blastula stage Xenopus laevis embryos, dissociated, and pooled to achieve the desired number of cells... contractile tissue can be layered into the organism through the harvesting and embedding of Xenopus cardiac progenitor cells, an embryonically derived cell type which naturally develops into cardiomyocytes (heart muscle)",
+      "confidence": "high"
+    },
+    {
+      "claim": "Number of reconfigurable organisms built for the primary locomotion hypothesis test: six organisms, evaluated a total of 27 times in vivo",
+      "evidenceType": "positive",
+      "section": "Paper: Results",
+      "span": "Six reconfigurable organisms were built which embodied this design. Three were evaluated four times and the other three were evaluated five times for 10 min each (27 blue curves in C).",
+      "confidence": "high"
+    },
+    {
+      "claim": "Statistical tests for locomotion direction and inversion experiments are reported but detailed methods (test type, exact test statistic) are deferred to SI Appendix with no SI text provided in the full text",
+      "evidenceType": "partial",
+      "section": "Paper: Results",
+      "span": "The organisms' direction of movement matched the design's predicted direction of movement (P < 0.01; details in SI Appendix, section S9)... inverting the design significantly reduces its net displacement (P < 0.001), as did inverting the organisms (P < 0.0001).",
+      "issue": "P-values are stated but the specific statistical test, test statistic values, and degrees of freedom are deferred to SI Appendix, which is not reproduced here. The SI is behind a supplemental paywall/access barrier separate from this evidence.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Cilia were suppressed in vivo by embryonic microinjection of mRNA encoding Notch intracellular domain (Notch ICD), but the injection concentration, volume, timing, and batch counts are not stated in the main text",
+      "evidenceType": "partial",
+      "section": "Paper: Results",
+      "span": "Cilia, which produce locomotion through metachronal waves, were not modeled in silico and were suppressed in vivo through embryonic microinjection of mRNA transcribing the Notch intracellular domain (Notch ICD).",
+      "issue": "Injection parameters (mRNA concentration, injection volume, developmental stage at injection, batch counts) are absent from the main text; deferred to SI Appendix section S8.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Simulation environmental parameters: gravity coefficient reduced to approximate buoyancy and drag force applied per voxel face; actuation randomized with random phase offsets from a 2 Hz sine wave CPG, SD of perturbation s=0.4π",
+      "evidenceType": "positive",
+      "section": "Paper: Materials and Methods",
+      "span": "the modified environment consisted of an infinite plane submerged in water, which was approximated by decreasing the coefficient of gravitational acceleration (increasing buoyancy) and applying a drag force to each voxel face... each voxel of a randomly configured design was assigned a random phase offset... Phase offsets stored in the genotype were mutated by adding a number drawn randomly from a normal distribution with mean zero and SD s = 0.4π (which is 40% of the −π/2 to π/2 range of valid phase-",
+      "confidence": "high"
+    },
+    {
+      "claim": "100 independent evolutionary trials were conducted for the locomotion task, each starting from different random populations; the most fit design from each trial was extracted",
+      "evidenceType": "positive",
+      "section": "Paper: Results",
+      "span": "100 independent trials of the evolutionary algorithm were conducted, each starting from a different set of initial random designs... The most fit designs at the end of each trial were extracted.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Raw trajectory data, videos, and microscopy images for the in vivo experiments are not deposited in any named data repository; no accession number or DOI for raw data is provided",
+      "evidenceType": "missing",
+      "section": "Paper: Results",
+      "span": "Time-lapse imaging of self-locomotion in an aqueous environment (Fig. 3D)... 27 blue curves in C... 22 blue curves in F.",
+      "issue": "No data availability statement, Zenodo/Figshare/Dryad deposit, or accession number is provided for raw movement trajectories, microscopy images, or time-lapse videos.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The specific random seeds used for the 100 evolutionary trials are not disclosed or recorded in the repository or paper",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "Navigate to the exp folder and run one of the .py experiments (detailed in the paper), which require two input args (seed and runtime), both of which can be set to 1 for now.",
+      "issue": "Although seed is an input argument, the actual seeds used in published experiments are not documented anywhere in the README or main paper text, preventing exact reproduction of published evolutionary runs.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Contact with ground plane improved from 52.7% (pass 1) to 93.3% (pass 2) of evaluation period, but the calibration of hydrodynamic drag parameters and gravitational scaling factor values are deferred to SI Appendix",
+      "evidenceType": "partial",
+      "section": "Paper: Materials and Methods",
+      "span": "designs were in contact with the ground plane for 93.3% of their evaluation period, compared to just 52.7% on the first pass (SI Appendix, section S6).",
+      "issue": "Specific numerical values for the drag coefficient and modified gravitational acceleration used in simulation are not given in the main text; they are deferred to SI Appendix section S6.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The fabrication shaping protocol uses microsurgery forceps and a 13-μm wire tip cautery electrode for subtractive tissue sculpting, but no quantitative protocol (cautery power, duration, temperature, incubation period duration) is stated in the main text",
+      "evidenceType": "partial",
+      "section": "Paper: Results",
+      "span": "the aggregated tissue is then manually shaped by subtraction using a combination of microsurgery forceps and a 13-μm wire tip cautery electrode, producing a biological approximation of the simulated design.",
+      "issue": "Key fabrication parameters (cautery power/voltage/duration, incubation time and conditions, cell seeding density) are absent from the main text; deferred to SI Appendix section S8.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Performance metric for locomotion is net displacement over a 10-second simulation period; in vivo evaluation was 10 minutes per trial, but no absolute speed values (mm/s or body lengths/s) are reported in the main text",
+      "evidenceType": "partial",
+      "section": "Paper: Results",
+      "span": "designs were selected based on net displacement achieved during a 10-s period... three were evaluated four times and the other three were evaluated five times for 10 min each.",
+      "issue": "No absolute locomotion speed (mm/s or body lengths per second) is stated for either in silico or in vivo organisms in the main text. Only directional significance (P-values) and relative comparison (inversion reduces displacement) are reported.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The evolutionary design pipeline code is available in a public GitHub repository",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The repository exists and is accessible, but has no releases, no tags, no dependency manifest, no CI, and no Dockerfile. The last push was 83 months ago (February 2020). While the code is present, there is no pinned environment specification, so reproducibility of the evolutionary pipeline cannot be confirmed from the repository alone — the claim of 'available' is accurate but the implicit claim of re-executability is unsupported.",
+      "confidence": "low"
+    },
+    {
+      "claim": "Number of reconfigurable organisms built for the primary locomotion hypothesis test: six organisms, evaluated a total of 27 times in vivo",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "Six organisms with 27 total evaluations is a very small biological sample size for a primary hypothesis test. The claim presents this as a robust empirical result, but with n=6 organisms (3 evaluated 4 times, 3 evaluated 5 times), the statistical power to distinguish organism-level effects from trial-level variability is limited. The paper's framing of 27 curves as independent evidence may overstate the evidential weight, since repeated measures on the same organism are not independent observations.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/skriegman/reconfigurable_organisms"
+}

@@ -1,0 +1,89 @@
+@prefix pk: <https://w3id.org/probknow/ontology/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real> a pk:Claim ;
+  rdfs:label "srl-ethz/diffPD_sim2real at 825e7b7c46 is a reproducible, quantitatively validated biohybrid research artifact" ;
+  pk:context "https://github.com/srl-ethz/diffPD_sim2real/tree/825e7b7c4638d18f0b35707eb192bedf955a7157" ;
+  pk:context "https://doi.org/10.1109/LRA.2022.3154050" ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/materialDataScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/resolvabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/codeDesignScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/traceabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/constructSpecScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/reproPackageScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/performanceRigorScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/overall> .
+
+<https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/materialDataScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/materialDataScore" ;
+  rdfs:label "Biological Material & Data Disclosure" ;
+  pk:hasScore "0.3800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d2e0a35362ebcde71ed4057af004654d0f0c3d1b0f2e9e35edea34261ac5a2e9" ;
+  prov:generatedAtTime "2026-12-12T14:55:08.153Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/resolvabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/resolvabilityScore" ;
+  rdfs:label "Dataset/Design Resolvability" ;
+  pk:hasScore "0.5200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d2e0a35362ebcde71ed4057af004654d0f0c3d1b0f2e9e35edea34261ac5a2e9" ;
+  prov:generatedAtTime "2026-12-12T14:55:08.153Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/codeDesignScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/codeDesignScore" ;
+  rdfs:label "Code, Simulation & Design-File Availability" ;
+  pk:hasScore "0.6100"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d2e0a35362ebcde71ed4057af004654d0f0c3d1b0f2e9e35edea34261ac5a2e9" ;
+  prov:generatedAtTime "2026-12-12T14:55:08.153Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/traceabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/traceabilityScore" ;
+  rdfs:label "Protocol/Design-to-Code Traceability" ;
+  pk:hasScore "0.7200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d2e0a35362ebcde71ed4057af004654d0f0c3d1b0f2e9e35edea34261ac5a2e9" ;
+  prov:generatedAtTime "2026-12-12T14:55:08.153Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/constructSpecScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/constructSpecScore" ;
+  rdfs:label "Construct, Fabrication & Model Spec Clarity" ;
+  pk:hasScore "0.6800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d2e0a35362ebcde71ed4057af004654d0f0c3d1b0f2e9e35edea34261ac5a2e9" ;
+  prov:generatedAtTime "2026-12-12T14:55:08.153Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/reproPackageScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/reproPackageScore" ;
+  rdfs:label "Reproducibility Package Quality" ;
+  pk:hasScore "0.4800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d2e0a35362ebcde71ed4057af004654d0f0c3d1b0f2e9e35edea34261ac5a2e9" ;
+  prov:generatedAtTime "2026-12-12T14:55:08.153Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/performanceRigorScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/performanceRigorScore" ;
+  rdfs:label "Biohybrid Function Quantification & Validation Rigor" ;
+  pk:hasScore "0.5800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d2e0a35362ebcde71ed4057af004654d0f0c3d1b0f2e9e35edea34261ac5a2e9" ;
+  prov:generatedAtTime "2026-12-12T14:55:08.153Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/srl-ethz-diffpd-sim2real/assessment/overall> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/overall" ;
+  rdfs:label "Weighted overall rating (uncalibrated; not a probability)" ;
+  pk:hasScore "0.5744"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d2e0a35362ebcde71ed4057af004654d0f0c3d1b0f2e9e35edea34261ac5a2e9" ;
+  prov:generatedAtTime "2026-12-12T14:55:08.153Z"^^xsd:dateTime .

@@ -1,0 +1,188 @@
+{
+  "subject": {
+    "slug": "seasdbg-biohybridrays",
+    "repo": "SeasDBG/BiohybridRays",
+    "commit": "54276d679a66f1d03874a383a17e2d321bf99777",
+    "lab": "Disease Biophysics Group (Harvard)",
+    "researchers": [
+      "Kevin Kit Parker"
+    ],
+    "textSource": "repo",
+    "paperTitle": "Bioinspired design of a tissue-engineered ray with machine learning",
+    "paperDoi": "10.1126/scirobotics.adr6472",
+    "linkBasis": "README names the paper by title (Science Robotics 2025); it is not open access, so only its abstract is supplied with the repository evidence. (The repository does not cover the group's earlier 2016 phototactic-ray paper.)"
+  },
+  "input": {
+    "slug": "seasdbg-biohybridrays",
+    "sha256": "4f5089707154cc85939cc6ce408820d435b69882e93f5eb5e992280279030d79",
+    "chars": 44316,
+    "paperChars": 1061,
+    "repoFiles": 1713,
+    "textSourceUsed": "repo+abstract",
+    "builtAt": "2026-12-12T15:09:45.139Z"
+  },
+  "inputSha256": "4f5089707154cc85939cc6ce408820d435b69882e93f5eb5e992280279030d79",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T15:11:09.947Z",
+  "seconds": 85,
+  "scores": {
+    "overallScore": 38,
+    "dimensionScores": {
+      "materialDataScore": 18,
+      "resolvabilityScore": 38,
+      "codeDesignScore": 58,
+      "traceabilityScore": 52,
+      "constructSpecScore": 28,
+      "reproPackageScore": 42,
+      "performanceRigorScore": 38
+    },
+    "summary": "The BiohybridRays repository provides a publicly accessible, pinned-commit code base for the ML-directed optimization pipeline, including two conda environment files, all core Python modules, control-study notebooks, and four example output sets—a meaningful transparency effort for the computational side. However, the repository is severely deficient on the experimental side: no raw biological data (thrust traces, swim trajectories, construct-level measurements), no cell/tissue provenance, no fabrication or stimulation protocols, and no pre-computed simulation database (results_updated.pkl) are deposited anywhere, making the full 4-week ML-DO pipeline impossible to reproduce without regenerating everything from scratch. The code lacks a formal license detected by the GitHub API (despite MIT text in the README), has no CI, no tests, no archived Zenodo/DOI snapshot, and the upstream LBM dependency is cited without a pinned commit, compounding reproducibility risk. Performance rigor cannot be fully assessed from the abstract alone, but the absence of any raw experimental data or N-level statistics in the repository, combined with the paper's inaccessibility, leaves functional claims unverifiable.",
+    "dataSourcesFound": 1,
+    "datasetsFound": 3,
+    "citationsFound": 2,
+    "findings": "- Source code for the full ML-DO pipeline (Swim Search, PostDatabaseSearch, SwimTravelMovie notebooks plus DBG_LBM.py, GeoSwimmer.py, SwimMesh.py, SwimNN.py, is_point.py) is publicly available at a pinned commit (54276d6).\n- Two conda environment YAML files (TF_LBM environment.yml, CMAES_env.yml) specify the full Python dependency stack for both runtime environments.\n- Hardware and software versions are explicitly stated in the README (Python 3.6.5, TensorFlow 2.0.0, NVIDIA GTX 1080, Intel i7-8700k).\n- Example output files for four sDNA sequences (BAAAAA, BBBBBB, BNNNNN, CAAAAA) are included: UV kinematics text files, instantaneous velocity profiles, flow AVI videos, and per-frame PNG snapshots.\n- Contraction profile data file (Contraction_profile2.txt) driving kinematic simulations is included in the repository.\n- Control-study notebooks for CMA-ES, Directed Evolution, and NN sampling evaluation are present as runnable Jupyter notebooks with their own GeoSwimmer dependency copy.\n- The repository has two published GitHub releases and two tags, indicating some intentional versioning effort.\n- The upstream LBM fluid dynamics codebase (Oliver Hennigh) is credited with a GitHub URL, providing attribution for derived work.\n- README documents estimated runtimes per pipeline stage, aiding planning for reproduction attempts.",
+    "gaps": "- No raw experimental data from physical biohybrid ray constructs (thrust/force traces, swimming trajectories, body-length-normalized speeds, N per condition) are deposited in the repository or any external archive (Zenodo, Figshare, Dryad).\n- Biological material details are entirely absent: cell type, species, passage number, differentiation protocol, culture duration, and number of constructs fabricated or tested are not provided anywhere in the repository.\n- Fabrication and actuation protocol details (scaffold/hydrogel composition, printing parameters, electrical or optical stimulation amplitude, frequency, duration) are not present in the repository.\n- The pre-computed simulation database (results_updated.pkl, ~1200 simulations, ~4 weeks runtime) is not included, making the ML-DO pipeline practically non-reproducible without regenerating all data from scratch.\n- GitHub API detects no formal machine-readable license at the repository root despite MIT text appearing in the README body; this reduces downstream reuse clarity.\n- The upstream LBM dependency (Hennigh) is cited without a pinned commit or version, introducing a reproducibility risk if that repository changes.\n- No random seeds, LBM time-step values, constitutive material parameters, or numerical integrator settings are documented in the README or any configuration file.\n- No CI (GitHub Actions) and no automated tests are present, so code correctness after environment changes is unverifiable.\n- No archived DOI snapshot (e.g., Zenodo) exists for the repository, meaning the pinned commit on GitHub is the sole long-term preservation mechanism.\n- No dependency manifest at the repository root is detected by the GitHub API (conda YAMLs are present but not at root-level in a standard manifest form).\n- The associated publication (DOI 10.1126/scirobotics.adr6472) is not open access; N values, statistics, model parameters, and figure-to-code mappings in the full paper cannot be verified against the repository.\n- [Critic] No license is detected in the repository, meaning the legal terms under which the code and example output files may be reused, modified, or redistributed are undefined — this is a practical barrier to independent reuse even though the repo is publicly accessible.\n- [Critic] No automated tests or CI workflows are present, so there is no machine-verified record that the pipeline executes end-to-end at the pinned commit; correctness of the simulation outputs is asserted only by the authors.\n- [Critic] The README is present (~10520 bytes) but no signals confirm it contains step-by-step execution instructions sufficient to reproduce the ML-DO optimisation loop from the example sDNA sequences; the adequacy of documentation for full reproduction is unverified.",
+    "recommendations": "- Deposit all raw experimental data (force/thrust traces, swim velocity time series, construct-level measurements) in Zenodo or Figshare with a citable DOI and link it explicitly from the README.\n- Add a structured biological materials section to the README or a supplementary methods file covering cell type, species, passage number, differentiation protocol, culture timeline, and N of constructs per condition.\n- Include or link (with pinned version/commit) the fabrication and stimulation protocol: scaffold composition, printing parameters, stimulation waveform (amplitude, frequency, duration).\n- Include the pre-computed results_updated.pkl database (or a representative 1–2 generation subset) so reviewers can run PostDatabaseSearch.ipynb and SwimNN without regenerating 4 weeks of simulation.\n- Pin the upstream Hennigh LBM dependency to a specific commit hash in the README and/or fork it into the repository to prevent silent breakage.\n- Document all simulation hyperparameters (LBM time step, lattice resolution, random seeds, NN architecture constants, optimizer settings) in a dedicated config file or expanded README section.\n- Add a formal machine-readable LICENSE file at the repository root (MIT text is present in README but not detected by GitHub tooling).\n- Archive the pinned commit to Zenodo to obtain a permanent DOI, and cross-reference it in the paper's data-availability statement.\n- Add a minimal CI workflow (GitHub Actions) that at minimum imports all Python modules and runs the control-study notebooks on synthetic data, to guard against environment drift.\n- Provide a one-command environment setup and execution example (e.g., a Makefile or shell script) that installs the conda environment and runs the NN Sampling Evaluation notebook on the included synthetic dataset as a smoke test."
+  },
+  "accessions": [
+    {
+      "identifier": "10.1126/scirobotics.adr6472",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Bioinspired design of a tissue-engineered ray with machine learning",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [],
+      "apiUrl": "https://doi.org/10.1126/scirobotics.adr6472"
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "Source code for the ML-DO biohybrid ray simulation pipeline is publicly available on GitHub at a pinned commit.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Source code for simulating biohybrid swimming performance and using machine learning to iteratively select improved fin geometries",
+      "identifier": "https://github.com/SeasDBG/BiohybridRays/tree/54276d679a66f1d03874a383a17e2d321bf99777",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository provides conda environment files specifying the full Python dependency stack for two distinct environments (TF_LBM and CMAES).",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "CMAES_env.yml (4038 B); TF_LBM environment.yml — File detailing the working conda environment; CMAES_env.yml — File detailing the working conda environment for CMAES",
+      "confidence": "high"
+    },
+    {
+      "claim": "Software was written in Python 3.6.5 with TensorFlow 2.0.0 used as the backend for GPU acceleration on an NVIDIA GeForce GTX 1080.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Software was written in Python (V3.6.5), with TensorFlow (V2.0.0) used as backend for GPU acceleration... NVIDIA GeForce GTX 1080",
+      "confidence": "high"
+    },
+    {
+      "claim": "The LBM fluid dynamics simulation code is based in part on external work by Oliver Hennigh; the upstream repository is cited but no pinned version or commit is provided.",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "Fluid dynamics simulations are based in part off of work done by Oliver Hennigh, which can be found at the following: Github Link (https://github.com/loliverhennigh/Lattice-Boltzmann-fluid-flow-in-Tensorflow)",
+      "issue": "No specific commit, release, or version of the upstream LBM code is pinned, making exact reproduction of the fluid-dynamics solver uncertain.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Example output files (velocity profiles, flow videos, kinematics text files) for four sDNA sequences (BAAAAA, BBBBBB, BNNNNN, CAAAAA) are included in the repository.",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "Output Examples/MLDO/BAAAAA_UV_kinematics.txt; Output Examples/MLDO/CVVideo/BAAAAA_flow.avi; Output Examples/MLDO/SwimVelocities/BAAAAA_velocity.txt (and equivalents for BBBBBB, BNNNNN, CAAAAA)",
+      "confidence": "high"
+    },
+    {
+      "claim": "No raw experimental data (measured thrust/force traces, actual swimming trajectories, biological assay data) from physical biohybrid ray constructs are deposited in any external repository (Zenodo, Figshare, Dryad, etc.).",
+      "evidenceType": "missing",
+      "section": "Repository README; Repository file tree",
+      "span": "No data availability statement, DOI, or accession number for experimental measurements is present anywhere in the repository or its README.",
+      "issue": "The abstract states devices were physically fabricated and tested (millimeter-scale swimmers, thrust measurements, locomotion scaling laws), but no raw experimental dataset is linked or deposited.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Biological material details (cell type, species, passage number, differentiation protocol, culture duration, number of constructs fabricated) are entirely absent from the repository.",
+      "evidenceType": "missing",
+      "section": "Repository README; Repository file tree",
+      "span": "No mention of cell lines, tissue sources, or fabrication protocols in any repository file.",
+      "issue": "The paper describes a tissue-engineered biohybrid ray assembled with cardiomyocytes or muscle cells, but the repository contains no biological material disclosure whatsoever.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Fabrication and actuation protocol details (scaffold/hydrogel composition, printing parameters, electrical/optical stimulation parameters) are not present in the repository.",
+      "evidenceType": "missing",
+      "section": "Repository README; Repository file tree",
+      "span": "No fabrication protocol, stimulation parameter file, CAD/STL geometry, or printing G-code is listed in the file tree or described in the README.",
+      "issue": "The paper describes assembly of a tissue-engineered ray; no fabrication or actuation protocol files are provided.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Performance measurements (thrust, swim speed, body-lengths per second, N of constructs tested, statistics) reported in the paper are not provided as data files in the repository.",
+      "evidenceType": "missing",
+      "section": "Repository README; Repository file tree",
+      "span": "No data files containing force measurements, swim-speed recordings, or statistical summaries appear in the repository file tree.",
+      "issue": "Abstract states the approach maximizes thrust and preserves natural locomotive scaling laws, implying quantitative experimental measurements, but none are archived here.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The main ML-DO search is stated to require approximately 4 weeks total runtime for 20 generations (1200 simulations) on the specified hardware, but no pre-computed simulation database (results_updated.pkl) is included in the repository.",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "Total Run Time for 20 generations (1200 simulations): ~4 weeks; Outputs: results_updated.pkl — Main data file. Pickle database file containing the measured distance travelled by each swimmer",
+      "issue": "The README describes results_updated.pkl as a key output but it is not present in the repository file tree, requiring users to run the full ~4-week computation themselves.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Contraction profile data file (Contraction_profile2.txt) used to drive kinematic simulations is included in the repository.",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "Code/Contraction_profile2.txt (340 B); Code/Contraction_profile.txt (750 B)",
+      "confidence": "high"
+    },
+    {
+      "claim": "Model/simulation specification details such as constitutive material parameters, numerical integrator settings, LBM time step, and random seeds are not documented in the README.",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "No mention of LBM lattice resolution, time step, relaxation parameter (tau), material constitutive model parameters, or random seeds anywhere in the README.",
+      "issue": "Without these parameters, numerical reproducibility of the LBM fluid dynamics and kinematic solver cannot be confirmed from the README alone.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Control-study notebooks for CMA-ES, Directed Evolution, and NN sampling evaluation are included as runnable Jupyter notebooks with their own GeoSwimmer dependency.",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "Code/NN Trial Compare/CMA-ES Compare.ipynb (24276 B); Code/NN Trial Compare/Directed_Evolution_Compare.ipynb (814183 B); Code/NN Trial Compare/NN Sampling Evaluation.ipynb (59581 B); Code/NN Trial Compare/GeoSwimmer.py (32868 B)",
+      "confidence": "high"
+    },
+    {
+      "claim": "The associated publication (DOI 10.1126/scirobotics.adr6472) is not open access; only the abstract is available, so claims about methods, N values, statistics, and model parameters in the full paper cannot be verified against the repository.",
+      "evidenceType": "partial",
+      "section": "Paper: Abstract",
+      "span": "Associated publication: 'Bioinspired design of a tissue-engineered ray with machine learning' (DOI 10.1126/scirobotics.adr6472)... it is not open access, so only its abstract is supplied.",
+      "issue": "Full-text methods, supplementary data, and figures are inaccessible, preventing cross-validation of repository completeness against paper claims.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository provides conda environment files specifying the full Python dependency stack for two distinct environments (TF_LBM and CMAES).",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The GitHub API scan reports 'no dependency manifest detected at repo root', which is consistent with the environment files being located in subdirectories rather than at the root. The files may exist in the repo tree at the pinned commit, but the API-level scan did not confirm their presence. More critically, TensorFlow 2.0.0 is listed as the backend yet Python 3.6.5 is cited — TensorFlow 2.0.0 officially supports Python 3.6 only through specific builds and dropped support shortly after; this combination was never a first-class supported pairing, slightly weakening the 'full working environment' claim. The claim of 'full' dependency specification is not independently verifiable from the signals provided.",
+      "confidence": "low"
+    },
+    {
+      "claim": "Software was written in Python 3.6.5 with TensorFlow 2.0.0 used as the backend for GPU acceleration on an NVIDIA GeForce GTX 1080.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "TensorFlow 2.0.0 was released in October 2019 and its official Python support matrix did not include Python 3.6.5 as a primary target by that release; Python 3.6 support in TF2 was present but TF 2.0.0 and Python 3.6.5 is a non-standard pairing that could affect reproducibility. Additionally, no CI or containerisation (Dockerfile, GitHub Actions) is present in the repository to verify that this hardware/software combination actually executes correctly, so the GPU-acceleration claim rests solely on the paper's prose rather than any independently verifiable test record.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/SeasDBG/BiohybridRays/tree/54276d679a66f1d03874a383a17e2d321bf99777",
+  "rubricVersion": "0.1.0"
+}

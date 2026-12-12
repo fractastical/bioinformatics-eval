@@ -1,0 +1,234 @@
+{
+  "subject": {
+    "slug": "mestre-nmat",
+    "repo": "rafamestre/NMAT-nanomicromotor-analysis-tool",
+    "commit": "e6d30dd01be5e8f3bdf4a0ad4a107fe113fcdb5c",
+    "lab": "Biohybrid Futures / Smart Nano-Bio-Devices",
+    "researchers": [
+      "Rafael Mestre",
+      "Florencia Lezcano"
+    ],
+    "textSource": "arxiv",
+    "paperTitle": "Extraction of the propulsive speed of catalytic nano- and micro-motors under different motion dynamics",
+    "paperDoi": "10.48550/arXiv.2007.15316",
+    "arxivId": "2007.15316",
+    "linkBasis": "README names this preprint as the publication presenting the tool."
+  },
+  "input": {
+    "slug": "mestre-nmat",
+    "sha256": "d864d0dc16e31f6ca02d9ca9d53efcfeb38c5991e99376e9df9c1d5e2560abb5",
+    "chars": 50000,
+    "paperChars": 62301,
+    "repoFiles": 5,
+    "textSourceUsed": "arxiv",
+    "builtAt": "2026-12-12T14:34:07.253Z"
+  },
+  "inputSha256": "d864d0dc16e31f6ca02d9ca9d53efcfeb38c5991e99376e9df9c1d5e2560abb5",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T15:02:16.701Z",
+  "seconds": 86,
+  "scores": {
+    "overallScore": 60,
+    "dimensionScores": {
+      "materialDataScore": 42,
+      "resolvabilityScore": 71,
+      "codeDesignScore": 72,
+      "traceabilityScore": 48,
+      "constructSpecScore": 68,
+      "reproPackageScore": 38,
+      "performanceRigorScore": 68
+    },
+    "summary": "This submission covers both a standalone Python analysis tool (NMAT, archived on Zenodo at DOI 10.5281/zenodo.5905486 with a versioned release and public GitHub repository) and its associated arXiv preprint on micro-motor speed extraction. The tool is well-packaged with a requirements.txt, versioned release, Zenodo archive, and comprehensive README, but lacks pinned dependency versions, automated tests, CI, and a one-command reproducibility workflow. The paper specifies simulation parameters (ABP model, Δt, N=30 particles, 100 repetitions) and biological materials (urease-coated hollow silica micro-particles, 100 mM urea) with reasonable detail, but critically omits raw experimental trajectory data, random seeds for simulations, and explicit linkage between paper figures and specific scripts. Performance validation is moderately rigorous—quantified speed and diffusion errors from simulations are reported with specific percentage values across particle size conditions—but the work remains an arXiv preprint without peer review, and experimental results lack full statistical treatment (N per condition, confidence intervals).",
+    "dataSourcesFound": 3,
+    "datasetsFound": 1,
+    "citationsFound": 11,
+    "findings": "- NMAT tool is archived on Zenodo (DOI: 10.5281/zenodo.5905486, v1.0.0), providing a persistent, citable, versioned snapshot\n- Repository is publicly accessible on GitHub, pinned to commit e6d30dd01be5e8f3bdf4a0ad4a107fe113fcdb5c, with 1 published release and 1 tag\n- README is comprehensive (~25,900 bytes), covering installation, usage options (direct Python, Anaconda), and citation instructions\n- requirements.txt dependency manifest is present in the repository\n- License file is present (though flagged as 'unrecognized' by GitHub API, its existence is confirmed)\n- Simulation parameters are fully specified in the paper: Δt = 0.04 ms (25 FPS), 30 particles per experiment, 30 s trajectories, 100 experiments for error estimation\n- ABP model equations (Eq. 1) are written out explicitly with all variables defined, enabling independent re-implementation\n- Biological material specification is detailed: urease from Canavalia ensiformis on hollow silica micro-particles from 2 μm polystyrene templates, glutaraldehyde functionalization, 100 mM urea (Sigma), 63x water immersion objective (NA=1.2), 25 FPS\n- Companion tracking tool (NMTT) is referenced with its own GitHub repository, providing an end-to-end pipeline description\n- Quantitative performance metrics are reported: quadratic MSD fitting errors (~10% speed underestimate, ~500% diffusion overestimate for R=1 μm; ~50% speed error, ~650% diffusion error for R=0.5 μm)\n- arXiv DOI (10.48550/arXiv.2007.15316) resolves successfully via DataCite\n- Multiple downstream publications (8 cited works) confirm real-world uptake and indirect validation of the tool",
+    "gaps": "- Raw experimental trajectory data and microscopy videos from the urease micro-motor experiments are not deposited in any repository and no accession number or data availability statement is provided\n- No random seeds are reported for the ABP simulations, preventing exact bit-for-bit reproduction of simulation figures\n- No explicit mapping between paper figures and specific NMAT scripts or notebooks is provided; figure-to-code traceability is absent\n- The specific simulation scripts used to generate publication figures are not deposited separately or linked—it is unclear whether NMAT itself or separate ad hoc scripts produced the paper's plots\n- Dependency versions in requirements.txt are not pinned (e.g., 'numpy>=X.Y.Z' style constraints absent based on repo signals), limiting environment reproducibility\n- No automated tests directory or CI/CD pipeline detected in the repository, so correctness of analysis functions is unverified programmatically\n- No Dockerfile or containerized environment provided, requiring manual environment reconstruction\n- The paper is an arXiv preprint (submitted July 2020, still unresolved as peer-reviewed journal publication as of scoring date) with no formal peer review record\n- The tracking software/pipeline used to extract trajectories from experimental videos is not named in the paper text (NMTT is mentioned in README but not in the paper's Methods section)\n- N per experimental condition and confidence intervals for the real micro-motor speed measurements are not fully reported in the visible paper text, limiting statistical reproducibility assessment\n- [Critic] The companion tracking tool NMTT (https://github.com/rafamestre/NMTT-nanomicromotor-tracking-tool) is referenced in the README and is part of the described workflow, but no provenance signals (Zenodo archive, release tags, resolved DOI) were checked or reported for it, leaving its archival status unknown.\n- [Critic] No tests directory or CI pipeline is present in the repository, meaning the stated cross-platform (Windows/Linux/MacOS) and cross-version (Python 2/3) compatibility claims cannot be mechanically verified from the archived artifact.\n- [Critic] The arXiv preprint arXiv:2007.15316, cited as the source for the ABP simulation methodology, is listed as manually-unconfirmed, leaving the foundational simulation model's published description unverified and the 'as reported elsewhere' attribution unresolved.\n- [Critic] The biological synthesis protocol (hollow silica micro-particles from 2 μm polystyrene templates, glutaraldehyde crosslinking) references no archived materials characterization data (e.g., SEM images, zeta potential, BET surface area), so the stated particle geometry and functionalization are supported only by narrative description without deposited raw characterization evidence.",
+    "recommendations": "- Deposit raw trajectory CSV files and representative microscopy videos in a Zenodo or figshare dataset with a resolvable DOI, and include the accession in the paper Methods section\n- Report random seeds for all ABP simulations (e.g., numpy.random.seed values) in the paper or a supplementary script header\n- Create a dedicated 'figures/' directory in the repository with numbered scripts (e.g., figure2.py, figure3.py) that reproduce each paper figure from the deposited data\n- Pin all dependency versions in requirements.txt (e.g., numpy==1.24.0) and add a tested conda environment.yml or Dockerfile for full environment reproducibility\n- Add a minimal test suite (pytest) covering core functions (MSD calculation, fitting routines) and integrate GitHub Actions CI to run tests on push\n- Name the tracking software used in the experimental Methods section of the paper (reference NMTT with its GitHub URL and version)\n- Add a worked example in the README or a Jupyter notebook that loads a small bundled example dataset and reproduces a documented output metric with expected values stated\n- Submit the preprint to a peer-reviewed journal to obtain formal review and a Crossref-registered DOI\n- Report N, standard deviation, and confidence intervals for all experimental speed measurements in the paper, broken down by condition and time point"
+  },
+  "accessions": [
+    {
+      "identifier": "10.5281/zenodo.5905486",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "rafamestre/NMAT-nanomicromotor-analysis-tool: NMAT v1.0.0",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Resolved via DataCite (Zenodo)"
+      ],
+      "apiUrl": "https://doi.org/10.5281/zenodo.5905486"
+    },
+    {
+      "identifier": "arXiv:2007.15316",
+      "repository": "Unknown (from repo source)",
+      "type": "unknown",
+      "resolved": false,
+      "title": null,
+      "accessStatus": "unknown",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Automatic verification not supported for this identifier type; confirm manually"
+      ],
+      "apiUrl": null
+    },
+    {
+      "identifier": "10.48550/arXiv.2007.15316",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Extraction of the propulsive speed of catalytic nano- and micro-motors under different motion dynamics",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Resolved via DataCite (arXiv)"
+      ],
+      "apiUrl": "https://doi.org/10.48550/arXiv.2007.15316"
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "The NMAT tool is archived on Zenodo with a versioned DOI (v1.0.0).",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Rafael Mestre. (2022). rafamestre/NMAT-nanomicromotor-tracking-tool: NMAT v1.0.0 (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.5905486",
+      "identifier": "10.5281/zenodo.5905486",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository is pinned to commit e6d30dd01be5e8f3bdf4a0ad4a107fe113fcdb5c on GitHub and is publicly accessible.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "https://github.com/rafamestre/NMAT-nanomicromotor-analysis-tool",
+      "identifier": "e6d30dd01be5e8f3bdf4a0ad4a107fe113fcdb5c",
+      "confidence": "high"
+    },
+    {
+      "claim": "The simulation code used in the paper is written in Python, implementing the Active Brownian Particle (ABP) model in 2D.",
+      "evidenceType": "positive",
+      "section": "Paper: Materials and Methods",
+      "span": "The simulations were carried out in Python assuming the description of an Active Brownian Particle (ABP) in two dimensions, as reported elsewhere.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Python version requirements for NMAT are stated as Python 3.6 or higher, with backwards compatibility to Python 2.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "It's recommended to use Python 3.6 or higher, although this script is backwards compatible to Python 2. It has been tested in all three Windows, Linux and MacOS.",
+      "confidence": "high"
+    },
+    {
+      "claim": "NMAT depends on numpy, matplotlib, seaborn, and scipy; a requirements.txt file is mentioned.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "very few not built-in modules are necessary (numpy, matplotlib, seaborn, scipy) and the script checks if they exist before launching for the first time, and installs them otherwise. So technically it shouldn't even be necessary to install them from the requirements.txt file.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Simulation parameters are fully specified: time step Δt = 0.04 ms (25 FPS), 30 particles per experiment, 30 s trajectories, 100 experiments for error estimation.",
+      "evidenceType": "positive",
+      "section": "Paper: Materials and Methods",
+      "span": "the simulation time step was set to ∆t = 0.04 ms, that is, 25 frames per second (FPS). A simulated experiment consisted on 30 particles simulated for 30 s... 100 experiments were simulated, that is, 100 sets of 30 particles for 30 s",
+      "confidence": "high"
+    },
+    {
+      "claim": "Real experimental data used in the paper comes from urease-coated hollow silica micro-particles, but no repository or accession number is provided for the raw trajectory or video data.",
+      "evidenceType": "missing",
+      "section": "Paper: Materials and Methods",
+      "span": "Real experiments of micro-motors where performed with urease-coated hollow silica micro-particles... The videos of the enzymatic micro-motor motion were recorded using the camera (Hamamatsu Digital Camera C11440) of an inverted optical microscope (Leica DMi8).",
+      "issue": "Raw tracking data, microscopy videos, and position-vs-time files used in the paper are not deposited in any named public repository and no accession number is provided.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The paper uses real micro-motor tracking data recorded at 25 FPS with a 63x water immersion objective (NA=1.2), but the specific tracking software/pipeline used to extract trajectories from videos is not named in the paper text.",
+      "evidenceType": "missing",
+      "section": "Paper: Materials and Methods",
+      "span": "The videos of the enzymatic micro-motor motion were recorded using the camera (Hamamatsu Digital Camera C11440) of an inverted optical microscope (Leica DMi8). A 63x water immersion objective (NA = 1.2) was used to record the micro-motors at 25 FPS",
+      "issue": "The paper does not specify which tracking software was used to extract particle positions from the recorded videos; the companion NMTT tool is mentioned only in the README, not in the paper.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The README references a companion tracking tool (NMTT) with its own GitHub repository for particle tracking from microscopy videos.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "I recommend to use my Nano-micromotor Tracking Tool (NMTT) (https://github.com/rafamestre/NMTT-nanomicromotor-tracking-tool), which can track particles or other objects from videos of bright-field or fluorescent microscopy.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No specific random seeds for the ABP simulations are reported in the paper, limiting exact reproducibility of the simulation results.",
+      "evidenceType": "missing",
+      "section": "Paper: Materials and Methods",
+      "span": "The simulations were carried out in Python assuming the description of an Active Brownian Particle (ABP) in two dimensions... ξi(t) is an uncorrelated Gaussian white noise",
+      "issue": "No random seeds or seed-setting procedures are disclosed for the stochastic ABP simulations, preventing bit-exact reproduction of figures.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The specific Python simulation scripts used to generate figures in the publication are not explicitly deposited or linked as a separate dataset/code archive in the paper.",
+      "evidenceType": "missing",
+      "section": "Paper: Materials and Methods",
+      "span": "The simulations were carried out in Python assuming the description of an Active Brownian Particle (ABP) in two dimensions",
+      "issue": "The paper does not point to a repository, Zenodo deposit, or supplementary archive containing the simulation scripts used to generate the published figures; the NMAT GitHub repo is cited only in the README, not in the arXiv paper itself.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The paper specifies biological material: urease from Canavalia ensiformis (Jack bean) on hollow silica micro-particles made from 2 μm polystyrene templates, functionalized via glutaraldehyde crosslinking.",
+      "evidenceType": "positive",
+      "section": "Paper: Materials and Methods",
+      "span": "urease-coated hollow silica micro-particles... synthesized from 2 μm polystyrene particles... Functionalization of the micro-motors with urease was performed by functionalizing first with gluteraldehyde followed by urease from Canavalia ensiformis (Jack bean)",
+      "confidence": "high"
+    },
+    {
+      "claim": "Fuel concentration for the micro-motor experiments is specified as 100 mM urea (Sigma), recorded at 25 FPS over 30-second videos at the start of each minute up to 10 minutes.",
+      "evidenceType": "positive",
+      "section": "Paper: Materials and Methods",
+      "span": "mixed with urea at a final concentration of 100 mM (Sigma)... videos of 30 seconds were recorded at the beginning of each minute from 0 up to 10 minutes",
+      "confidence": "high"
+    },
+    {
+      "claim": "Performance measurements (speed errors) are reported for simulated particles: quadratic MSD fitting underestimates speed by 10% and overestimates diffusion coefficient by 500% for R=1 μm particles; for R=0.5 μm speed error reaches 50% and diffusion coefficient error ~650%.",
+      "evidenceType": "positive",
+      "section": "Paper: Results and Discussion",
+      "span": "a quadratic fitting underestimates the speed by 10% and the diffusion coefficient by 500%... By performing a fourth degree fitting, the error of the speed can be reduced from 50% (in quadratic fitting) to 10%, and the diffusion coefficient error from roughly 650% to less than 100%.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The paper is only an arXiv preprint (arXiv:2007.15316v1, submitted July 2020) and has not been published in a peer-reviewed journal according to the README citation.",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "Mestre, R., Palacios, L. S., Miguel-López, A., Arqué, X., Pagonabarraga, I., & Sánchez, S. (2020). Extraction of the propulsive speed of catalytic nano-and micro-motors under different motion dynamics. arXiv preprint arXiv:2007.15316.",
+      "identifier": "10.48550/arXiv.2007.15316",
+      "issue": "The associated publication is cited only as an arXiv preprint; no peer-reviewed journal DOI or publication record is provided, which limits formal citability and verifiability of the methods.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Python version requirements for NMAT are stated as Python 3.6 or higher, with backwards compatibility to Python 2.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The claim of backwards compatibility to Python 2 is asserted in the README text but Python 2 reached end-of-life in January 2020 and the dependencies listed (numpy, matplotlib, seaborn, scipy) dropped Python 2 support around that time. No test suite or CI is present in the repository to substantiate the cross-version compatibility claim, so 'tested in all three Windows, Linux and MacOS' and Python 2 compatibility are unverified assertions.",
+      "confidence": "low"
+    },
+    {
+      "claim": "The simulation code used in the paper is written in Python, implementing the Active Brownian Particle (ABP) model in 2D.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The source-file scan of the repository detected no candidate data/config files and the top-level entry count is only 5. The simulation code itself is described as implemented 'as reported elsewhere' (deferred citation), meaning the ABP simulation is not independently archived or linked in the paper — only the analysis tool (NMAT) is archived on Zenodo. The simulation code's provenance is therefore indirect and relies on an unresolved external reference (arXiv:2007.15316, marked Unknown), leaving the specific implementation unverified.",
+      "confidence": "low"
+    },
+    {
+      "claim": "Performance measurements (speed errors) are reported for simulated particles: quadratic MSD fitting underestimates speed by 10% and overestimates diffusion coefficient by 500% for R=1 μm particles; for R=0.5 μm speed error reaches 50% and diffusion coefficient error ~650%.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "These quantitative error figures derive from the ABP simulation code whose provenance is unresolved (the simulation is attributed to an external reference, arXiv:2007.15316, which is marked as manually-unconfirmed). The NMAT Zenodo archive contains the analysis tool, not the simulation that generated these benchmark numbers. The error figures are therefore not independently reproducible from the archived artifact alone, making the precision of the claims (e.g., 'less than 100%' for diffusion coefficient after fourth-degree fitting) stronger than the archived evidence supports.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/rafamestre/NMAT-nanomicromotor-analysis-tool"
+}

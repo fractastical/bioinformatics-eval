@@ -1,0 +1,197 @@
+{
+  "subject": {
+    "slug": "srl-ethz-faive-gym",
+    "repo": "srl-ethz/faive_gym_oss",
+    "commit": "e46ae11fe3f52619ba52284adf8a34e92ed73a14",
+    "lab": "Soft Robotics Lab (ETH Zurich)",
+    "researchers": [
+      "Robert Katzschmann",
+      "Manuel Mekkattu"
+    ],
+    "textSource": "arxiv",
+    "paperTitle": "Getting the Ball Rolling: Learning a Dexterous Policy for a Biomimetic Tendon-Driven Hand with Rolling Contact Joints",
+    "paperDoi": "10.48550/arXiv.2308.02453",
+    "arxivId": "2308.02453",
+    "linkBasis": "README links the arXiv preprint of the Humanoids 2023 paper."
+  },
+  "input": {
+    "slug": "srl-ethz-faive-gym",
+    "sha256": "1ef35a94f2312c3605ef4f9548163a88ba82763a282316df49c5c0bef26713e8",
+    "chars": 42939,
+    "paperChars": 36240,
+    "repoFiles": 87,
+    "textSourceUsed": "arxiv",
+    "builtAt": "2026-12-12T14:33:59.472Z"
+  },
+  "inputSha256": "1ef35a94f2312c3605ef4f9548163a88ba82763a282316df49c5c0bef26713e8",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T14:53:39.852Z",
+  "seconds": 85,
+  "scores": {
+    "overallScore": 50,
+    "dimensionScores": {
+      "materialDataScore": 32,
+      "resolvabilityScore": 52,
+      "codeDesignScore": 61,
+      "traceabilityScore": 48,
+      "constructSpecScore": 55,
+      "reproPackageScore": 38,
+      "performanceRigorScore": 58
+    },
+    "summary": "The faive_gym_oss repository provides a publicly accessible, Apache-2.0-licensed codebase with a detailed README and one tagged release, and the associated Humanoids 2023 paper gives reasonable architectural and training details (network topology, GPU type, number of parallel environments). However, significant reproducibility gaps remain: no dependency manifest with pinned versions exists, no trained model checkpoints are deposited, raw experimental data (training curves, real-robot angular velocity measurements) are absent from any public archive, and physical CAD/STL files for the Faive Hand hardware are not included. The domain randomization parameter ranges are described only qualitatively in the paper, and the EKF-based joint estimation code's presence in the open-source repo is ambiguous, limiting full end-to-end traceability.",
+    "dataSourcesFound": 2,
+    "datasetsFound": 1,
+    "citationsFound": 22,
+    "findings": "- Repository is publicly accessible on GitHub under Apache-2.0 license with 1 published release and 1 tag, confirming versioning exists\n- README provides detailed step-by-step installation instructions referencing Isaac Gym Preview 4 and IsaacGymEnvs with pip-based setup\n- Paper specifies actor/critic network architecture (4 hidden layers [512, 512, 256, 128], ELU activations) enabling partial reimplementation\n- Training hardware is specified (single NVIDIA A10G GPU, 4096 parallel environments, ~1 hour training)\n- PPO via rl_games is identified as the RL algorithm implementation\n- 9 random seeds per condition (DR, No DR, DR reverse) with mean ± std reporting demonstrates basic statistical rigor\n- MJCF model file for the Faive Hand is present in the repository (implied by training instructions and README)\n- vmax parameter (5 rad/s) and action clipping range ([-1, 1]) are explicitly stated in the paper\n- arXiv preprint DOI (10.48550/arXiv.2308.02453) resolves publicly and matches described content\n- Rolling contact joint modeling approach (dual virtual hinge joints with tendon constraints) is described in enough detail to understand the simulation strategy\n- YouTube tutorial video and shared Google Docs tips documents supplement the README for usability",
+    "gaps": "- No dependency manifest (requirements.txt, setup.cfg with pinned versions, conda environment.yml) is present at the repository root, making exact environment reconstruction difficult\n- No trained model checkpoints (.pth or ONNX files) are deposited in the repository or any external archive\n- CAD/STL/mesh files for the physical Faive Hand (Proto 0) hardware are not included in the repository\n- Raw experimental data (ball rotation velocity distributions, training curves) are not deposited in any public repository or archive\n- Domain randomization parameter numerical ranges are described qualitatively in the paper but specific values are not fully reported\n- Specific random seeds used across the 9 training runs per condition are not disclosed\n- No specific version or commit hash of rl_games is pinned in either the paper or the repository\n- The EKF-based joint angle estimation code (including sympy-derived muscle Jacobian) is referenced in the paper but its presence in the open-source repository is not confirmed\n- No CI/CD (GitHub Actions) or automated tests are present, reducing confidence in forward compatibility\n- No Dockerfile or containerized environment is provided\n- No archived snapshot (e.g., Zenodo DOI) of the repository exists to guarantee long-term preservation",
+    "recommendations": "- Add a requirements.txt or conda environment.yml with pinned package versions (IsaacGymEnvs commit hash, rl_games version, Python packages) to enable exact environment reconstruction\n- Deposit trained policy checkpoints (.pth files for DR, No-DR, and DR-reverse conditions) on Zenodo or figshare with a DOI\n- Release CAD/STL files for the Faive Hand Proto 0 on a public repository or archive, even if the hand design has evolved\n- Deposit raw experimental data (training curves as CSV, real-robot angular velocity measurements per trial) on a public archive with a DOI\n- Report all domain randomization parameter numerical ranges in the paper or in a supplementary config file in the repository\n- Disclose the specific random seeds used for the 9 training runs to allow exact reproducibility checks\n- Pin the rl_games version/commit used for training in both the README and paper\n- Clarify whether the EKF joint estimation code is included in the open-source repository and, if not, release it\n- Create a Zenodo archive of the repository at the pinned commit and add the DOI badge to the README\n- Add a minimal GitHub Actions CI workflow to test installation and a smoke-test training run"
+  },
+  "accessions": [
+    {
+      "identifier": "10.48550/arXiv.2308.02453",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Getting the Ball Rolling: Learning a Dexterous Policy for a Biomimetic Tendon-Driven Hand with Rolling Contact Joints",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Resolved via DataCite (arXiv)"
+      ],
+      "apiUrl": "https://doi.org/10.48550/arXiv.2308.02453"
+    },
+    {
+      "identifier": "10.7717/peerj-cs.103",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "SymPy: symbolic computing in Python",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [],
+      "apiUrl": "https://doi.org/10.7717/peerj-cs.103"
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "The faive_gym code repository is publicly available on GitHub and linked from the paper/README",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "git clone https://github.com/srl-ethz/faive_gym_oss",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository is pinned to a specific commit (e46ae11fe3f52619ba52284adf8a34e92ed73a14) but the README does not document any versioned release, tag, or commit hash for reproducibility",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "git clone https://github.com/srl-ethz/faive_gym_oss",
+      "issue": "No explicit version tag or commit hash is documented in the README or paper; reproducibility depends on the external pinned commit reference only",
+      "confidence": "high"
+    },
+    {
+      "claim": "IsaacGym Preview 4 is required as a dependency, but no specific version of IsaacGymEnvs or other Python dependencies (beyond Python 3.8) is pinned in the README",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "Download Isaac Gym Preview 4 from the website... Clone the repository git clone https://github.com/NVIDIA-Omniverse/IsaacGymEnvs",
+      "issue": "IsaacGymEnvs is cloned without a pinned commit or version tag; no requirements.txt or environment.yml with pinned dependency versions is mentioned",
+      "confidence": "high"
+    },
+    {
+      "claim": "Training was performed on a single NVIDIA A10G GPU simulating 4096 environments in parallel using IsaacGym",
+      "evidenceType": "positive",
+      "section": "Paper: Experiments",
+      "span": "4096 environments were simulated in parallel on a single NVIDIA A10G GPU. The simulation was run at 60 Hz, while the policy ran every three steps, resulting in a 20 Hz policy.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Actor and critic network architecture is specified: separate MLPs with 4 hidden layers of dimensions [512, 512, 256, 128] and ELU activations",
+      "evidenceType": "positive",
+      "section": "Paper: Experiments",
+      "span": "The actor and critic networks were separate MLPs with 4 hidden layers of dimensions [512, 512, 256, 128] and ELU activations.",
+      "confidence": "high"
+    },
+    {
+      "claim": "PPO algorithm implementation used is from the open-source repository rl_games, but no specific version or commit of rl_games is specified",
+      "evidenceType": "partial",
+      "section": "Paper: Methods (Section III)",
+      "span": "We use the PPO algorithm [25] with the implementation from the open-source repository rl games [26].",
+      "issue": "No version, commit hash, or URL for the rl_games dependency is provided in the paper or README",
+      "confidence": "high"
+    },
+    {
+      "claim": "Training was run with 9 random seeds per condition (DR, No DR, DR reverse) and mean ± std reported, but the specific random seeds used are not disclosed",
+      "evidenceType": "partial",
+      "section": "Paper: Experiments",
+      "span": "We took the mean of 9 training rounds for each approach. An area of ±σ is shown around both plots.",
+      "issue": "Specific random seed values are not reported, limiting exact reproducibility of training curves",
+      "confidence": "high"
+    },
+    {
+      "claim": "No trained model checkpoints or policy weights (ONNX or .pth files) are deposited in the repository or any external archive",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "checkpoint=runs/FaiveHand/nn/*.pth | load from checkpoint (combine with test=True to test out trained policy without training)",
+      "issue": "The README references loading from checkpoints but no pre-trained weights are provided or deposited in any public repository or archive",
+      "confidence": "high"
+    },
+    {
+      "claim": "CAD/STL/mesh files for the Faive Hand (Proto 0) physical hardware are not included in the repository",
+      "evidenceType": "missing",
+      "section": "Paper: Section II and Repository README",
+      "span": "The current version of the hand uses 3D printed components... for inquiries on using the hand in your projects, please use the contact form in the website.",
+      "issue": "No CAD files, STL files, or fabrication design files for the 3D-printed hand are made available in the repository or any linked archive; access is gated behind a contact form",
+      "confidence": "high"
+    },
+    {
+      "claim": "The MJCF model file for the Faive Hand used in simulation is included in the repository (implied by the training instructions and README references to loading robot models)",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "Prepare a MJCF (URDF) model of your robot... The default Faive Hand training environment can be run with python train.py task=FaiveHandP0",
+      "issue": "While the MJCF model appears to be included for simulation, it is not explicitly confirmed in the README that the exact model used in the paper experiments is present; the closed-source repo is also referenced as an alternative",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Raw experimental data (ball rotation velocity measurements, training curves) from real-robot and simulation experiments are not deposited in any public repository",
+      "evidenceType": "missing",
+      "section": "Paper: Experiments (Section IV)",
+      "span": "The result is shown in fig. 6. The gray strip indicates the region in which the object rotation reward is at its maximum value... Figure 5 shows the resulting training curve.",
+      "issue": "No data repository (Zenodo, Figshare, etc.) or accession number is provided for the raw training curves or real-robot angular velocity measurements",
+      "confidence": "high"
+    },
+    {
+      "claim": "Domain randomization parameters (ranges for damping, stiffness, joint range, mass, friction, object scale) are described qualitatively but specific numerical ranges are not fully reported",
+      "evidenceType": "partial",
+      "section": "Paper: Methods (Section III-D)",
+      "span": "domain randomization was applied to the physics properties, namely the observations, damping and stiffness of the tendons and the joints, joint range of motion, mass and friction of the robot and object, and object scale.",
+      "issue": "Specific numerical ranges for each randomized parameter are not given in the paper text or tables, reducing reproducibility of the DR training setup",
+      "confidence": "high"
+    },
+    {
+      "claim": "The EKF-based joint angle estimation implementation (including the sympy-derived muscle Jacobian) is referenced in the paper but it is unclear whether this code is included in the open-source repository",
+      "evidenceType": "partial",
+      "section": "Paper: Section II-C and Repository README",
+      "span": "By using a symbolic computation library such as sympy [24], the partial derivative of the function f(·) mapping joint angle to tendon length can be symbolically derived... the internal closed source repo",
+      "issue": "The low-level controller code including EKF and joint-tendon mapping may reside in the closed-source internal repository rather than the public faive_gym_oss repo; this is not clarified",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The paper reports zero-shot sim-to-real transfer performance (object angular velocity distributions) but provides no statistical significance tests or quantitative sim-to-real error metrics",
+      "evidenceType": "partial",
+      "section": "Paper: Experiments (Section IV-B)",
+      "span": "The DR policy succeeds in consistently rotating the ball, achieving the target rotational velocity for the majority of the measurements.",
+      "issue": "No formal statistical test, p-values, or quantitative sim-to-real gap metric is reported; performance is described qualitatively from distribution plots",
+      "confidence": "high"
+    },
+    {
+      "claim": "The vmax parameter (maximum joint speed from policy) is set to 5 rad/s and action clipping range is [-1, 1], providing partial specification of the action space",
+      "evidenceType": "positive",
+      "section": "Paper: Methods (Section III-C)",
+      "span": "It is first clipped to between −1 and 1, then it increments the desired joint angle ¯q as ¯q ← clip(¯q + vmax∆ta, qmin, qmax) where ∆t is the timestep and vmax is a constant scalar that caps the maximum speed of the joints from the policy. vmax was set to 5 rad s−1.",
+      "confidence": "high"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/srl-ethz/faive_gym_oss/tree/e46ae11fe3f52619ba52284adf8a34e92ed73a14"
+}

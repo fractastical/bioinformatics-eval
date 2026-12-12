@@ -1,0 +1,206 @@
+{
+  "subject": {
+    "slug": "srl-ethz-sors",
+    "repo": "srl-ethz/sors",
+    "commit": "5355490a3a51bb60e41e393259b372403415b892",
+    "lab": "Soft Robotics Lab (ETH Zurich)",
+    "researchers": [
+      "Robert Katzschmann",
+      "Manuel Mekkattu"
+    ],
+    "textSource": "arxiv",
+    "paperTitle": "SORS: A Modular, High-Fidelity Simulator for Soft Robots",
+    "paperDoi": "10.48550/arXiv.2512.15994",
+    "arxivId": "2512.15994",
+    "linkBasis": "README links the arXiv paper."
+  },
+  "input": {
+    "slug": "srl-ethz-sors",
+    "sha256": "cae495fa0177c5524d6b57d79751b484e6cd583333f9b298d921f0b07284ab33",
+    "chars": 45343,
+    "paperChars": 38754,
+    "repoFiles": 147,
+    "textSourceUsed": "arxiv",
+    "builtAt": "2026-12-12T14:33:58.367Z"
+  },
+  "inputSha256": "cae495fa0177c5524d6b57d79751b484e6cd583333f9b298d921f0b07284ab33",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T14:52:11.059Z",
+  "seconds": 83,
+  "scores": {
+    "overallScore": 64,
+    "dimensionScores": {
+      "materialDataScore": 52,
+      "resolvabilityScore": 58,
+      "codeDesignScore": 71,
+      "traceabilityScore": 78,
+      "constructSpecScore": 68,
+      "reproPackageScore": 63,
+      "performanceRigorScore": 62
+    },
+    "summary": "SORS is a paper-backed simulator/design-pipeline (type b) with commendably open source code (MIT license, CI passing, conda environment file, public GitHub) and per-figure reproduction scripts that map clearly to paper results. The main transparency gaps are: raw experimental data (force traces, motion-capture recordings, videos) underlying the cantilever and soft arm experiments are not deposited in a named public repository; third-party datasets (PokeFlex, cantilever from [8]) are referenced without independent accession numbers; and hyperparameter optimization requires an external Weights & Biases account with no documented offline fallback. Quantitative sim-to-real validation is reported for the cantilever (4.98 mm error with material parameters), and Table III summarizes errors across experiments, but optimized parameter values for PokeFlex and soft arm are not fully stated in the paper text, and uncertainty quantification (confidence intervals, N per condition) is sparse across experiments.",
+    "dataSourcesFound": 4,
+    "datasetsFound": 3,
+    "citationsFound": 13,
+    "findings": "- Full simulator source code is publicly available on GitHub under MIT license with a passing CI badge (GitHub Actions workflow present)\n- Repository README provides step-by-step installation for Ubuntu 22.04 with a conda environment file (environment.yml) and install scripts\n- Python scripts to reproduce every paper figure (cantilever, PokeFlex, soft arm, hopping leg) are explicitly listed in the README with exact commands\n- Optimized system-identification parameters for all three sim-to-real experiments are pre-loaded as defaults in the repository scripts, enabling immediate re-evaluation without re-running optimization\n- Cantilever sim-to-real error and all optimized material parameters are fully reported in the paper: 4.98 mm error, density 1210 kg/m³, E = 234.9 kPa, ν = 0.439, α = 9.11 s⁻¹\n- Simulator architecture (FEM, Neo-Hookean, SQP via OSQP, Eigen, C++ with Python bindings) is described with enough detail to understand the numerical stack\n- pyproject.toml dependency manifest is present in the repository\n- Simulation outputs in VTU/PVD format are described with recommended visualization tools (ParaView, Blender)\n- Table I provides a comparative summary of key simulators contextualizing SORS within the ecosystem\n- arXiv DOI (10.48550/arXiv.2512.15994) resolves publicly via DataCite",
+    "gaps": "- Raw experimental data (force/displacement time series, motion-capture recordings, videos) for the cantilever and soft arm experiments are not deposited in any named public repository or given an accession number\n- PokeFlex dataset is a third-party resource; no independent DOI, accession number, or versioned download link is provided by the authors — the resolution check returned UNRESOLVED\n- Cantilever experimental dataset originates from a cited prior work ([8]) and is not independently archived or versioned by the authors\n- Hyperparameter optimization scripts require an active Weights & Biases account; no offline or deterministic fallback is documented, making parameter re-optimization non-reproducible without external credentials\n- Specific pinned versions of C++ dependencies (Eigen, OSQP) are not stated in the paper text or in the repository's dependency manifest; Python environment pins are present via environment.yml but C++ versions are undocumented\n- Optimized parameter values for PokeFlex and soft arm experiments are summarized only in Table III without full tabulation of all tuned parameters (in contrast to the cantilever)\n- No formal tagged release or archived Zenodo/figshare DOI for the software; repository has 0 published releases and 0 tags, reducing long-term citability\n- No tests directory detected; correctness of individual simulation components cannot be verified automatically beyond the CI build check\n- No Dockerfile or container specification; reproducibility relies on conda environment + manual install script on Ubuntu 22.04 only\n- No specific ParaView or Blender version stated for visualization, which may affect rendering reproducibility\n- [Critic] The PokeFlex dataset provenance is unresolved (marked Unknown from repo source) and requires manual confirmation that the dataset is publicly accessible and that the repository scripts can actually retrieve or use it without gating or registration.\n- [Critic] The repository has 0 published releases and 0 tags, meaning there is no versioned snapshot pinning the code to the paper submission; the last push date (2026-06-29) indicates the codebase may have changed after the arXiv deposit, so reproducibility of exact paper figures from the current HEAD is not guaranteed.",
+    "recommendations": "- Deposit raw experimental data (displacement time series, motion-capture trajectories, videos) for cantilever and soft arm experiments in Zenodo or Figshare with a citable DOI and link it from the README\n- Provide a versioned, citable accession (DOI or URL with commit hash) for the PokeFlex dataset as used in this work, or at minimum document the exact version/subset used\n- Add a Zenodo archive of the SORS software itself (triggered via GitHub release) and cite the resulting DOI in the paper; tag a versioned release (e.g. v1.0.0) on GitHub\n- Document an offline reproducibility path for hyperparameter optimization (e.g. log the final W&B sweep config and best parameters to a local JSON/YAML so reviewers without W&B credentials can inspect or rerun)\n- Pin C++ dependency versions (Eigen, OSQP) explicitly in the README or a CMakeLists version block, mirroring the Python environment.yml approach\n- Add a unit/integration test suite (e.g. pytest for Python bindings checking cantilever tip displacement against the reported 4.98 mm reference) so CI validates correctness not just compilation\n- Report confidence intervals or standard deviations on all sim-to-real error metrics (mean Chamfer distance for PokeFlex, pose errors for soft arm) across multiple trials or rollouts\n- Provide a Dockerfile or devcontainer.json to encapsulate the full build environment and eliminate OS-version sensitivity\n- Tabulate all optimized material/simulation parameters for PokeFlex and soft arm in a supplementary table analogous to the cantilever parameter report"
+  },
+  "accessions": [
+    {
+      "identifier": "PokeFlex dataset",
+      "repository": "Unknown (from repo source)",
+      "type": "unknown",
+      "resolved": false,
+      "title": null,
+      "accessStatus": "unknown",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Automatic verification not supported for this identifier type; confirm manually"
+      ],
+      "apiUrl": null
+    },
+    {
+      "identifier": "10.48550/arXiv.2512.15994",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "SORS: A Modular, High-Fidelity Simulator for Soft Robots",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Resolved via DataCite (arXiv)"
+      ],
+      "apiUrl": "https://doi.org/10.48550/arXiv.2512.15994"
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "Full simulator source code is publicly available on GitHub",
+      "evidenceType": "positive",
+      "section": "Paper: Abstract / Repository README",
+      "span": "Code and data: github.com/srl-ethz/sors",
+      "identifier": "https://github.com/srl-ethz/sors/tree/5355490a3a51bb60e41e393259b372403415b892",
+      "confidence": "high"
+    },
+    {
+      "claim": "Repository README provides step-by-step installation instructions including OS requirements (Ubuntu 22.04), conda environment file, and install scripts",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "For Linux distributions, tested on Ubuntu 22.04 ... conda env create -f python/environment.yml ... ./install.sh",
+      "confidence": "high"
+    },
+    {
+      "claim": "Python scripts to reproduce all paper figures (cantilever, PokeFlex, soft arm, hopping leg) are included in the repository",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "For each of the paper figures, we detail below how to reproduce the reported results ... python python/d02a_cantilever_sim2real.py ... python python/d03_pokeflex.py ... python python/d04a_sopra_quasistatic.py ... python python/d05_hopping_leg.py",
+      "confidence": "high"
+    },
+    {
+      "claim": "Some examples require additional datasets that must be downloaded separately; download links are provided only inside subfolders of data/",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "Some examples require additional datasets, which must be downloaded separately. The corresponding download links and instructions are provided in the README.md files inside the respective subfolders of data/.",
+      "issue": "No direct accession IDs or external repository links are given in the top-level README or the paper; users must navigate into subdirectory READMEs to find them, and those contents are not supplied in the evidence.",
+      "confidence": "high"
+    },
+    {
+      "claim": "PokeFlex dataset used for contact-rich sim-to-real validation is a third-party dataset; no independent accession or DOI is provided by the authors for it",
+      "evidenceType": "partial",
+      "section": "Paper: Results (Section IV-B)",
+      "span": "We validated the ability of our simulator to model contact dynamics ... using the PokeFlex dataset [26], which provides real-world multimodal data of deformable objects captured with a 360° volumetric system",
+      "issue": "Only cited as reference [26] in the paper; no DOI, URL, or accession number for the PokeFlex dataset is given directly in the paper text or README.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Cantilever experimental dataset originates from a cited prior work ([8]) and is not independently deposited by the authors",
+      "evidenceType": "partial",
+      "section": "Paper: Results (Section IV-A)",
+      "span": "We use the experimental setup from [8], where 17 different weights are attached to the tip of a clamped cantilever ... captured in Fig. 3 at 100 Hz.",
+      "issue": "No independent data deposit (e.g., Zenodo) for the cantilever experimental recordings is provided; data sourced from reference [8].",
+      "confidence": "high"
+    },
+    {
+      "claim": "Optimized system-identification parameters for all three sim-to-real experiments are pre-loaded as defaults in the repository scripts",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "The optimized parameters are used by default, but the user can optimize these from scratch by running python python/d02b_cantilever_opt.py and connecting to Weights and Biases.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Hyperparameter optimization uses Weights and Biases Bayesian optimization and requires an external W&B account; no offline alternative is documented",
+      "evidenceType": "partial",
+      "section": "Repository README / Paper: Results",
+      "span": "the user can optimize these from scratch by running python python/d02b_cantilever_opt.py and connecting to Weights and Biases ... We use the Bayesian optimization provided by Weights and Biases [28], which allows for easily customizable optimization tasks that can be distributed on multiple computers.",
+      "issue": "Requires a third-party cloud service (Weights and Biases) with no offline fallback described; reproducibility depends on external service availability.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Simulator is implemented in C++ using the Eigen library and the OSQP solver; a Python front-end is also provided",
+      "evidenceType": "positive",
+      "section": "Paper: Methods (Section III-B)",
+      "span": "Our framework is implemented in C++, using the Eigen library for linear algebra, and the OSQP solver [14] for solving the QP subproblems. A Python front-end provides an accessible interface for simulation control, optimization, and data analysis.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Specific library versions for C++ dependencies (Eigen, OSQP) and Python environment are not explicitly stated in the paper text",
+      "evidenceType": "partial",
+      "section": "Paper: Methods (Section III-B) / Repository README",
+      "span": "using the Eigen library for linear algebra, and the OSQP solver [14] ... conda env create -f python/environment.yml",
+      "issue": "Paper does not state version numbers for Eigen or OSQP; versions are presumably encoded in environment.yml and CMake/install scripts in the repository but are not surfaced in the paper.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Cantilever sim-to-real error and optimized material parameters are fully reported: 4.98 mm error, density 1210 kg/m³, E = 234.9 kPa, ν = 0.439, α = 9.11 s⁻¹",
+      "evidenceType": "positive",
+      "section": "Paper: Results (Section IV-A)",
+      "span": "We find an optimized error of 4.98 mm with a density of 1210 kg/m³, Young's modulus of 234.9 kPa, Poisson's ratio of 0.439, and a mass damping coefficient α of 9.11 s⁻¹.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Sim-to-real results for PokeFlex and soft arm are summarized in Table III but quantitative optimized parameter values for those experiments are not stated in the extracted paper text",
+      "evidenceType": "partial",
+      "section": "Paper: Results (Section IV)",
+      "span": "We summarize the results of these three sim-to-real experiments in Table III.",
+      "issue": "Table III content is not reproduced in the supplied paper text; optimized E, ν, α values for PokeFlex and soft arm experiments are absent from the extracted full text.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "No biological material (cell lines, tissue, organisms) is used in this work; it is a purely computational/mechanical simulator paper",
+      "evidenceType": "missing",
+      "section": "Paper: entire text",
+      "span": "SORS (Soft Over Rigid Simulator), a versatile, high-fidelity simulator designed to handle these complexities for soft robot applications.",
+      "issue": "No cell type, species, passage, culture protocol, or biological construct information exists because the paper is a simulation framework paper, not a biohybrid/living-machine paper. This is expected but noted for completeness.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Raw experimental force traces, videos, and motion-capture recordings underlying the cantilever and soft arm experiments are not deposited in a named public repository by the authors",
+      "evidenceType": "missing",
+      "section": "Paper: Results / Repository README",
+      "span": "Some examples require additional datasets, which must be downloaded separately. The corresponding download links and instructions are provided in the README.md files inside the respective subfolders of data/.",
+      "issue": "No Zenodo, Figshare, Dryad, or other archival deposit is cited in the paper for the raw experimental data; access is deferred to in-repository subdirectory READMEs not included in the supplied evidence.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Simulation outputs are in VTU/PVD format and can be visualized with ParaView or Blender; no specific ParaView or Blender version is stated",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "SORS produces simulation outputs in VTU/PVD format, which can be visualized using standard scientific and graphics tools such as ParaView or Blender, enabling inspection of deformations, stresses, and contact interactions.",
+      "issue": "No version numbers for ParaView or Blender are specified, which could affect reproducibility of visualizations.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Optimized system-identification parameters for all three sim-to-real experiments are pre-loaded as defaults in the repository scripts",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The span only explicitly confirms that optimized parameters are used by default for the cantilever experiment (d02b_cantilever_opt.py). The claim extends this to 'all three sim-to-real experiments' but the evidence does not positively confirm that pre-loaded optimized defaults are present for the PokeFlex and hopping leg experiments as well.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/srl-ethz/sors"
+}

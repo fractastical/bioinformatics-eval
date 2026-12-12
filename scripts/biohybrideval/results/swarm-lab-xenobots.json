@@ -1,0 +1,204 @@
+{
+  "subject": {
+    "slug": "swarm-lab-xenobots",
+    "repo": "swarm-lab/xenobots",
+    "commit": "3d8e4c3f460578700039a1c111d14adc6b1ccb52",
+    "lab": "Blackiston Lab",
+    "researchers": [
+      "Douglas Blackiston"
+    ],
+    "textSource": "repo",
+    "paperTitle": "A cellular platform for the development of synthetic living machines",
+    "paperDoi": "10.1126/scirobotics.abf1571",
+    "linkBasis": "README names the paper; it is not open access (no PMC full text), so only its abstract is supplied with the repository evidence."
+  },
+  "input": {
+    "slug": "swarm-lab-xenobots",
+    "sha256": "519b41b3e9c0527031a88062ead5e485e0e5f47748b93a96896d63310d466b42",
+    "chars": 7076,
+    "paperChars": 1666,
+    "repoFiles": 19,
+    "textSourceUsed": "repo+abstract",
+    "builtAt": "2026-12-12T14:34:32.002Z"
+  },
+  "inputSha256": "519b41b3e9c0527031a88062ead5e485e0e5f47748b93a96896d63310d466b42",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T16:22:24.772Z",
+  "seconds": 79,
+  "scores": {
+    "overallScore": 45,
+    "dimensionScores": {
+      "materialDataScore": 42,
+      "resolvabilityScore": 71,
+      "codeDesignScore": 58,
+      "traceabilityScore": 62,
+      "constructSpecScore": 18,
+      "reproPackageScore": 38,
+      "performanceRigorScore": 34
+    },
+    "summary": "The repository provides a solid behavioral-analysis component — 12 raw tracking CSV files, an Excel metadata file, and two R scripts/notebooks — pinned at a specific commit with a Zenodo DOI (10.5281/zenodo.4435617, resolved public), which is the strongest transparency asset here. However, the repository covers only the trajectory-analysis slice of the paper; the biological fabrication protocol, cell sourcing details (Xenopus laevis embryonic stage, donor batch, passage), photoconvertible-protein identity and expression protocol, and the computational swarm model are entirely absent from the available evidence. Performance quantification visible in the abstract is qualitative — locomotion, healing, and group behavior are described without deposited N values, variance estimates, or acellular controls — placing this firmly in the under-quantified band. The analysis environment lacks a dependency lockfile and the GitHub-fetched signals confirm no CI, no tests, and no dependency manifest, limiting practical reproducibility.",
+    "dataSourcesFound": 2,
+    "datasetsFound": 13,
+    "citationsFound": 2,
+    "findings": "- Raw trajectory tracking data are deposited as 12 zipped CSV files (replicates 3–14) directly in the repository rawdata/ directory, providing the primary behavioral dataset.\n- An Excel metadata file (rawdata/info.xlsx) accompanies the raw data with experimental conditions, ages, pixel scale, and arena coordinates per replicate.\n- Repository is pinned at commit 3d8e4c3f460578700039a1c111d14adc6b1ccb52 and carries a Zenodo DOI badge (10.5281/zenodo.4435617), providing dual archival identifiers.\n- Zenodo DOI resolves publicly via DataCite, confirming the archive is accessible.\n- The repository is licensed under GPL-3.0, satisfying open-source reuse requirements.\n- A published GitHub release (1 release, 1 tag) exists, adding a versioning anchor beyond the pinned commit.\n- The README gives clear four-step reproduction instructions referencing specific script names (data_prep.R, final.Rmd).\n- data_prep.R demonstrates full pipeline traceability: file ingestion, coordinate normalization, arena-distance computation, and RDS output are all explicit.\n- The in-house trackdf package is auto-installed with a minimum version check (≥0.2.2), providing partial dependency management.\n- The associated DOI (10.1126/scirobotics.abf1571) resolves publicly via Crossref.",
+    "gaps": "- Replicates 1 and 2 are absent from rawdata/ with no explanation, creating an unexplained gap in replicate numbering.\n- No dependency lockfile (renv.lock, packrat snapshot, or requirements equivalent) is present; 18 CRAN packages and the GitHub-hosted trackdf are unversioned.\n- No CI (GitHub Actions) or automated tests are present; correct execution is unverifiable without manual installation.\n- The trackdf dependency is installed from GitHub HEAD with only a minimum version floor — no pinned commit or release tag for that package.\n- Fabrication and biological-material details (Xenopus laevis embryonic stage, donor batch count, cell harvest and culture protocol, dissociation method) are absent from both repository and available abstract evidence.\n- The photoconvertible protein used for molecular memory (identity, expression construct, conversion wavelength, intensity, duration) is not disclosed in any available evidence.\n- The computational swarm model referenced in the abstract has no associated code, simulation files, parameter sets, or simulator version in the repository.\n- Video recordings of locomotion, healing, and group behavior are referenced in the abstract but no video files or external video deposit links appear in the repository.\n- Performance metrics (locomotion speed normalized by body length, healing rate, lifespan, group behavior statistics) lack deposited N values, variance, or acellular/sham controls in available evidence.\n- No example expected-output files or checksums are provided to validate a successful re-run.\n- [Critic] The repository has no dependency manifest detected at the root, meaning the specific software environment (R/Python package versions, etc.) required to reproduce the behavioral analysis is not formally pinned, creating a potential reproducibility gap for the analysis code.\n- [Critic] No CI or automated testing is present in the repository, so there is no machine-verified assurance that the analysis code runs end-to-end on the provided raw data to reproduce the manuscript's reported results.",
+    "recommendations": "- Add an renv.lock or packrat snapshot capturing pinned versions of all 18 CRAN packages and pin the trackdf GitHub dependency to a specific commit hash or tagged release.\n- Either supply replicates 1 and 2 or add a note in the README explaining why the numbering begins at 3 (e.g., failed experiments excluded with stated exclusion criteria).\n- Deposit video recordings of locomotion, healing, and group behavior to a persistent archive (Zenodo, figshare, or Dryad) and add the accession link to the README.\n- Provide a fabrication protocol document (as a supplementary file or OSF/protocols.io entry) specifying Xenopus laevis embryonic stage, donor count, dissociation and culture media, timeline, and any surgical or chemical stimulation parameters.\n- Release the computational swarm model code with pinned simulator version, constitutive parameters, and seed values, ideally in the same repository or a linked sibling repository.\n- Add a results table (even as a CSV) reporting locomotion speed (mean ± SD, N per condition), healing rate, and group behavior metrics with control comparisons to support the quantitative claims in the abstract.\n- Add a GitHub Actions CI workflow that installs the R environment and executes at minimum data_prep.R to verify pipeline integrity on each push.\n- Disclose the photoconvertible protein identity, expression vector, and light-exposure protocol (wavelength nm, irradiance, duration) in a supplementary methods file linked from the README."
+  },
+  "accessions": [
+    {
+      "identifier": "10.1126/scirobotics.abf1571",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "A cellular platform for the development of synthetic living machines",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [],
+      "apiUrl": "https://doi.org/10.1126/scirobotics.abf1571"
+    },
+    {
+      "identifier": "10.5281/zenodo.4435617",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "swarm-lab/xenobots: Original release",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Resolved via DataCite (Zenodo)"
+      ],
+      "apiUrl": "https://doi.org/10.5281/zenodo.4435617"
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "Analysis code and raw tracking data are available in a GitHub repository with a Zenodo DOI badge for archival.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "This repository contains code and data for reproducing the behavioral analysis described in the manuscript. [![DOI](https://zenodo.org/badge/328650593.svg)](https://zenodo.org/badge/latestdoi/328650593)",
+      "identifier": "https://zenodo.org/badge/latestdoi/328650593",
+      "confidence": "high"
+    },
+    {
+      "claim": "Raw trajectory data are provided as 12 zipped CSV files in the rawdata/ directory, covering replicate IDs 3–14.",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "rawdata/3.csv.zip … rawdata/14.csv.zip (files for replicates 3,4,5,6,7,8,9,10,11,12,13,14)",
+      "confidence": "high"
+    },
+    {
+      "claim": "An Excel metadata file (info.xlsx) accompanies the raw data describing experimental conditions, ages, scale, and arena coordinates for each replicate.",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "rawdata/info.xlsx (10621 B)",
+      "confidence": "high"
+    },
+    {
+      "claim": "The analysis pipeline uses a non-CRAN R package 'trackdf' (minimum version 0.2.2) installed directly from GitHub (swarm-lab/trackdf); no pinned release or commit hash is specified for this dependency.",
+      "evidenceType": "partial",
+      "section": "Repository file tree / data_prep.R",
+      "span": "if (!require(trackdf, quietly = TRUE)) { remotes::install_github(\"swarm-lab/trackdf\") } else if (packageVersion(\"trackdf\") < \"0.2.2\") { remotes::install_github(\"swarm-lab/trackdf\") }",
+      "issue": "Only a minimum version constraint (0.2.2) is given; no specific commit, tag, or release of trackdf is pinned, making exact reproducibility dependent on the current state of that repository.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Replicates 1 and 2 appear to be absent from the rawdata directory; the zip files begin at replicate 3, leaving a gap in the replicate numbering with no explanation.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "rawdata/3.csv.zip … rawdata/14.csv.zip (no files for replicates 1 or 2 present)",
+      "issue": "No files for replicates 1 and 2 are present in rawdata/, and no README note explains whether these replicates were excluded, failed, or never collected.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The biological material used is Xenopus laevis (African clawed frog) embryonic/progenitor cells giving rise to ciliated xenobots through cellular self-organization.",
+      "evidenceType": "positive",
+      "section": "Paper: Abstract",
+      "span": "a method for generation of in vitro biological robots from frog (Xenopus laevis) cells … arise by cellular self-organization and do not require scaffolds or microprinting",
+      "confidence": "high"
+    },
+    {
+      "claim": "No passage number, differentiation protocol, embryonic stage, donor batch count, or culture duration is disclosed for the Xenopus laevis cells.",
+      "evidenceType": "missing",
+      "section": "Paper: Abstract",
+      "span": "a method for generation of in vitro biological robots from frog (Xenopus laevis) cells … The biological robots arise by cellular self-organization",
+      "issue": "Abstract only is available; no embryonic stage, passage, culture medium, temperature, or duration of self-assembly is described in any supplied evidence.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No fabrication or actuation protocol parameters (hydrogel/scaffold composition, stimulation voltage/frequency, light wavelength/intensity, chemical concentrations) are provided in the repository or the abstract.",
+      "evidenceType": "missing",
+      "section": "Paper: Abstract",
+      "span": "amphibian cells are highly amenable to surgical, genetic, chemical, and optical stimulation during the self-assembly process",
+      "issue": "Only the abstract is available; specific stimulation parameters and fabrication conditions are not disclosed in any supplied repository evidence.",
+      "confidence": "high"
+    },
+    {
+      "claim": "A photoconvertible protein is used as a writable molecular memory recording exposure to a specific wavelength of light, but the wavelength, protein identity, and expression protocol are not disclosed in available evidence.",
+      "evidenceType": "missing",
+      "section": "Paper: Abstract",
+      "span": "proof of principle for a writable molecular memory using a photoconvertible protein that can record exposure to a specific wavelength of light",
+      "issue": "No wavelength, protein name, construct, or quantitative readout data are present in the repository or abstract.",
+      "confidence": "high"
+    },
+    {
+      "claim": "A computational model to predict collective behaviors of xenobot swarms is mentioned, but no model code, simulation files, constitutive parameters, or simulator version are provided in the repository.",
+      "evidenceType": "missing",
+      "section": "Paper: Abstract",
+      "span": "We constructed a computational model to predict useful collective behaviors that can be elicited from a xenobot swarm.",
+      "issue": "The repository contains only R analysis scripts for behavioral tracking; no evolutionary design pipeline, Voxelyze/FEM simulation code, random seeds, or optimizer settings are included.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Performance metrics such as locomotion speed, body-lengths per second, healing rate, lifespan, and group behavior quantification are described in the abstract but no raw performance data or statistical summaries with N and controls are present in the repository.",
+      "evidenceType": "missing",
+      "section": "Paper: Abstract",
+      "span": "xenobots can navigate aqueous environments in diverse ways, heal after damage, and show emergent group behaviors",
+      "issue": "Only trajectory CSV files are supplied; force measurements, speed values, healing assay data, N per group, and statistical test results are not deposited.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The R analysis environment requires 18 named CRAN/Bioconductor packages but no lockfile (renv.lock or packrat snapshot) is provided, leaving package versions unspecified.",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "The following R packages: readr, readxl, dplyr, stringr, lubridate, ggplot2, rebmix, circular, patchwork, CEC, cluster, ggforce, RColorBrewer, tidyr, msm, tidygraph, ggraph, scales",
+      "issue": "No version constraints or lockfile are given for the 18 listed CRAN packages, reducing reproducibility as package APIs may change.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Video recordings of xenobot locomotion, healing, and group behaviors are referenced in the abstract but no video files or links to video deposits are present in the repository.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "(no video files found in the 19-file repository listing)",
+      "issue": "Abstract describes locomotion, healing, and swarm behaviors that would normally be supported by video evidence; no such files or external archive links are provided.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The repository is pinned at commit 3d8e4c3f460578700039a1c111d14adc6b1ccb52 and also has a Zenodo DOI badge, providing dual archival identifiers for the analysis code and data.",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "[![DOI](https://zenodo.org/badge/328650593.svg)](https://zenodo.org/badge/latestdoi/328650593) … commit 3d8e4c3f460578700039a1c111d14adc6b1ccb52",
+      "identifier": "3d8e4c3f460578700039a1c111d14adc6b1ccb52",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository is pinned at commit 3d8e4c3f460578700039a1c111d14adc6b1ccb52 and also has a Zenodo DOI badge, providing dual archival identifiers for the analysis code and data.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The GitHub API signals confirm the repository is accessible and the commit exists, but the Zenodo archive linkage is described as 'not detectable via GitHub API.' The already-verified DOI 10.5281/zenodo.4435617 is confirmed to resolve, but the claim of 'dual archival identifiers' implies the Zenodo deposit independently archives the specific commit content. This cross-linkage (Zenodo snapshot ↔ commit 3d8e4c3f460578700039a1c111d14adc6b1ccb52) is not positively confirmed by the available evidence — the badge in the README links to the latest DOI redirect, not necessarily to a snapshot of that exact commit.",
+      "confidence": "low"
+    },
+    {
+      "claim": "Raw trajectory data are provided as 12 zipped CSV files in the rawdata/ directory, covering replicate IDs 3–14.",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The GitHub API scan of the repository reports 7 top-level entries and scanned 1 likely data/config file, with no machine-detectable accession IDs found. The presence and completeness of the 12 CSV zip files in a rawdata/ subdirectory is not positively confirmed by the API-level scan, making this claim indirect rather than directly verified by the retrieved repository signals.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/swarm-lab/xenobots/tree/3d8e4c3f460578700039a1c111d14adc6b1ccb52",
+  "rubricVersion": "0.1.0"
+}

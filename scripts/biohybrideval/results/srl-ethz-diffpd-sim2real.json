@@ -1,0 +1,194 @@
+{
+  "subject": {
+    "slug": "srl-ethz-diffpd-sim2real",
+    "repo": "srl-ethz/diffPD_sim2real",
+    "commit": "825e7b7c4638d18f0b35707eb192bedf955a7157",
+    "lab": "Soft Robotics Lab (ETH Zurich)",
+    "researchers": [
+      "Robert Katzschmann",
+      "Manuel Mekkattu"
+    ],
+    "textSource": "arxiv",
+    "paperTitle": "Sim-to-Real for Soft Robots using Differentiable FEM: Recipes for Meshing, Damping, and Actuation",
+    "paperDoi": "10.1109/LRA.2022.3154050",
+    "arxivId": "2201.12560",
+    "linkBasis": "README names the paper (earlier working title); matched through Crossref and arXiv."
+  },
+  "input": {
+    "slug": "srl-ethz-diffpd-sim2real",
+    "sha256": "d2e0a35362ebcde71ed4057af004654d0f0c3d1b0f2e9e35edea34261ac5a2e9",
+    "chars": 50000,
+    "paperChars": 45557,
+    "repoFiles": 643,
+    "textSourceUsed": "arxiv",
+    "builtAt": "2026-12-12T14:34:01.931Z"
+  },
+  "inputSha256": "d2e0a35362ebcde71ed4057af004654d0f0c3d1b0f2e9e35edea34261ac5a2e9",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T14:55:08.153Z",
+  "seconds": 84,
+  "scores": {
+    "overallScore": 57,
+    "dimensionScores": {
+      "materialDataScore": 38,
+      "resolvabilityScore": 52,
+      "codeDesignScore": 61,
+      "traceabilityScore": 72,
+      "constructSpecScore": 68,
+      "reproPackageScore": 48,
+      "performanceRigorScore": 58
+    },
+    "summary": "This paper-backed simulator/design-pipeline study (category b) provides a publicly accessible MIT-licensed GitHub repository with scripts mapped to paper tables and cases, mesh assets, and a conda environment manifest, giving reasonable code traceability. However, raw experimental measurement data (motion-capture trajectories for the beam, arm, and fish tail) are never deposited with accession numbers, and no CAD/STL fabrication files for the physical robots are included, limiting independent reproduction of the physical experiments. The simulation environment is partially pinned (GCC, conda, Ubuntu versions listed) but Python version and package-level pins are absent, no CI/tests exist, and the repository has never been tagged or released. Quantitative sim-to-real errors are reported for specific cases (e.g., <1 mm hex mesh error for Case A-1), but N per condition, variance, and statistical tests are absent across all three physical robot experiments, constraining rigor to the moderate band.",
+    "dataSourcesFound": 2,
+    "datasetsFound": 0,
+    "citationsFound": 34,
+    "findings": "- Code repository is publicly accessible under an MIT license at a pinned commit (825e7b7c) with a confirmed live GitHub presence\n- README explicitly maps individual Python scripts to paper tables and cases (e.g., clamped_beam_Case_A-1.py → TABLE 1 Case A-1), providing clear figure-to-code traceability\n- Simulation mesh assets are included in the repository (asset/mesh/) for multiple scenarios (armadillo, bunny, starfish, etc.)\n- Paper footnote links directly to the repository and DOI resolves publicly via Crossref\n- Conda environment manifest (environment.yml) is present, allowing partial environment reconstruction\n- Compiler and OS versions are stated: GCC 9.3.0 (7.5 also tested), Ubuntu 20.04/18.04, conda 4.7.12+\n- Material parameters are well-reported: E = 263824 Pa (COMSOL) / 283271 Pa (DiffPD), ν = 0.499, ρ = 1070 kg/m³, Dragon Skin 10A silicone\n- Integrator (implicit Euler), time step (h = 0.01 s default; 0.0025, 0.005, 0.02 s tested), and optimizer (L-BFGS) are explicitly stated\n- Constitutive models tested (corotational linear elastic, Neo-Hookean) and rationale for selection are described\n- Quantitative sim-to-real errors are reported: hex mesh within 1 mm for Case A-1 at steady state; tet mesh 6 mm error; refinement reduces to 0.438 mm for Case A-2\n- Upstream simulator dependency (mit-gfx/diff_pd) is linked and the relationship is acknowledged in the README\n- No biological material is involved — all constructs are silicone elastomers, so cell-line disclosure is not applicable",
+    "gaps": "- Raw experimental measurement data (motion-capture trajectories, displacement time series) for all three physical robot experiments (beam, arm, fish tail) are not deposited in any named repository with an accession number or DOI\n- CAD or STL fabrication files for the physical robot structures (clamped beam, soft arm, fish tail) are absent from the repository and not referenced with an external accession\n- Number of experimental replicates (N) and any statistical analysis (variance, confidence intervals) are not reported for any physical experiment in the paper\n- Python version and individual package version pins are not documented (environment.yml present but its contents showing pinned versions are not supplied)\n- Repository has zero tagged releases, no Zenodo/DOI archive, and no CI/GitHub Actions workflows, reducing long-term reproducibility assurance\n- No test suite is present, so correctness of the simulation pipeline cannot be automatically verified\n- Fabrication protocol for silicone structures is only briefly referenced to prior work without detailed casting/molding parameters in this paper\n- No containerization (Dockerfile or similar) is provided, making environment reconstruction dependent on manual conda setup\n- [Critic] The repository has 0 published releases and 0 tags, meaning there is no versioned snapshot pinning the code to the specific paper submission or publication date (last push 2022-02-08). If the code has drifted from the version used to generate published results, there is no mechanism to detect this.\n- [Critic] No CI/CD or automated testing is present in the repository, so there is no machine-verified assurance that the scripts execute correctly in the declared conda environment on current dependency versions.\n- [Critic] The soft arm and soft fish tail scenarios are listed in the provenance claims, but the evidence only explicitly quotes quantified sim-to-real error metrics for the clamped beam. No analogous numerical sim-to-real error bounds are cited for the soft arm or soft fish tail scenarios, leaving those validation claims qualitative.\n- [Critic] The Young's modulus values from COMSOL calibration (263824 Pa) and DiffPD optimization (283271 Pa) differ by approximately 7.4%, but no uncertainty bounds, confidence intervals, or sensitivity analysis around these values are reported in the cited spans, making it unclear how this discrepancy affects sim-to-real fidelity claims.",
+    "recommendations": "- Deposit all raw experimental measurement data (motion-capture CSV/mat files, pressure logs) on Zenodo or Figshare with a DOI and reference it from both the README and paper\n- Upload CAD/STL/mold files for the beam, arm, and fish tail to the repository or a separate design archive with an accession DOI\n- Report N per experimental condition and include at minimum standard deviation or confidence intervals on all quantitative sim-to-real comparisons\n- Pin the full Python environment with exact package versions in environment.yml (e.g., numpy==1.21.0) or provide a requirements.txt with hashes; explicitly state the Python version in the README\n- Create a tagged release (e.g., v1.0.0) and archive it to Zenodo to obtain a citable DOI for the software\n- Add a minimal CI workflow (GitHub Actions) running at least one lightweight simulation script to verify installation and execution correctness\n- Provide a containerized environment (Dockerfile or conda-pack archive) to ensure long-term reproducibility independent of system-level dependencies\n- Add a worked end-to-end example with expected numerical outputs (checksums or reference values) so users can verify their installation reproduces a reported result"
+  },
+  "accessions": [
+    {
+      "identifier": "10.1109/LRA.2022.3154050",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Sim-to-Real for Soft Robots Using Differentiable FEM: Recipes for Meshing, Damping, and Actuation",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [],
+      "apiUrl": "https://doi.org/10.1109/LRA.2022.3154050"
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "Code repository for simulation experiments is publicly available on GitHub at a specific URL",
+      "evidenceType": "positive",
+      "section": "Paper: footnote/abstract",
+      "span": "Please see https://github.com/srl-ethz/diffPD_sim2real to download and run the virtual experiments.",
+      "identifier": "https://github.com/srl-ethz/diffPD_sim2real/tree/825e7b7c4638d18f0b35707eb192bedf955a7157",
+      "confidence": "high"
+    },
+    {
+      "claim": "Repository README names scripts for each scenario in the paper (clamped beam, soft arm, soft fish) and maps them to paper tables/cases",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "clamped_beam_Case_A-1.py: Generates the results for the first case from TABLE 1 in our paper. Similarly, the other cases can also be run.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Mesh files for simulation scenarios are included in the repository asset directory",
+      "evidenceType": "positive",
+      "section": "Repository file tree",
+      "span": "asset/mesh/armadillo_10k.ele, asset/mesh/armadillo_10k.node, asset/mesh/starfish.obj, asset/mesh/starfish.stl, asset/mesh/starfish_half.obj",
+      "confidence": "high"
+    },
+    {
+      "claim": "No raw experimental measurement data (motion capture trajectories for beam, arm, or fish tail) are deposited in a named repository with an accession number",
+      "evidenceType": "missing",
+      "section": "Paper: Section V-A and Repository file tree",
+      "span": "To track the two reference points ('Left' and 'Right'), we use a Motion Capture System from Qualisys. We place motion markers on the robotic arm to track the tip's center position.",
+      "issue": "No Zenodo, Figshare, Dryad, or similar accession is provided for the raw motion capture data used as ground truth in all experiments.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The simulator used is Differentiable Projective Dynamics (DiffPD), based on the upstream repository mit-gfx/diff_pd, with specific Python/C++ environment defined",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "The work and examples in this project are based on the original work of https://github.com/mit-gfx/diff_pd ... conda env create -f environment.yml ... ./install.sh",
+      "confidence": "high"
+    },
+    {
+      "claim": "Python and C++ toolchain versions are partially specified (GCC 9.3.0 or 7.5, conda 4.7.12+, Ubuntu 20.04/18.04) but Python version and key package versions in environment.yml are not shown",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "GCC 9.3.0 (7.5 also tested, other versions might work but we tested the codebase with these versions) ... (Mini)conda 4.7.12 or higher",
+      "issue": "environment.yml contents listing exact Python and dependency versions are not shown; only GCC and conda versions are stated in README.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Material parameters used in simulation: Young's modulus E = 263824 Pa (from COMSOL calibration) and E = 283271 Pa (from DiffPD optimization), Poisson's ratio ν = 0.499, density ρ = 1070 kg/m³, material is Smooth-On Dragon Skin 10 Shore 10A silicone",
+      "evidenceType": "positive",
+      "section": "Paper: Section V-B1",
+      "span": "The silicone elastomer used for the beam is Smooth-On Dragon Skin 10 with Shore Hardness 10A ... ν = 0.499 to avoid numerical singularities ... ρ = 1070 kg m−3 ... Young's modulus of E = 263824 Pa ... average optimized Young's Modulus is E = 283271 Pa",
+      "confidence": "high"
+    },
+    {
+      "claim": "Numerical integrator is implicit Euler with time step h = 0.01 s as default; additional time steps h = 0.0025, 0.005, 0.02 s are tested for damping analysis",
+      "evidenceType": "positive",
+      "section": "Paper: Section V-B and VI-A",
+      "span": "our simulations use a time step h of 0.01 s ... we simulated the Hex Mesh beam for different h (Fig. 5) ... h=0.0025 s, h=0.005 s, h=0.01 s, h=0.02 s",
+      "confidence": "high"
+    },
+    {
+      "claim": "Optimization algorithm for parameter calibration is L-BFGS, using DiffPD's model-based gradients",
+      "evidenceType": "positive",
+      "section": "Paper: Section V-B3",
+      "span": "we iteratively 1) simulate the trajectory of the soft structure given the current α, 2) use DiffPD to compute model-based gradients ∂L/∂α, and 3) perform an optimization step to update the guess for α using L-BFGS.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Constitutive models tested are corotational linear elastic and Neo-Hookean; only corotational linear elastic results are reported as both yield similar results",
+      "evidenceType": "positive",
+      "section": "Paper: Section V-B2",
+      "span": "We simulated our structures, experimenting with corotational linear elastic and Neo-Hookean material models. In our experiments, both models yield similar results; thus we only present results obtained with the corotational linear elastic model.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No biological material is used; all structures are silicone elastomer soft robots — no cell lines, organisms, or tissue are involved",
+      "evidenceType": "positive",
+      "section": "Paper: Section V-A",
+      "span": "a clamped beam made of a highly deformable silicone elastomer ... a pneumatically actuated soft robotic arm made of a silicone elastomer ... a pneumatic soft fish tail",
+      "confidence": "high"
+    },
+    {
+      "claim": "Sim-to-real error quantified for clamped beam: Hex Mesh within 1 mm of real data for Case A-1 at steady state; Tet Mesh has 6 mm absolute error; Case A-2 Tet Mesh refinement reduces difference to 0.438 mm",
+      "evidenceType": "positive",
+      "section": "Paper: Section VI-A1",
+      "span": "all three steady state solutions are within 1 mm of each other. On the other hand, the Tet Mesh response is too stiff; it has 6 mm absolute error ... only a very small difference (0.438 mm difference) can be observed.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Number of experimental replicates (N) and statistical analysis are not reported for any of the three physical robot experiments",
+      "evidenceType": "missing",
+      "section": "Paper: Section V-A and VI",
+      "span": "To track the two reference points ('Left' and 'Right'), we use a Motion Capture System from Qualisys. We place motion markers on the robotic arm to track the tip's center position.",
+      "issue": "No N (number of repeated trials), confidence intervals, or statistical tests are reported for the beam, arm, or fish tail physical experiments.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Fabrication protocol for silicone structures references prior work for the arm segment but no detailed casting/molding parameters are provided in the paper",
+      "evidenceType": "partial",
+      "section": "Paper: Section V-A2",
+      "span": "Our arm is comprised of a single segment of the soft robotic arm described in [27]. It has 4 pressure chambers, which have a complex geometry.",
+      "issue": "Fabrication details (mold design, mixing ratio, cure time, temperature) are delegated to reference [27] without being reproduced or deposited.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "CAD or STL files for the physical robot structures (beam, arm, fish tail) are not included in the repository",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "asset/mesh/ contains generic meshes (armadillo, bunny, starfish, torus, etc.) but no beam, arm, or fish-tail CAD/STL design files are listed.",
+      "issue": "No CAD or STL files for the three physical experimental structures are present in the repository file tree, limiting reproducibility of physical fabrication.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Repository README names scripts for each scenario in the paper (clamped beam, soft arm, soft fish) and maps them to paper tables/cases",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The README is only ~3106 bytes, which is quite small for a repository covering multiple scenarios (clamped beam with multiple cases, soft arm, soft fish tail). This size is consistent with a minimal README that may list script names without providing full reproduction instructions, parameter configurations, or expected outputs beyond the clamped beam example quoted. The mapping coverage for all paper scenarios cannot be confirmed as complete from the README size alone.",
+      "confidence": "low"
+    },
+    {
+      "claim": "Constitutive models tested are corotational linear elastic and Neo-Hookean; only corotational linear elastic results are reported as both yield similar results",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The claim that both models yield 'similar results' is stated without quantifying what 'similar' means — no error metric, threshold, or numerical comparison between the two models is provided in the cited span. This makes the assertion that Neo-Hookean results are equivalent to corotational linear elastic results unverifiable from reported data, and the decision to omit Neo-Hookean results entirely is not independently supported by tabulated evidence.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/srl-ethz/diffPD_sim2real"
+}

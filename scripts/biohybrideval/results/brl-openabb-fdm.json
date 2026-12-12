@@ -1,0 +1,163 @@
+{
+  "subject": {
+    "slug": "brl-openabb-fdm",
+    "repo": "bristolroboticslab/OpenABB-FDM",
+    "commit": "97fa80a4690a9b7d9fd83ab0fcc891a16cf0646e",
+    "lab": "Soft Robotics Group, Bristol Robotics Laboratory",
+    "researchers": [
+      "Jonathan Rossiter"
+    ],
+    "textSource": "repo",
+    "paperTitle": null,
+    "paperDoi": null,
+    "linkBasis": "Robotic additive-manufacturing code; no associated publication named."
+  },
+  "input": {
+    "slug": "brl-openabb-fdm",
+    "sha256": "950ea423cb9e3e32b81dbc714ad5b3cb891bce375a0745982ebe93740e10d16c",
+    "chars": 11006,
+    "paperChars": 0,
+    "repoFiles": 10,
+    "textSourceUsed": "repo",
+    "builtAt": "2026-12-12T14:34:08.626Z"
+  },
+  "inputSha256": "950ea423cb9e3e32b81dbc714ad5b3cb891bce375a0745982ebe93740e10d16c",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T15:05:52.324Z",
+  "seconds": 75,
+  "scores": {
+    "overallScore": 42,
+    "dimensionScores": {
+      "materialDataScore": 42,
+      "resolvabilityScore": 38,
+      "codeDesignScore": 48,
+      "traceabilityScore": 44,
+      "constructSpecScore": 32,
+      "reproPackageScore": 22,
+      "performanceRigorScore": 50
+    },
+    "summary": "OpenABB-FDM is a standalone printer-control SDK repository (type c) with no associated publication, no experimental data, and no biological materials — a pure robotic additive-manufacturing tool for ABB IRC5 controllers. The repository is publicly accessible under MIT license at a pinned commit, cites its upstream OpenABB origin, and ships readable RAPID and Python source files, but it lacks dependency manifests, release tags, CI, tests, a Zenodo archive, and any documented run commands or expected outputs. Hardware-specific constants (TCP offsets, work-object frames, IP addresses, I/O board model) are hardcoded without calibration documentation, and a compiled bytecode file (abb.pyc) is committed alongside the source. Because no functional performance claims are made by the repository itself, dimension 7 is treated as non-applicable (≈50).",
+    "dataSourcesFound": 0,
+    "datasetsFound": 0,
+    "citationsFound": 2,
+    "findings": "- Repository is publicly accessible on GitHub under MIT license at a pinned commit (97fa80a4)\n- Upstream OpenABB project by Michael Dawson-Haggerty is explicitly cited with a URL\n- A YouTube demonstration video is linked, providing visual context for the system\n- All primary source files (SERVER.mod, abb.py, abb_testing.py, testConnections.py, RESET_POSITION.py, Robot_Config.py) are present and readable\n- Code is dual-layered: a simulation/testing class (abb_testing.py) allows offline toolpath visualisation without hardware\n- README describes the purpose of each file clearly, including hardware prerequisites (DSQC 652 board, GO_Signal group output)\n- Authors (David Pollard, Bristol Robotics Laboratory / FARSCOPE CDT) are identified in source file headers\n- Buffered move system (512 targets/buffer, 20 saved buffers) is architecturally documented in code comments",
+    "gaps": "- No dependency manifest (requirements.txt, conda environment, or pyproject.toml) is present; numpy, matplotlib, socket, json versions are unpinned\n- No release tags or published releases; no Zenodo/DOI archive of the codebase\n- No CI pipeline (GitHub Actions or equivalent) and no automated tests directory\n- Compiled bytecode file (abb.pyc) committed to the repository, creating version-skew risk\n- TCP calibration values (e.g., [-44.5, 9.9, 114] and [-47.7913, 12.961, 103.954]) are hardcoded with no calibration procedure or uncertainty documentation\n- Work-object offset ([633.5, 9.9, 380]) is hardcoded with no description of the physical coordinate frame or how it was measured\n- IP address is toggled by commenting/uncommenting a line in SERVER.mod rather than via a configuration file\n- Robot_Config.py is present but undescribed in the README\n- No example input files, expected output trajectories, or checksums to validate a fresh installation\n- Repository has not been updated since 2018-05-02 (over 8 years); Python 2/3 compatibility status is unstated\n- No documentation of the FDM material parameters (filament type, extrusion temperature, feed rate calibration) needed to reproduce prints",
+    "recommendations": "- Add a requirements.txt or conda environment.yml with pinned package versions (numpy, matplotlib, etc.) and state the Python version\n- Create a tagged release and deposit an archived snapshot on Zenodo to obtain a citable DOI\n- Replace hardcoded IP addresses and hardware constants with a configuration file (e.g., config.yaml or .env) parsed at runtime\n- Document the TCP and work-object calibration procedure, including measurement method and expected uncertainty\n- Remove abb.pyc from version control (add *.pyc to .gitignore) to avoid bytecode/source skew\n- Describe Robot_Config.py in the README and explain how it interacts with the other modules\n- Add at minimum one integration test (e.g., a dry-run using abb_testing.py) with an expected output trajectory file and a CI workflow that runs it\n- Document FDM process parameters (material, nozzle temperature, layer height, speed settings) used in the demonstration video to allow print reproduction\n- Add a CONTRIBUTING and CHANGELOG file to track API changes given the long maintenance gap since 2018"
+  },
+  "accessions": [],
+  "evidenceItems": [
+    {
+      "claim": "Repository is publicly available on GitHub at a pinned commit",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "https://github.com/bristolroboticslab/OpenABB-FDM/tree/97fa80a4690a9b7d9fd83ab0fcc891a16cf0646e",
+      "identifier": "97fa80a4690a9b7d9fd83ab0fcc891a16cf0646e",
+      "confidence": "high"
+    },
+    {
+      "claim": "Code is based on the OpenABB project by Michael Dawson-Haggerty and that upstream repository is cited",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "Code based on the OpenABB project by Michael Dawson-Haggerty: https://github.com/robotics/open_abb",
+      "confidence": "high"
+    },
+    {
+      "claim": "A demonstration video of the system in action is linked but no publication is associated with the repository",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "See this in action at: https://www.youtube.com/watch?v=mI93TwYS0So",
+      "issue": "Only an informal YouTube video is provided; no peer-reviewed publication, DOI, or technical report is associated, making formal reproducibility evaluation against methodology claims impossible",
+      "confidence": "high"
+    },
+    {
+      "claim": "No associated publication is identified for this repository",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "Associated publication: none identified. Robotic additive-manufacturing code; no associated publication named.",
+      "issue": "Without an associated publication, claims about performance, fabrication parameters, and experimental results cannot be cross-checked",
+      "confidence": "high"
+    },
+    {
+      "claim": "Python dependencies (e.g., socket, json, matplotlib, numpy) are used but no requirements file or environment specification is provided",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "LICENSE, MainModule.mod, README, RESET_POSITION.py, Robot_Config.py, SERVER.mod, abb.py, abb.pyc, abb_testing.py, testConnections.py",
+      "issue": "No requirements.txt, setup.py, conda environment file, or Dockerfile is present; Python version and library versions are unspecified, reducing reproducibility",
+      "confidence": "high"
+    },
+    {
+      "claim": "A compiled Python bytecode file (abb.pyc) is committed to the repository alongside the source file (abb.py)",
+      "evidenceType": "partial",
+      "section": "Repository file tree",
+      "span": "abb.py (16856 B) abb.pyc (18488 B)",
+      "issue": "Committing a .pyc file without specifying the Python version used to compile it makes it impossible to verify consistency with the source or reproduce the exact binary; no .gitignore is present to explain the inclusion",
+      "confidence": "high"
+    },
+    {
+      "claim": "The IRC5 controller IP address is hardcoded and toggled by comment, with no external configuration management",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "IP address (line 40-41) in SERVER.mod should be set for if using the robot (192...) or RobotStudio (125...)",
+      "issue": "The committed SERVER.mod uses '127.0.0.1' (simulation IP) rather than the production robot IP; users must manually edit source to switch environments, and no documentation of exact network topology or RobotStudio version is provided",
+      "confidence": "high"
+    },
+    {
+      "claim": "Hardware dependency on a specific I/O board (DSQC 652) with a specific Group Output signal name is stated but no configuration file or backup is provided",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "Requires a DSQC 652 digital I/O board, configured to have a Group Output called GO_Signal",
+      "issue": "No EDS file, RobotStudio configuration backup, or I/O configuration export is included in the repository; hardware-specific setup cannot be reproduced from the repository alone",
+      "confidence": "high"
+    },
+    {
+      "claim": "Tool centre point (TCP) calibration values are hardcoded in SERVER.mod but no calibration procedure or uncertainty is documented",
+      "evidenceType": "partial",
+      "section": "Leading source files (SERVER.mod)",
+      "span": "PERS tooldata currentTool := [TRUE,[[-44.5,9.9,114],[1,0,0,0]],[0.001,[0,0,0.001],[1,0,0,0],0,0,0]]; ... TASK PERS tooldata testNozzle:=[TRUE,[[-47.7913,12.961,103.954],[1,0,0,0]],...]; TASK PERS tooldata nozzle:=[TRUE,[[-44.5058,10.7853,113.761],[1,0,0,0]],...];",
+      "issue": "Three different tool definitions with differing TCP offsets appear without explanation of which is active, how calibration was performed, or what nozzle/extruder geometry they correspond to",
+      "confidence": "high"
+    },
+    {
+      "claim": "Work object (WObj) offset is hardcoded with specific translation values but no documentation of the physical setup or coordinate frame is provided",
+      "evidenceType": "partial",
+      "section": "Leading source files (SERVER.mod)",
+      "span": "PERS wobjdata currentWobj := [FALSE,TRUE,\"\",[[0,0,0],[1,0,0,0]],[[633.5,9.9,380],[1,0,0,0]]];",
+      "issue": "The work object offset encodes the physical print-bed position but no documentation of the print-bed geometry, mounting, or measurement method is included, preventing reproduction on a different robot cell",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The buffered move system supports up to 512 targets per buffer and 20 saved buffers, but no performance benchmarks or timing measurements are provided",
+      "evidenceType": "missing",
+      "section": "Leading source files (SERVER.mod)",
+      "span": "CONST num MAX_BUFFER := 512; CONST num MAX_SAVED_BUFFERS := 20;",
+      "issue": "No data on achieved print speeds, positional accuracy, or throughput are deposited anywhere; there is no publication to reference for validation results",
+      "confidence": "medium"
+    },
+    {
+      "claim": "No raw experimental data (force traces, microscopy, trajectories, print quality measurements) are deposited in any external repository",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "10 files: LICENSE, MainModule.mod, README, RESET_POSITION.py, Robot_Config.py, SERVER.mod, abb.py, abb.pyc, abb_testing.py, testConnections.py",
+      "issue": "The repository contains only code; no datasets, measurement results, or design files (STL/G-code/CAD) are present or linked to external archives",
+      "confidence": "high"
+    },
+    {
+      "claim": "The Robot_Config.py file is present but its contents are not described in the README",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "README lists: abb.py, abb_testing.py, testConnections.py, RESET_POSITION.py — Robot_Config.py is not mentioned",
+      "issue": "Robot_Config.py (2628 B) appears in the file tree but is entirely undocumented in the README, leaving its purpose, required parameters, and relationship to other files unclear",
+      "confidence": "medium"
+    },
+    {
+      "claim": "No biological materials, cell lines, tissue constructs, or living actuators are described anywhere in the repository",
+      "evidenceType": "missing",
+      "section": "Repository README and file tree",
+      "span": "Summary: Code to go on the IRC5 controller ... PC code ...",
+      "issue": "This is a robotic FDM control repository with no mention of biological materials; if the system is intended for bioprinting, cell types, bioink compositions, and culture protocols are entirely absent",
+      "confidence": "high"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/bristolroboticslab/OpenABB-FDM/tree/97fa80a4690a9b7d9fd83ab0fcc891a16cf0646e"
+}

@@ -1,0 +1,88 @@
+@prefix pk: <https://w3id.org/probknow/ontology/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks> a pk:Claim ;
+  rdfs:label "SeasDBG/calciumsparks at 55a38f9797 is a reproducible, quantitatively validated biohybrid research artifact" ;
+  pk:context "https://github.com/SeasDBG/calciumsparks/tree/55a38f97973c49160ab6af36a24cbdb8c2a4e8d9" ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/materialDataScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/resolvabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/codeDesignScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/traceabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/constructSpecScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/reproPackageScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/performanceRigorScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/overall> .
+
+<https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/materialDataScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/materialDataScore" ;
+  rdfs:label "Biological Material & Data Disclosure" ;
+  pk:hasScore "0.3800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 719ade542d0d2527baa0a7f1083168c32568aa5ade9b5de9f6c49927d8a31f84" ;
+  prov:generatedAtTime "2026-12-12T14:40:57.442Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/resolvabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/resolvabilityScore" ;
+  rdfs:label "Dataset/Design Resolvability" ;
+  pk:hasScore "0.2800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 719ade542d0d2527baa0a7f1083168c32568aa5ade9b5de9f6c49927d8a31f84" ;
+  prov:generatedAtTime "2026-12-12T14:40:57.442Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/codeDesignScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/codeDesignScore" ;
+  rdfs:label "Code, Simulation & Design-File Availability" ;
+  pk:hasScore "0.5200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 719ade542d0d2527baa0a7f1083168c32568aa5ade9b5de9f6c49927d8a31f84" ;
+  prov:generatedAtTime "2026-12-12T14:40:57.442Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/traceabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/traceabilityScore" ;
+  rdfs:label "Protocol/Design-to-Code Traceability" ;
+  pk:hasScore "0.4400"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 719ade542d0d2527baa0a7f1083168c32568aa5ade9b5de9f6c49927d8a31f84" ;
+  prov:generatedAtTime "2026-12-12T14:40:57.442Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/constructSpecScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/constructSpecScore" ;
+  rdfs:label "Construct, Fabrication & Model Spec Clarity" ;
+  pk:hasScore "0.2200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 719ade542d0d2527baa0a7f1083168c32568aa5ade9b5de9f6c49927d8a31f84" ;
+  prov:generatedAtTime "2026-12-12T14:40:57.442Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/reproPackageScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/reproPackageScore" ;
+  rdfs:label "Reproducibility Package Quality" ;
+  pk:hasScore "0.2800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 719ade542d0d2527baa0a7f1083168c32568aa5ade9b5de9f6c49927d8a31f84" ;
+  prov:generatedAtTime "2026-12-12T14:40:57.442Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/performanceRigorScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/performanceRigorScore" ;
+  rdfs:label "Biohybrid Function Quantification & Validation Rigor" ;
+  pk:hasScore "0.5000"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 719ade542d0d2527baa0a7f1083168c32568aa5ade9b5de9f6c49927d8a31f84" ;
+  prov:generatedAtTime "2026-12-12T14:40:57.442Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/seasdbg-calciumsparks/assessment/overall> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/overall" ;
+  rdfs:label "Weighted overall rating (uncalibrated; not a probability)" ;
+  pk:hasScore "0.3944"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 719ade542d0d2527baa0a7f1083168c32568aa5ade9b5de9f6c49927d8a31f84" ;
+  prov:generatedAtTime "2026-12-12T14:40:57.442Z"^^xsd:dateTime .

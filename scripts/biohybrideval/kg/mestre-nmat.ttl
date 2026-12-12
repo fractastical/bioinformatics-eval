@@ -1,0 +1,89 @@
+@prefix pk: <https://w3id.org/probknow/ontology/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/biohybrideval/claim/mestre-nmat> a pk:Claim ;
+  rdfs:label "rafamestre/NMAT-nanomicromotor-analysis-tool at e6d30dd01b is a reproducible, quantitatively validated biohybrid research artifact" ;
+  pk:context "https://github.com/rafamestre/NMAT-nanomicromotor-analysis-tool/tree/e6d30dd01be5e8f3bdf4a0ad4a107fe113fcdb5c" ;
+  pk:context "https://doi.org/10.48550/arXiv.2007.15316" ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/materialDataScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/resolvabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/codeDesignScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/traceabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/constructSpecScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/reproPackageScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/performanceRigorScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/overall> .
+
+<https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/materialDataScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/materialDataScore" ;
+  rdfs:label "Biological Material & Data Disclosure" ;
+  pk:hasScore "0.4200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d864d0dc16e31f6ca02d9ca9d53efcfeb38c5991e99376e9df9c1d5e2560abb5" ;
+  prov:generatedAtTime "2026-12-12T15:02:16.701Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/resolvabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/resolvabilityScore" ;
+  rdfs:label "Dataset/Design Resolvability" ;
+  pk:hasScore "0.7100"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d864d0dc16e31f6ca02d9ca9d53efcfeb38c5991e99376e9df9c1d5e2560abb5" ;
+  prov:generatedAtTime "2026-12-12T15:02:16.701Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/codeDesignScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/codeDesignScore" ;
+  rdfs:label "Code, Simulation & Design-File Availability" ;
+  pk:hasScore "0.7200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d864d0dc16e31f6ca02d9ca9d53efcfeb38c5991e99376e9df9c1d5e2560abb5" ;
+  prov:generatedAtTime "2026-12-12T15:02:16.701Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/traceabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/traceabilityScore" ;
+  rdfs:label "Protocol/Design-to-Code Traceability" ;
+  pk:hasScore "0.4800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d864d0dc16e31f6ca02d9ca9d53efcfeb38c5991e99376e9df9c1d5e2560abb5" ;
+  prov:generatedAtTime "2026-12-12T15:02:16.701Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/constructSpecScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/constructSpecScore" ;
+  rdfs:label "Construct, Fabrication & Model Spec Clarity" ;
+  pk:hasScore "0.6800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d864d0dc16e31f6ca02d9ca9d53efcfeb38c5991e99376e9df9c1d5e2560abb5" ;
+  prov:generatedAtTime "2026-12-12T15:02:16.701Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/reproPackageScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/reproPackageScore" ;
+  rdfs:label "Reproducibility Package Quality" ;
+  pk:hasScore "0.3800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d864d0dc16e31f6ca02d9ca9d53efcfeb38c5991e99376e9df9c1d5e2560abb5" ;
+  prov:generatedAtTime "2026-12-12T15:02:16.701Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/performanceRigorScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/performanceRigorScore" ;
+  rdfs:label "Biohybrid Function Quantification & Validation Rigor" ;
+  pk:hasScore "0.6800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d864d0dc16e31f6ca02d9ca9d53efcfeb38c5991e99376e9df9c1d5e2560abb5" ;
+  prov:generatedAtTime "2026-12-12T15:02:16.701Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/mestre-nmat/assessment/overall> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/overall" ;
+  rdfs:label "Weighted overall rating (uncalibrated; not a probability)" ;
+  pk:hasScore "0.5984"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 d864d0dc16e31f6ca02d9ca9d53efcfeb38c5991e99376e9df9c1d5e2560abb5" ;
+  prov:generatedAtTime "2026-12-12T15:02:16.701Z"^^xsd:dateTime .

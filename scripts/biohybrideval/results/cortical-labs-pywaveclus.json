@@ -1,0 +1,191 @@
+{
+  "subject": {
+    "slug": "cortical-labs-pywaveclus",
+    "repo": "Cortical-Labs/PyWaveClus",
+    "commit": "cd9c14b532fc47a3bcb13a5f931c6b412a3e99f0",
+    "lab": "Cortical Labs",
+    "researchers": [
+      "Brett Kagan"
+    ],
+    "textSource": "repo",
+    "paperTitle": null,
+    "paperDoi": null,
+    "linkBasis": "Python port of WaveClus3; the cited Chaure et al. 2018 paper describes the original MATLAB tool, not this port."
+  },
+  "input": {
+    "slug": "cortical-labs-pywaveclus",
+    "sha256": "e3997b77ef796e51dcbb744eb18e935fe4412fc28b27f6ef8e4292adc7a89290",
+    "chars": 11690,
+    "paperChars": 0,
+    "repoFiles": 16,
+    "textSourceUsed": "repo",
+    "builtAt": "2026-12-12T14:34:05.374Z"
+  },
+  "inputSha256": "e3997b77ef796e51dcbb744eb18e935fe4412fc28b27f6ef8e4292adc7a89290",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T15:00:47.048Z",
+  "seconds": 71,
+  "scores": {
+    "overallScore": 32,
+    "dimensionScores": {
+      "materialDataScore": 38,
+      "resolvabilityScore": 22,
+      "codeDesignScore": 18,
+      "traceabilityScore": 28,
+      "constructSpecScore": 32,
+      "reproPackageScore": 8,
+      "performanceRigorScore": 50
+    },
+    "summary": "PyWaveClus is a standalone Python spike-sorting tool repository (subject type c) with no associated publication describing this port and no deposited data, making it among the weakest examples of a reproducible software release. Critical infrastructure gaps are pervasive: no license, no dependency version pins, no environment specification, no test suite, no CI, no tagged release, no archived DOI, and an import path in waveclus.py hardcoded to 'WaveClus.pywaveclus.*' that will fail on any standard install. The only partially positive elements are a present README describing the pipeline structure and three upstream citations, but even these are incomplete—the config.yaml lacks documented parameter ranges and no example data are provided. As a non-applicable spike-sorting utility that reports no quantified performance results of its own, dimension 7 is scored at the neutral 50.",
+    "dataSourcesFound": 1,
+    "datasetsFound": 0,
+    "citationsFound": 3,
+    "findings": "- README is present (~6179 bytes) and describes the four-stage pipeline (detection, feature extraction, clustering, artifact removal) at a conceptual level\n- Three upstream citations are provided (Blatt et al. 1996 SPC; Quian Quiroga et al. 2004 WC1; Chaure et al. 2018 WC3) with correct DOI for the Chaure 2018 paper, which resolves publicly\n- setup.py explicitly lists all nine direct dependencies (spikeinterface, numpy, scipy, PyWavelets, scikit-learn, statsmodels, matplotlib, pyyaml, spclustering)\n- Repository is publicly accessible at a pinned commit (cd9c14b) on GitHub\n- Pipeline is modularised into separate source files (spike_detection, feature_extraction, clustering, artifacts_removal, waveform_extraction, waveclus)\n- Configuration is externalised in config.yaml rather than hard-coded throughout\n- External SPC dependency is linked to the upstream ferchaure/SPC GitHub repository in the README",
+    "gaps": "- No software license detected; the code cannot legally be reused, modified, or redistributed by third parties\n- No dependency version pins anywhere (setup.py lists bare package names; no requirements.txt, environment.yml, Pipfile, pyproject.toml, or Dockerfile present)\n- waveclus.py imports from hardcoded path 'WaveClus.pywaveclus.*' rather than the installed package 'pywaveclus.*', making the installed package non-functional without manual path manipulation\n- No example or test electrophysiological data provided or linked; main.py entry point leaves all data inputs as ellipsis placeholders\n- No test suite exists in the repository; no CI (GitHub Actions or equivalent) configured\n- No tagged release and no published releases (0 releases, 0 tags confirmed via GitHub API)\n- No archived DOI (Zenodo/figshare) for the software itself\n- pywaveclus/utils.py is listed in the file tree but contains zero bytes\n- setup.py author and URL point to a different GitHub account (msdkhani/pywaveclus at University of Wisconsin-Milwaukee), not the Cortical-Labs repository being evaluated — provenance is unclear\n- No documentation of config.yaml parameter ranges, default values, or sensitivity of spike-sorting outcomes to parameter choices\n- Pre-compiled Python 3.9 bytecode (.pyc files) committed to the root __pycache__ directory, indicating environment was not cleanly managed\n- No external SPC dependency commit or version pinned; ferchaure/SPC referenced only by URL with no tag or hash\n- No raw electrophysiological data, intermediate outputs, or benchmarking results deposited in any public repository (Zenodo, DANDI, Figshare, etc.)\n- No associated publication describing this Python port exists; the cited Chaure et al. 2018 paper describes the original MATLAB WaveClus3, not this implementation\n- [Critic] The GitHub repository https://github.com/Cortical-Labs/PyWaveClus has no license detected, meaning downstream users cannot legally reuse or redistribute the software; if the paper implies open reuse, this is unsupported.\n- [Critic] The repository has no published releases or tags, so there is no versioned, citable snapshot corresponding to the software as used in the study.\n- [Critic] No dependency manifest is present in the repository, making it impossible to reconstruct the exact computational environment used.",
+    "recommendations": "- Add a software license (e.g. MIT or Apache 2.0) immediately so the code can be legally reused\n- Fix the hardcoded import path in waveclus.py from 'WaveClus.pywaveclus.*' to 'pywaveclus.*' so the installed package functions correctly\n- Pin all dependency versions in setup.py and add a companion environment.yml or requirements.txt (e.g. numpy>=1.24,<2.0); pin the spclustering and SPC upstream dependencies to specific commits or releases\n- Provide a minimal example dataset (synthetic or real, e.g. a small .npy or NWB file) and a worked main.py that actually runs end-to-end without placeholders\n- Add a test suite (pytest) covering at least spike detection on synthetic data, feature extraction shape, and clustering label assignment; configure GitHub Actions CI to run tests on push\n- Create a tagged release (semantic versioning) and archive the release on Zenodo to obtain a citable DOI\n- Populate pywaveclus/utils.py or remove it; add docstrings and inline documentation to all functions\n- Document config.yaml fully: list every parameter, its type, valid range, default value, and effect on spike-sorting outcomes\n- Clarify authorship and provenance: reconcile the setup.py author/URL (msdkhani/pywaveclus) with the Cortical-Labs repository and add a CONTRIBUTORS or CHANGELOG file\n- Deposit or link benchmark data (e.g. simulated recordings with known ground-truth spike times) to enable quantitative validation of detection and clustering accuracy"
+  },
+  "accessions": [
+    {
+      "identifier": "10.1152/jn.00339.2018",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "A novel and fully automatic spike-sorting implementation with variable number of features",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [],
+      "apiUrl": "https://doi.org/10.1152/jn.00339.2018"
+    },
+    {
+      "identifier": "10.1152/jn.00339.2018}",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": false,
+      "title": null,
+      "accessStatus": "not_found",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "DOI 10.1152/jn.00339.2018} not found in Crossref or DataCite"
+      ],
+      "apiUrl": null
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "The repository is a Python port of WaveClus3, a MATLAB spike sorting tool; no associated publication describing this Python port exists.",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "PyWaveClus is a Python package for spike detection, feature extraction, and clustering in neuroscience data. It is the python version of WaveClus3",
+      "issue": "No peer-reviewed publication or preprint describes or validates this Python port; reproducibility and methodological decisions are undocumented in the literature.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository depends on an external SPC clustering binary/package ('spclustering') listed as an install requirement, but no version pin or source commit is specified.",
+      "evidenceType": "partial",
+      "section": "Repository file tree / setup.py",
+      "span": "'spclustering' listed in install_requires without a version specifier",
+      "issue": "No version constraint is given for 'spclustering', making exact reproduction of clustering behaviour impossible without additional pinning.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Dependencies include spikeinterface, numpy, scipy, PyWavelets, scikit-learn, statsmodels, matplotlib, pyyaml, and spclustering, but none have version pins.",
+      "evidenceType": "partial",
+      "section": "Repository file tree / setup.py",
+      "span": "install_requires=['spikeinterface','numpy','scipy','PyWavelets','scikit-learn','statsmodels','matplotlib','pyyaml','spclustering']",
+      "issue": "Absence of version constraints on all nine dependencies means the software environment cannot be precisely reproduced; API-breaking changes in any dependency could silently alter results.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The waveclus.py source file imports from a hardcoded path 'WaveClus.pywaveclus.*' rather than the installed package 'pywaveclus.*', indicating the code is not self-contained as installed.",
+      "evidenceType": "missing",
+      "section": "Repository file tree / pywaveclus/waveclus.py",
+      "span": "from WaveClus.pywaveclus.spike_detection import detect_spikes",
+      "issue": "The import path assumes a specific directory structure ('WaveClus/' parent directory) not reflected in setup.py or README, so installation via pip will fail to resolve imports and the pipeline cannot be run as documented.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No example or test data are provided or linked; the main.py entry point leaves all data inputs as ellipsis placeholders.",
+      "evidenceType": "missing",
+      "section": "Repository file tree / main.py",
+      "span": "bundle_dict = ...\nrecording = ...\nrecording_bp2 = ...\nrecording_bp4 = ...",
+      "issue": "Without example electrophysiological recordings or synthetic test data, users cannot verify correct installation or reproduce any numerical result from the tool.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No test suite exists in the repository.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "16 files listed; no test/ directory, no test_*.py files, no CI configuration file",
+      "issue": "Absence of automated tests means correctness of the Python port relative to the original MATLAB WaveClus3 cannot be verified programmatically.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The repository contains pre-compiled Python 3.9 bytecode (.pyc files) in the root __pycache__ directory, suggesting the code was developed and run in a specific Python 3.9 environment.",
+      "evidenceType": "partial",
+      "section": "Repository file tree",
+      "span": "__pycache__/artifacts_removal.cpython-39.pyc, __pycache__/clustering.cpython-39.pyc, etc.",
+      "issue": "Python version 3.9 is implied by cached bytecode but is not formally declared in setup.py or any environment specification file (requirements.txt, environment.yml, Dockerfile).",
+      "confidence": "medium"
+    },
+    {
+      "claim": "The pywaveclus/utils.py file is listed in the file tree but has zero bytes of content.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "pywaveclus/utils.py (0 B)",
+      "issue": "An empty utility module suggests incomplete implementation; any functionality intended to reside there is absent, potentially breaking dependent code.",
+      "confidence": "high"
+    },
+    {
+      "claim": "No environment specification file (requirements.txt, environment.yml, Pipfile, Dockerfile, or pyproject.toml) is present in the repository.",
+      "evidenceType": "missing",
+      "section": "Repository file tree",
+      "span": "16 files listed; none match requirements.txt, environment.yml, Dockerfile, pyproject.toml, or Pipfile",
+      "issue": "Without a locked environment file, the exact software stack used during development cannot be reproduced.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The setup.py lists the author as 'Masoud Khani' at the University of Wisconsin-Milwaukee and links to a different GitHub repository (msdkhani/pywaveclus), not the Cortical-Labs repository being evaluated.",
+      "evidenceType": "partial",
+      "section": "Repository file tree / setup.py",
+      "span": "author='Masoud Khani', author_email='khanim@uwm.edu', url='https://github.com/msdkhani/pywaveclus'",
+      "issue": "Discrepancy between the hosting organisation (Cortical-Labs, researcher Brett Kagan) and the declared author/URL in setup.py introduces ambiguity about provenance and the canonical source of the code.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Pipeline configuration is controlled via config.yaml, but no documentation of valid parameter ranges, default values, or their effect on spike sorting outcomes is provided.",
+      "evidenceType": "partial",
+      "section": "Repository README / Repository file tree",
+      "span": "The pipeline's behavior can be customized using the config.yaml file, which contains configuration parameters for spike detection, feature extraction, and clustering.",
+      "issue": "config.yaml is only 447 bytes and undocumented beyond a brief mention; reproducibility requires knowing which parameter values were used for any given analysis.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "No raw electrophysiological data, intermediate outputs, or benchmarking results are deposited in any public repository (Zenodo, Figshare, DANDI, etc.).",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "No data availability statement present anywhere in the README or file tree.",
+      "issue": "Without deposited data, independent validation of the tool's spike detection and clustering performance is not possible.",
+      "confidence": "high"
+    },
+    {
+      "claim": "The SPC clustering dependency references an external GitHub repository (ferchaure/SPC) but no specific commit, tag, or release of that repository is cited or pinned.",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "It utilizes the SPC (Super Paramagnetic Clustering) algorithm from the SPC repository (https://github.com/ferchaure/SPC)",
+      "issue": "Without pinning the SPC dependency to a specific commit, the clustering component of the pipeline is not reproducibly fixed.",
+      "confidence": "high"
+    },
+    {
+      "claim": "DOI 10.1152/jn.00339.2018} resolves to a valid reference",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The identifier as extracted contains a trailing '}' character (10.1152/jn.00339.2018}), which is a malformed version of the otherwise verified DOI 10.1152/jn.00339.2018. The malformed form did not resolve. This suggests a markup/citation formatting artifact in the paper itself that may cause the reference to be unresolvable as cited.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/Cortical-Labs/PyWaveClus/tree/cd9c14b532fc47a3bcb13a5f931c6b412a3e99f0"
+}

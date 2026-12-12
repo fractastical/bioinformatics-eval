@@ -1,0 +1,88 @@
+@prefix pk: <https://w3id.org/probknow/ontology/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus> a pk:Claim ;
+  rdfs:label "Cortical-Labs/PyWaveClus at cd9c14b532 is a reproducible, quantitatively validated biohybrid research artifact" ;
+  pk:context "https://github.com/Cortical-Labs/PyWaveClus/tree/cd9c14b532fc47a3bcb13a5f931c6b412a3e99f0" ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/materialDataScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/resolvabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/codeDesignScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/traceabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/constructSpecScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/reproPackageScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/performanceRigorScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/overall> .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/materialDataScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/materialDataScore" ;
+  rdfs:label "Biological Material & Data Disclosure" ;
+  pk:hasScore "0.3800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 e3997b77ef796e51dcbb744eb18e935fe4412fc28b27f6ef8e4292adc7a89290" ;
+  prov:generatedAtTime "2026-12-12T15:00:47.048Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/resolvabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/resolvabilityScore" ;
+  rdfs:label "Dataset/Design Resolvability" ;
+  pk:hasScore "0.2200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 e3997b77ef796e51dcbb744eb18e935fe4412fc28b27f6ef8e4292adc7a89290" ;
+  prov:generatedAtTime "2026-12-12T15:00:47.048Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/codeDesignScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/codeDesignScore" ;
+  rdfs:label "Code, Simulation & Design-File Availability" ;
+  pk:hasScore "0.1800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 e3997b77ef796e51dcbb744eb18e935fe4412fc28b27f6ef8e4292adc7a89290" ;
+  prov:generatedAtTime "2026-12-12T15:00:47.048Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/traceabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/traceabilityScore" ;
+  rdfs:label "Protocol/Design-to-Code Traceability" ;
+  pk:hasScore "0.2800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 e3997b77ef796e51dcbb744eb18e935fe4412fc28b27f6ef8e4292adc7a89290" ;
+  prov:generatedAtTime "2026-12-12T15:00:47.048Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/constructSpecScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/constructSpecScore" ;
+  rdfs:label "Construct, Fabrication & Model Spec Clarity" ;
+  pk:hasScore "0.3200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 e3997b77ef796e51dcbb744eb18e935fe4412fc28b27f6ef8e4292adc7a89290" ;
+  prov:generatedAtTime "2026-12-12T15:00:47.048Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/reproPackageScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/reproPackageScore" ;
+  rdfs:label "Reproducibility Package Quality" ;
+  pk:hasScore "0.0800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 e3997b77ef796e51dcbb744eb18e935fe4412fc28b27f6ef8e4292adc7a89290" ;
+  prov:generatedAtTime "2026-12-12T15:00:47.048Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/performanceRigorScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/performanceRigorScore" ;
+  rdfs:label "Biohybrid Function Quantification & Validation Rigor" ;
+  pk:hasScore "0.5000"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 e3997b77ef796e51dcbb744eb18e935fe4412fc28b27f6ef8e4292adc7a89290" ;
+  prov:generatedAtTime "2026-12-12T15:00:47.048Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cortical-labs-pywaveclus/assessment/overall> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/overall" ;
+  rdfs:label "Weighted overall rating (uncalibrated; not a probability)" ;
+  pk:hasScore "0.3224"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 e3997b77ef796e51dcbb744eb18e935fe4412fc28b27f6ef8e4292adc7a89290" ;
+  prov:generatedAtTime "2026-12-12T15:00:47.048Z"^^xsd:dateTime .

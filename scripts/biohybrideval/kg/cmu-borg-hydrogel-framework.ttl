@@ -1,0 +1,88 @@
+@prefix pk: <https://w3id.org/probknow/ontology/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework> a pk:Claim ;
+  rdfs:label "CMU-BORG/Hydrogel-Characterization-Framework at b79f750df2 is a reproducible, quantitatively validated biohybrid research artifact" ;
+  pk:context "https://github.com/CMU-BORG/Hydrogel-Characterization-Framework/tree/b79f750df20aa1d80c64506fd6901396b1d3961b" ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/materialDataScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/resolvabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/codeDesignScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/traceabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/constructSpecScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/reproPackageScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/performanceRigorScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/overall> .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/materialDataScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/materialDataScore" ;
+  rdfs:label "Biological Material & Data Disclosure" ;
+  pk:hasScore "0.7200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 11917f1ce4acc738c3b9dd357be9e654b238934662bb3c97c2bcc2e17eaefdfa" ;
+  prov:generatedAtTime "2026-12-12T14:47:55.452Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/resolvabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/resolvabilityScore" ;
+  rdfs:label "Dataset/Design Resolvability" ;
+  pk:hasScore "0.7800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 11917f1ce4acc738c3b9dd357be9e654b238934662bb3c97c2bcc2e17eaefdfa" ;
+  prov:generatedAtTime "2026-12-12T14:47:55.452Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/codeDesignScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/codeDesignScore" ;
+  rdfs:label "Code, Simulation & Design-File Availability" ;
+  pk:hasScore "0.4800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 11917f1ce4acc738c3b9dd357be9e654b238934662bb3c97c2bcc2e17eaefdfa" ;
+  prov:generatedAtTime "2026-12-12T14:47:55.452Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/traceabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/traceabilityScore" ;
+  rdfs:label "Protocol/Design-to-Code Traceability" ;
+  pk:hasScore "0.6800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 11917f1ce4acc738c3b9dd357be9e654b238934662bb3c97c2bcc2e17eaefdfa" ;
+  prov:generatedAtTime "2026-12-12T14:47:55.452Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/constructSpecScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/constructSpecScore" ;
+  rdfs:label "Construct, Fabrication & Model Spec Clarity" ;
+  pk:hasScore "0.5800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 11917f1ce4acc738c3b9dd357be9e654b238934662bb3c97c2bcc2e17eaefdfa" ;
+  prov:generatedAtTime "2026-12-12T14:47:55.452Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/reproPackageScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/reproPackageScore" ;
+  rdfs:label "Reproducibility Package Quality" ;
+  pk:hasScore "0.4200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 11917f1ce4acc738c3b9dd357be9e654b238934662bb3c97c2bcc2e17eaefdfa" ;
+  prov:generatedAtTime "2026-12-12T14:47:55.452Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/performanceRigorScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/performanceRigorScore" ;
+  rdfs:label "Biohybrid Function Quantification & Validation Rigor" ;
+  pk:hasScore "0.5500"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 11917f1ce4acc738c3b9dd357be9e654b238934662bb3c97c2bcc2e17eaefdfa" ;
+  prov:generatedAtTime "2026-12-12T14:47:55.452Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-hydrogel-framework/assessment/overall> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/overall" ;
+  rdfs:label "Weighted overall rating (uncalibrated; not a probability)" ;
+  pk:hasScore "0.6093"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 11917f1ce4acc738c3b9dd357be9e654b238934662bb3c97c2bcc2e17eaefdfa" ;
+  prov:generatedAtTime "2026-12-12T14:47:55.452Z"^^xsd:dateTime .

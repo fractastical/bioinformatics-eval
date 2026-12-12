@@ -1,0 +1,89 @@
+@prefix pk: <https://w3id.org/probknow/ontology/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass> a pk:Claim ;
+  rdfs:label "CMU-BORG/BuccalMassReconfiguration at da5328de2e is a reproducible, quantitatively validated biohybrid research artifact" ;
+  pk:context "https://github.com/CMU-BORG/BuccalMassReconfiguration/tree/da5328de2e3177ebbb347bbd9debd758c1f9c65f" ;
+  pk:context "https://doi.org/10.1016/j.isci.2026.117033" ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/materialDataScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/resolvabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/codeDesignScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/traceabilityScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/constructSpecScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/reproPackageScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/performanceRigorScore> ;
+  pk:hasAssessment <https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/overall> .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/materialDataScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/materialDataScore" ;
+  rdfs:label "Biological Material & Data Disclosure" ;
+  pk:hasScore "0.5200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 060773d81c434fc906c914b75161f149e07c0abed713e6294957dcecb8957cc5" ;
+  prov:generatedAtTime "2026-12-12T14:50:43.674Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/resolvabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/resolvabilityScore" ;
+  rdfs:label "Dataset/Design Resolvability" ;
+  pk:hasScore "0.7800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 060773d81c434fc906c914b75161f149e07c0abed713e6294957dcecb8957cc5" ;
+  prov:generatedAtTime "2026-12-12T14:50:43.674Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/codeDesignScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/codeDesignScore" ;
+  rdfs:label "Code, Simulation & Design-File Availability" ;
+  pk:hasScore "0.6100"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 060773d81c434fc906c914b75161f149e07c0abed713e6294957dcecb8957cc5" ;
+  prov:generatedAtTime "2026-12-12T14:50:43.674Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/traceabilityScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/traceabilityScore" ;
+  rdfs:label "Protocol/Design-to-Code Traceability" ;
+  pk:hasScore "0.8200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 060773d81c434fc906c914b75161f149e07c0abed713e6294957dcecb8957cc5" ;
+  prov:generatedAtTime "2026-12-12T14:50:43.674Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/constructSpecScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/constructSpecScore" ;
+  rdfs:label "Construct, Fabrication & Model Spec Clarity" ;
+  pk:hasScore "0.6800"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 060773d81c434fc906c914b75161f149e07c0abed713e6294957dcecb8957cc5" ;
+  prov:generatedAtTime "2026-12-12T14:50:43.674Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/reproPackageScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/reproPackageScore" ;
+  rdfs:label "Reproducibility Package Quality" ;
+  pk:hasScore "0.7200"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 060773d81c434fc906c914b75161f149e07c0abed713e6294957dcecb8957cc5" ;
+  prov:generatedAtTime "2026-12-12T14:50:43.674Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/performanceRigorScore> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/performanceRigorScore" ;
+  rdfs:label "Biohybrid Function Quantification & Validation Rigor" ;
+  pk:hasScore "0.7400"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 060773d81c434fc906c914b75161f149e07c0abed713e6294957dcecb8957cc5" ;
+  prov:generatedAtTime "2026-12-12T14:50:43.674Z"^^xsd:dateTime .
+
+<https://w3id.org/biohybrideval/claim/cmu-borg-buccal-mass/assessment/overall> a pk:Assessment ;
+  pk:assessmentType "biohybrideval/0.1.0/overall" ;
+  rdfs:label "Weighted overall rating (uncalibrated; not a probability)" ;
+  pk:hasScore "0.6984"^^xsd:decimal ;
+  pk:assessedBy "claude-sonnet-4-6" ;
+  prov:wasAttributedTo "BioHybridEval 0.1.0 pipeline (claude-sonnet-4-6)" ;
+  prov:used "input sha256 060773d81c434fc906c914b75161f149e07c0abed713e6294957dcecb8957cc5" ;
+  prov:generatedAtTime "2026-12-12T14:50:43.674Z"^^xsd:dateTime .

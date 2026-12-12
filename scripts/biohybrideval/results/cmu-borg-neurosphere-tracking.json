@@ -1,0 +1,228 @@
+{
+  "subject": {
+    "slug": "cmu-borg-neurosphere-tracking",
+    "repo": "CMU-BORG/CBET_Neurosphere_Tracking-and-Analysis",
+    "commit": "06ebde15fc5cbafa945e092ac80902f458f9fa8c",
+    "lab": "Biohybrid and Organic Robotics Group (CMU)",
+    "researchers": [
+      "Victoria Webster-Wood"
+    ],
+    "textSource": "pmc",
+    "paperTitle": "Predicting Macroscopic Axon Topology from Microscopic Kinematics: An Interactive Tracking and Random Walk Pipeline for Substrate-Dependent Cortical Neurospheres",
+    "paperDoi": "10.1007/s12021-026-09833-x",
+    "pmcId": "13823826",
+    "linkBasis": "README cites the paper by title (Kim et al. 2026); published version found in Europe PMC."
+  },
+  "input": {
+    "slug": "cmu-borg-neurosphere-tracking",
+    "sha256": "19dde2e37d6b8e6cd3dff39d22f4c17557a07b9f7fb08183d4511e4d68cee91a",
+    "chars": 50000,
+    "paperChars": 85816,
+    "repoFiles": 8,
+    "textSourceUsed": "pmc",
+    "builtAt": "2026-12-12T14:33:54.046Z"
+  },
+  "inputSha256": "19dde2e37d6b8e6cd3dff39d22f4c17557a07b9f7fb08183d4511e4d68cee91a",
+  "rubricVersion": "0.1.0",
+  "model": "claude-sonnet-4-6",
+  "scoredAt": "2026-12-12T14:49:24.392Z",
+  "seconds": 85,
+  "scores": {
+    "overallScore": 68,
+    "dimensionScores": {
+      "materialDataScore": 78,
+      "resolvabilityScore": 82,
+      "codeDesignScore": 52,
+      "traceabilityScore": 63,
+      "constructSpecScore": 76,
+      "reproPackageScore": 38,
+      "performanceRigorScore": 68
+    },
+    "summary": "This paper-backed experimental/biohybrid study presents a well-structured open-science package with raw video data archived on Zenodo (DOI 10.5281/zenodo.21249733, resolved), extracted trajectory CSVs hosted in the GitHub repository, and three distinct analysis modules documented in the README. However, the GitHub repository lacks a formal license file (despite MIT text in the README), has no tagged releases, no dependency manifest with pinned versions, no CI/tests, and the DaSiamRPN model weights required for the core tracking module must be sourced externally with no provenance link. Biological material and experimental protocols are well specified (E18 BrainBits neurons, AggreWell 800 seeding at ~7,300 cells/microwell, two substrate conditions, DIV timeline), but the per-condition axon N is not explicitly reported in the available text. Performance quantification is moderately rigorous with Kruskal-Wallis/Dunn statistics and MSD anomalous diffusion analysis, though uncertainty on the random walk model's macro-scale predictions and an explicit random seed specification for the Monte Carlo simulator are absent.",
+    "dataSourcesFound": 3,
+    "datasetsFound": 2,
+    "citationsFound": 4,
+    "findings": "- Raw time-lapse video data publicly archived on Zenodo (DOI 10.5281/zenodo.21249733), which resolves successfully via DataCite\n- Extracted trajectory CSV files compressed into zip archives and hosted directly within the GitHub repository, providing immediate access to processed data\n- Biological material fully specified: primary mouse cortical neurons from E18 dissociated cortical tissue, sourced from BrainBits LLC (SKU: C57EDCX)\n- Cell seeding density precisely reported: ~7,300 cells per AggreWell 800 microwell, ~2.2 million cells per well across ~300 microwells\n- Two substrate conditions (PDL vs. PDL-LA) with fabrication protocol and concentrations specified in the methods\n- Culture and imaging timeline explicitly stated: transfer at DIV 6, Phase 1 imaging DIV 6–7, Phase 2 DIV 8–9, ICC fixation at DIV 13–14\n- Three distinct code modules (Python tracker, MATLAB analysis, Python Monte Carlo simulator) each described with their function and invocation command in the README\n- JSON configuration files for the Monte Carlo simulator are present and their role in governing phase-dependent kinematics is documented\n- Key kinematic performance metrics quantitatively reported: mean step size PDL-LA 0.436 µm/min vs. PDL 0.339 µm/min in Phase 2\n- MSD computed at defined lag intervals (10–120 min in 10 min increments) with anomalous diffusion exponent α estimated via log-log linear fit\n- Statistical analysis uses non-parametric Kruskal-Wallis test with Dunn's post-hoc Bonferroni correction, appropriate for the data distributions tested\n- Repository is publicly accessible (confirmed via live GitHub API signals) and pinned to a specific commit (06ebde15)\n- Associated journal publication resolved at DOI 10.1007/s12021-026-09833-x with Open Access CC BY 4.0 license",
+    "gaps": "- GitHub API signals confirm no license file is detected at the repository root; the MIT license text appears only inside README.md, which is insufficient for automated tooling and legal clarity\n- No tagged releases or versioned snapshots of the code exist in the repository (0 releases, 0 tags confirmed by GitHub API)\n- No dependency manifest (requirements.txt, environment.yml, or pyproject.toml) with pinned package versions is present; Python dependencies listed in README are unpinned (e.g., 'opencv-python' without version)\n- DaSiamRPN ONNX model files (dasiamrpn_model.onnx, dasiamrpn_kernel.r1) required for the core tracking module are not included and no download URL or provenance link is provided\n- No CI configuration or automated tests detected, so correctness of the pipeline cannot be verified programmatically\n- Explicit per-condition axon N (number of tracked axons per substrate × phase combination) is not reported in the available text, limiting assessment of statistical power\n- No random seed specification or number of simulation runs documented for the Monte Carlo simulator, preventing exact reproduction of stochastic outputs\n- The 8-file repository tree does not visibly include Tracking_neurite.py; it is referenced in the README but its presence cannot be confirmed from the file listing provided\n- No Dockerfile or containerized environment is provided; reproducibility relies on manually installing an unpinned Python and MATLAB environment\n- No example input/output pair or expected-output checksums are provided to allow a reviewer to verify a successful run\n- [Critic] PMC13823826 could not be automatically verified and requires manual confirmation that the cited publication record actually exists and matches the described study.\n- [Critic] The GitHub repository has no dependency manifest (e.g., requirements.txt, package list, or toolbox version pinning beyond the prose mention of MATLAB R2021a and the Statistics and Machine Learning Toolbox), meaning the exact software environment cannot be reliably reconstructed from the repository alone.\n- [Critic] No license is present in the GitHub repository, creating a legal ambiguity about permitted reuse of the deposited code and trajectory data despite the provenance claim of public availability.",
+    "recommendations": "- Add a LICENSE file at the repository root (not just in README) containing the MIT license text, so automated tools and downstream users can correctly identify the license\n- Create a tagged release (e.g., v1.0.0) corresponding to the published paper commit to provide a stable, citable code version\n- Add a requirements.txt or environment.yml with pinned version numbers for all Python dependencies (e.g., opencv-python==4.9.0.80, numpy==1.26.4) and document the exact MATLAB release tested\n- Provide a download script or direct URL for the DaSiamRPN model weights (dasiamrpn_model.onnx, dasiamrpn_kernel.r1) with a checksum, or host them on Zenodo and cite the DOI\n- Report the per-condition axon N explicitly in the paper's results or supplementary table so readers can assess statistical power for each substrate × phase comparison\n- Add a fixed random seed parameter to Neurosphere_neurite_simulator.py and document it in the README and JSON config files so Monte Carlo outputs are exactly reproducible\n- Include a small worked example (e.g., one sample video clip or CSV file with expected analysis output and checksums) so users can validate their installation end-to-end\n- Confirm Tracking_neurite.py is committed to the repository and visible in the file tree, or add it if inadvertently omitted\n- Add a GitHub Actions CI workflow that runs at minimum the MATLAB analysis and Python simulation on example data to catch regressions\n- Consider archiving the entire repository (code + configs) to Zenodo with its own DOI distinct from the data archive, linking both DOIs in the README"
+  },
+  "accessions": [
+    {
+      "identifier": "10.5281/zenodo.21249733",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Predicting Macroscopic Axon Topology from Microscopic Kinematics: An Interactive Tracking and Random Walk Pipeline for Substrate-Dependent Cortical Neurospheres",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Resolved via DataCite (Zenodo)"
+      ],
+      "apiUrl": "https://doi.org/10.5281/zenodo.21249733"
+    },
+    {
+      "identifier": "10.5281/zenodo.21249734",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Predicting Macroscopic Axon Topology from Microscopic Kinematics: An Interactive Tracking and Random Walk Pipeline for Substrate-Dependent Cortical Neurospheres",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Resolved via DataCite (Zenodo)"
+      ],
+      "apiUrl": "https://doi.org/10.5281/zenodo.21249734"
+    },
+    {
+      "identifier": "PMC13823826",
+      "repository": "Unknown (from repo source)",
+      "type": "unknown",
+      "resolved": false,
+      "title": null,
+      "accessStatus": "unknown",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [
+        "Automatic verification not supported for this identifier type; confirm manually"
+      ],
+      "apiUrl": null
+    },
+    {
+      "identifier": "10.1007/s12021-026-09833-x",
+      "repository": "DOI",
+      "type": "doi",
+      "resolved": true,
+      "title": "Predicting Macroscopic Axon Topology from Microscopic Kinematics: An Interactive Tracking and Random Walk Pipeline for Substrate-Dependent Cortical Neurospheres",
+      "accessStatus": "public",
+      "organism": null,
+      "sampleCount": null,
+      "problems": [],
+      "apiUrl": "https://doi.org/10.1007/s12021-026-09833-x"
+    }
+  ],
+  "evidenceItems": [
+    {
+      "claim": "Full source code and extracted trajectory datasets are publicly available on GitHub and archived on Zenodo",
+      "evidenceType": "positive",
+      "section": "Paper: Methods - Image Preprocessing and Tracking",
+      "span": "The full source code and the extracted trajectory datasets used in this study are publicly available at https://github.com/CMU-BORG/CBET_Neurosphere_Tracking-and-Analysis.git and archived at https://doi.org/10.5281/zenodo.21249734",
+      "identifier": "10.5281/zenodo.21249734",
+      "confidence": "high"
+    },
+    {
+      "claim": "Raw time-lapse video files are hosted on Zenodo (DOI: 10.5281/zenodo.21249733) due to file size constraints",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "The raw time-lapse video files associated with this codebase are hosted on Zenodo due to file size constraints. Video Repository (Zenodo DOI): 10.5281/zenodo.21249733",
+      "identifier": "10.5281/zenodo.21249733",
+      "confidence": "high"
+    },
+    {
+      "claim": "Extracted trajectory CSV files are compressed into zip archives and hosted directly within the GitHub repository",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "The corresponding fully compiled trajectory datasets (CSV coordinate files) are compressed into zip archives and hosted directly within this GitHub repository.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Repository file tree only shows two code files and a PDL directory; Tracking_neurite.py and zipped CSV files are referenced in README but not visible in the 8-file tree listing",
+      "evidenceType": "partial",
+      "section": "Repository file tree",
+      "span": "Neurite_Analysis.m (11288 B), Neurosphere_neurite_simulator.py (16434 B), PDL",
+      "issue": "Tracking_neurite.py, JSON config files (sim_config_single_pdl.json, sim_config_single_pdl_la.json), and the PDL-LA data directory are referenced in the README but not explicitly confirmed present in the truncated 8-file tree; the tree listing may be incomplete.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "DaSiamRPN ONNX model files required for tracking are not included in the repository and must be sourced externally",
+      "evidenceType": "missing",
+      "section": "Repository README",
+      "span": "Note for Tracking: The Tracking_neurite.py script requires the DaSiamRPN ONNX model (dasiamrpn_model.onnx) and kernel (dasiamrpn_kernel.r1) files to be placed in the root directory.",
+      "issue": "No download link, version, or accession is provided for the required DaSiamRPN model files, preventing immediate reproducibility of the tracking module.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Biological material: Primary mouse cortical neurons from embryonic day 18 (E18) dissociated cortical tissue, sourced from BrainBits LLC (SKU: C57EDCX)",
+      "evidenceType": "positive",
+      "section": "Paper: Methods - Primary Cell Culture",
+      "span": "Cortical neurons were obtained from primary embryonic day 18 (E18) mouse dissociated cortical tissue from BrainBits LLC (SKU: C57EDCX).",
+      "confidence": "high"
+    },
+    {
+      "claim": "Neurosphere formation: each AggreWell 800 microwell seeded with approximately 7,300 cells; 2.2 million cells per well distributed over ~300 microwells",
+      "evidenceType": "positive",
+      "section": "Paper: Methods - Neurosphere Formation",
+      "span": "each microwell is estimated to contain 7,300 cells, which aggregate to form a single neurosphere; the 2.2 million cells seeded per well are therefore distributed over the approximately 300 microwells of the array.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Culture duration: neurospheres transferred at DIV 6, imaged during two 10-hour sessions (Phase 1: DIV 6-7; Phase 2: DIV 8-9), fixed for ICC at DIV 13-14",
+      "evidenceType": "positive",
+      "section": "Paper: Methods - Neurosphere Transfer and Live-Cell Imaging",
+      "span": "Neurospheres were individually transferred on days in vitro (DIV) 6 onto the well plate... first 10-hour live-cell imaging session (Phase 1) was conducted... a second 10-hour live-imaging session at the same interval (Phase 2)... fixed and processed for immunocytochemistry (ICC) using a β-tubulin marker... DIV 13.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Two substrate conditions tested: Poly-D-Lysine (PDL) alone and PDL with laminin (PDL-LA); fabrication protocol with concentrations specified",
+      "evidenceType": "positive",
+      "section": "Paper: Methods - Neurosphere Transfer",
+      "span": "50 µg/mL PDL solution (catalog no. A3890401, Gibco)... 20 µg/mL mouse LA solution (catalog no. L2020, Sigma-Aldrich) was added to half of the wells",
+      "confidence": "high"
+    },
+    {
+      "claim": "Key performance measurement: mean step size on PDL-LA (0.436 µm/min) vs PDL (0.339 µm/min) in Phase 2",
+      "evidenceType": "positive",
+      "section": "Paper: Abstract/Introduction",
+      "span": "during the later developmental phase, axons on poly-D-lysine with laminin (PDL-LA) substrate grew faster than those on PDL, with a mean step size of 0.436 versus 0.339 μm/min.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Statistical analysis performed non-parametrically using Kruskal-Wallis test followed by Dunn's post-hoc test with Bonferroni correction in MATLAB, but no explicit N (number of axons per condition) is reported in the available text",
+      "evidenceType": "partial",
+      "section": "Paper: Methods - Statistical Analysis",
+      "span": "differences among the four conditions were first assessed with a Kruskal–Wallis test (MATLAB built-in kruskalwallis), and where the omnibus test was significant (p < 0.05), pairwise comparisons were performed with Dunn's post-hoc test with Bonferroni correction",
+      "issue": "The number of axons (N) per condition and per substrate/phase combination is not stated in the extracted publication text, limiting reproducibility assessment.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Python dependencies for tracking and simulation are listed (opencv-python, pandas, numpy, matplotlib, tqdm) with Python 3.8+ requirement, but no pinned version numbers provided",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "The tracking and simulation scripts require Python 3.8+ and the following libraries: opencv-python (cv2), pandas, numpy, matplotlib, tqdm",
+      "issue": "No specific version numbers are pinned for any Python dependency, and no requirements.txt or environment file is confirmed in the file tree, reducing reproducibility.",
+      "confidence": "high"
+    },
+    {
+      "claim": "MATLAB R2021a or newer required, with Statistics and Machine Learning Toolbox for Anderson-Darling log-normality tests",
+      "evidenceType": "positive",
+      "section": "Repository README",
+      "span": "MATLAB R2021a or newer. Statistics and Machine Learning Toolbox (required for the Anderson-Darling log-normality tests).",
+      "confidence": "high"
+    },
+    {
+      "claim": "MSD computed at lag intervals of 10 to 120 min in 10 min increments; anomalous diffusion exponent α estimated from log-log linear fit slope",
+      "evidenceType": "positive",
+      "section": "Paper: Methods - Kinematic Metric Quantification",
+      "span": "The mean squared displacement (MSD) was computed as a time-averaged quantity at lag intervals of 10 to 120 min in 10 min increments, and the anomalous diffusion exponent α was estimated from the slope of a log-log linear fit to MSD versus lag time.",
+      "confidence": "high"
+    },
+    {
+      "claim": "Monte Carlo simulator uses JSON configuration files for phase-dependent kinematics but no random seed specification or number of simulation runs is documented in the README",
+      "evidenceType": "partial",
+      "section": "Repository README",
+      "span": "The Monte Carlo simulator utilizes the JSON configuration files (sim_config_single_pdl.json and sim_config_single_pdl_la.json) to govern the phase-dependent kinematics of the virtual axons.",
+      "issue": "No random seed, number of simulation iterations, or convergence criterion is specified in the README, making exact replication of stochastic simulation outputs uncertain.",
+      "confidence": "medium"
+    },
+    {
+      "claim": "Full source code and extracted trajectory datasets are publicly available on GitHub and archived on Zenodo (DOI: 10.5281/zenodo.21249734)",
+      "evidenceType": "partial",
+      "section": "Critic Review",
+      "span": "",
+      "issue": "The GitHub repository has no license detected. Without a license, the code and data are technically under exclusive copyright by default, meaning 'publicly available' overstates reusability — third parties cannot legally reproduce, modify, or redistribute the work without explicit permission. The claim of open availability is not fully supported.",
+      "confidence": "low"
+    }
+  ],
+  "codeRepoUrl": "https://github.com/CMU-BORG/CBET_Neurosphere_Tracking-and-Analysis"
+}
