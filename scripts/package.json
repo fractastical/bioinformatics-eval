@@ -23,7 +23,9 @@
     "outreach-issues": "tsx ./src/outreachIssues.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "biohybrid-eval": "tsx ./src/biohybridEval.ts",
-    "biohybrid-report": "tsx ./src/biohybridReport.ts"
+    "biohybrid-report": "tsx ./src/biohybridReport.ts",
+    "biohybrid-validate": "tsx ./src/biohybridValidate.ts",
+    "biohybrid-deposit": "tsx ./src/biohybridDeposit.ts"
   },
   "devDependencies": {
     "@types/node": "catalog:",

@@ -1,0 +1,1447 @@
+{
+  "generatedAt": "2026-12-12T16:30:33.757Z",
+  "complete": true,
+  "rubricVersion": "0.1.0",
+  "primaryModel": "claude-sonnet-4-6",
+  "crossModel": "gpt-5.4",
+  "primaryRuns": 3,
+  "crossRuns": 2,
+  "subset": [
+    "seasdbg-frjs",
+    "srl-ethz-diffpd-sim2real",
+    "cmu-borg-buccal-mass",
+    "cortical-labs-cl-api-doc",
+    "brl-openabb-fdm",
+    "cmu-borg-hydrogel-framework"
+  ],
+  "subjects": [
+    {
+      "slug": "seasdbg-frjs",
+      "repo": "SeasDBG/FRJS",
+      "group": "A",
+      "inputSha256": "09025c08d1943b1e8b22cf02512f9083d999ba2b855629b3b42e7baf5047b4ae",
+      "canonical": {
+        "dims": {
+          "materialDataScore": 38,
+          "resolvabilityScore": 42,
+          "codeDesignScore": 34,
+          "traceabilityScore": 48,
+          "constructSpecScore": 36,
+          "reproPackageScore": 22,
+          "performanceRigorScore": 68
+        },
+        "overall": 45.6
+      },
+      "stats": {
+        "materialDataScore": {
+          "primary": {
+            "mean": 38,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 58,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 20,
+          "absCrossDelta": 20,
+          "canonicalDrift": 0
+        },
+        "resolvabilityScore": {
+          "primary": {
+            "mean": 42,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 61.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 19.5,
+          "absCrossDelta": 19.5,
+          "canonicalDrift": 0
+        },
+        "codeDesignScore": {
+          "primary": {
+            "mean": 33.67,
+            "sd": 1.53,
+            "range": 3,
+            "n": 3
+          },
+          "cross": {
+            "mean": 45,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 11.3,
+          "absCrossDelta": 11.3,
+          "canonicalDrift": -0.3
+        },
+        "traceabilityScore": {
+          "primary": {
+            "mean": 48,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 55.5,
+            "sd": 2.12,
+            "range": 3,
+            "n": 2
+          },
+          "crossDelta": 7.5,
+          "absCrossDelta": 7.5,
+          "canonicalDrift": 0
+        },
+        "constructSpecScore": {
+          "primary": {
+            "mean": 36.67,
+            "sd": 1.15,
+            "range": 2,
+            "n": 3
+          },
+          "cross": {
+            "mean": 49,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 12.3,
+          "absCrossDelta": 12.3,
+          "canonicalDrift": 0.7
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 22,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 39.5,
+            "sd": 2.12,
+            "range": 3,
+            "n": 2
+          },
+          "crossDelta": 17.5,
+          "absCrossDelta": 17.5,
+          "canonicalDrift": 0
+        },
+        "performanceRigorScore": {
+          "primary": {
+            "mean": 68,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 72.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 4.5,
+          "absCrossDelta": 4.5,
+          "canonicalDrift": 0
+        },
+        "overall": {
+          "primary": {
+            "mean": 45.65,
+            "sd": 0.06,
+            "range": 0.1,
+            "n": 3
+          },
+          "cross": {
+            "mean": 57.56,
+            "sd": 0.26,
+            "range": 0.4,
+            "n": 2
+          },
+          "crossDelta": 11.9,
+          "absCrossDelta": 11.9,
+          "canonicalDrift": 0
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 38,
+              "resolvabilityScore": 42,
+              "codeDesignScore": 35,
+              "traceabilityScore": 48,
+              "constructSpecScore": 36,
+              "reproPackageScore": 22,
+              "performanceRigorScore": 68
+            },
+            "overall": 45.72
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 38,
+              "resolvabilityScore": 42,
+              "codeDesignScore": 32,
+              "traceabilityScore": 48,
+              "constructSpecScore": 38,
+              "reproPackageScore": 22,
+              "performanceRigorScore": 68
+            },
+            "overall": 45.64
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 38,
+              "resolvabilityScore": 42,
+              "codeDesignScore": 34,
+              "traceabilityScore": 48,
+              "constructSpecScore": 36,
+              "reproPackageScore": 22,
+              "performanceRigorScore": 68
+            },
+            "overall": 45.6
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 58,
+              "resolvabilityScore": 62,
+              "codeDesignScore": 44,
+              "traceabilityScore": 57,
+              "constructSpecScore": 49,
+              "reproPackageScore": 38,
+              "performanceRigorScore": 73
+            },
+            "overall": 57.74
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 58,
+              "resolvabilityScore": 61,
+              "codeDesignScore": 46,
+              "traceabilityScore": 54,
+              "constructSpecScore": 49,
+              "reproPackageScore": 41,
+              "performanceRigorScore": 72
+            },
+            "overall": 57.37
+          }
+        ]
+      }
+    },
+    {
+      "slug": "srl-ethz-diffpd-sim2real",
+      "repo": "srl-ethz/diffPD_sim2real",
+      "group": "A",
+      "inputSha256": "d2e0a35362ebcde71ed4057af004654d0f0c3d1b0f2e9e35edea34261ac5a2e9",
+      "canonical": {
+        "dims": {
+          "materialDataScore": 38,
+          "resolvabilityScore": 52,
+          "codeDesignScore": 61,
+          "traceabilityScore": 72,
+          "constructSpecScore": 68,
+          "reproPackageScore": 48,
+          "performanceRigorScore": 58
+        },
+        "overall": 57.44
+      },
+      "stats": {
+        "materialDataScore": {
+          "primary": {
+            "mean": 38,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 61,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 23,
+          "absCrossDelta": 23,
+          "canonicalDrift": 0
+        },
+        "resolvabilityScore": {
+          "primary": {
+            "mean": 52,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 75,
+            "sd": 4.24,
+            "range": 6,
+            "n": 2
+          },
+          "crossDelta": 23,
+          "absCrossDelta": 23,
+          "canonicalDrift": 0
+        },
+        "codeDesignScore": {
+          "primary": {
+            "mean": 61,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 70,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 9,
+          "absCrossDelta": 9,
+          "canonicalDrift": 0
+        },
+        "traceabilityScore": {
+          "primary": {
+            "mean": 72,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 80,
+            "sd": 2.83,
+            "range": 4,
+            "n": 2
+          },
+          "crossDelta": 8,
+          "absCrossDelta": 8,
+          "canonicalDrift": 0
+        },
+        "constructSpecScore": {
+          "primary": {
+            "mean": 68,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 83,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 15,
+          "absCrossDelta": 15,
+          "canonicalDrift": 0
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 48,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 67,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 19,
+          "absCrossDelta": 19,
+          "canonicalDrift": 0
+        },
+        "performanceRigorScore": {
+          "primary": {
+            "mean": 58,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 64,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 6,
+          "absCrossDelta": 6,
+          "canonicalDrift": 0
+        },
+        "overall": {
+          "primary": {
+            "mean": 57.44,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 70.86,
+            "sd": 1.4,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 13.4,
+          "absCrossDelta": 13.4,
+          "canonicalDrift": 0
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 38,
+              "resolvabilityScore": 52,
+              "codeDesignScore": 61,
+              "traceabilityScore": 72,
+              "constructSpecScore": 68,
+              "reproPackageScore": 48,
+              "performanceRigorScore": 58
+            },
+            "overall": 57.44
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 38,
+              "resolvabilityScore": 52,
+              "codeDesignScore": 61,
+              "traceabilityScore": 72,
+              "constructSpecScore": 68,
+              "reproPackageScore": 48,
+              "performanceRigorScore": 58
+            },
+            "overall": 57.44
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 38,
+              "resolvabilityScore": 52,
+              "codeDesignScore": 61,
+              "traceabilityScore": 72,
+              "constructSpecScore": 68,
+              "reproPackageScore": 48,
+              "performanceRigorScore": 58
+            },
+            "overall": 57.44
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 61,
+              "resolvabilityScore": 72,
+              "codeDesignScore": 69,
+              "traceabilityScore": 78,
+              "constructSpecScore": 82,
+              "reproPackageScore": 66,
+              "performanceRigorScore": 64
+            },
+            "overall": 69.87
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 61,
+              "resolvabilityScore": 78,
+              "codeDesignScore": 71,
+              "traceabilityScore": 82,
+              "constructSpecScore": 84,
+              "reproPackageScore": 68,
+              "performanceRigorScore": 64
+            },
+            "overall": 71.85
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cmu-borg-buccal-mass",
+      "repo": "CMU-BORG/BuccalMassReconfiguration",
+      "group": "A",
+      "inputSha256": "060773d81c434fc906c914b75161f149e07c0abed713e6294957dcecb8957cc5",
+      "canonical": {
+        "dims": {
+          "materialDataScore": 52,
+          "resolvabilityScore": 78,
+          "codeDesignScore": 61,
+          "traceabilityScore": 82,
+          "constructSpecScore": 68,
+          "reproPackageScore": 72,
+          "performanceRigorScore": 74
+        },
+        "overall": 69.84
+      },
+      "stats": {
+        "materialDataScore": {
+          "primary": {
+            "mean": 52,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 75,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 23,
+          "absCrossDelta": 23,
+          "canonicalDrift": 0
+        },
+        "resolvabilityScore": {
+          "primary": {
+            "mean": 78,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 88,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 10,
+          "absCrossDelta": 10,
+          "canonicalDrift": 0
+        },
+        "codeDesignScore": {
+          "primary": {
+            "mean": 61.33,
+            "sd": 0.58,
+            "range": 1,
+            "n": 3
+          },
+          "cross": {
+            "mean": 74,
+            "sd": 2.83,
+            "range": 4,
+            "n": 2
+          },
+          "crossDelta": 12.7,
+          "absCrossDelta": 12.7,
+          "canonicalDrift": 0.3
+        },
+        "traceabilityScore": {
+          "primary": {
+            "mean": 82,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 84,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 2,
+          "absCrossDelta": 2,
+          "canonicalDrift": 0
+        },
+        "constructSpecScore": {
+          "primary": {
+            "mean": 68,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 70,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 2,
+          "absCrossDelta": 2,
+          "canonicalDrift": 0
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 69.33,
+            "sd": 3.79,
+            "range": 7,
+            "n": 3
+          },
+          "cross": {
+            "mean": 78,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 8.7,
+          "absCrossDelta": 8.7,
+          "canonicalDrift": -2.7
+        },
+        "performanceRigorScore": {
+          "primary": {
+            "mean": 72.67,
+            "sd": 1.15,
+            "range": 2,
+            "n": 3
+          },
+          "cross": {
+            "mean": 81.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 8.8,
+          "absCrossDelta": 8.8,
+          "canonicalDrift": -1.3
+        },
+        "overall": {
+          "primary": {
+            "mean": 69.36,
+            "sd": 0.5,
+            "range": 1,
+            "n": 3
+          },
+          "cross": {
+            "mean": 78.93,
+            "sd": 0.5,
+            "range": 0.7,
+            "n": 2
+          },
+          "crossDelta": 9.6,
+          "absCrossDelta": 9.6,
+          "canonicalDrift": -0.5
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 52,
+              "resolvabilityScore": 78,
+              "codeDesignScore": 61,
+              "traceabilityScore": 82,
+              "constructSpecScore": 68,
+              "reproPackageScore": 72,
+              "performanceRigorScore": 74
+            },
+            "overall": 69.84
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 52,
+              "resolvabilityScore": 78,
+              "codeDesignScore": 62,
+              "traceabilityScore": 82,
+              "constructSpecScore": 68,
+              "reproPackageScore": 71,
+              "performanceRigorScore": 72
+            },
+            "overall": 69.39
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 52,
+              "resolvabilityScore": 78,
+              "codeDesignScore": 61,
+              "traceabilityScore": 82,
+              "constructSpecScore": 68,
+              "reproPackageScore": 65,
+              "performanceRigorScore": 72
+            },
+            "overall": 68.85
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 74,
+              "resolvabilityScore": 88,
+              "codeDesignScore": 76,
+              "traceabilityScore": 84,
+              "constructSpecScore": 71,
+              "reproPackageScore": 78,
+              "performanceRigorScore": 82
+            },
+            "overall": 79.28
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 76,
+              "resolvabilityScore": 88,
+              "codeDesignScore": 72,
+              "traceabilityScore": 84,
+              "constructSpecScore": 69,
+              "reproPackageScore": 78,
+              "performanceRigorScore": 81
+            },
+            "overall": 78.57
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cortical-labs-cl-api-doc",
+      "repo": "Cortical-Labs/cl-api-doc",
+      "group": "B",
+      "inputSha256": "2a2b2275985e9c7b5023ac43759d345d8249603692c0c63e65d707063f0681a0",
+      "canonical": {
+        "dims": {
+          "materialDataScore": 8,
+          "resolvabilityScore": 18,
+          "codeDesignScore": 28,
+          "traceabilityScore": 38,
+          "constructSpecScore": 22,
+          "reproPackageScore": 18,
+          "performanceRigorScore": 50
+        },
+        "overall": 29.26
+      },
+      "stats": {
+        "materialDataScore": {
+          "primary": {
+            "mean": 8,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 18,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 10,
+          "absCrossDelta": 10,
+          "canonicalDrift": 0
+        },
+        "resolvabilityScore": {
+          "primary": {
+            "mean": 18,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 24,
+            "sd": 2.83,
+            "range": 4,
+            "n": 2
+          },
+          "crossDelta": 6,
+          "absCrossDelta": 6,
+          "canonicalDrift": 0
+        },
+        "codeDesignScore": {
+          "primary": {
+            "mean": 28,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 35.5,
+            "sd": 2.12,
+            "range": 3,
+            "n": 2
+          },
+          "crossDelta": 7.5,
+          "absCrossDelta": 7.5,
+          "canonicalDrift": 0
+        },
+        "traceabilityScore": {
+          "primary": {
+            "mean": 38,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 45,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 7,
+          "absCrossDelta": 7,
+          "canonicalDrift": 0
+        },
+        "constructSpecScore": {
+          "primary": {
+            "mean": 22,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 28.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 6.5,
+          "absCrossDelta": 6.5,
+          "canonicalDrift": 0
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 18,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 24,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 6,
+          "absCrossDelta": 6,
+          "canonicalDrift": 0
+        },
+        "performanceRigorScore": {
+          "primary": {
+            "mean": 50,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 50,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 0,
+          "absCrossDelta": 0,
+          "canonicalDrift": 0
+        },
+        "overall": {
+          "primary": {
+            "mean": 29.26,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 34.76,
+            "sd": 0.48,
+            "range": 0.7,
+            "n": 2
+          },
+          "crossDelta": 5.5,
+          "absCrossDelta": 5.5,
+          "canonicalDrift": 0
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 8,
+              "resolvabilityScore": 18,
+              "codeDesignScore": 28,
+              "traceabilityScore": 38,
+              "constructSpecScore": 22,
+              "reproPackageScore": 18,
+              "performanceRigorScore": 50
+            },
+            "overall": 29.26
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 8,
+              "resolvabilityScore": 18,
+              "codeDesignScore": 28,
+              "traceabilityScore": 38,
+              "constructSpecScore": 22,
+              "reproPackageScore": 18,
+              "performanceRigorScore": 50
+            },
+            "overall": 29.26
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 8,
+              "resolvabilityScore": 18,
+              "codeDesignScore": 28,
+              "traceabilityScore": 38,
+              "constructSpecScore": 22,
+              "reproPackageScore": 18,
+              "performanceRigorScore": 50
+            },
+            "overall": 29.26
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 18,
+              "resolvabilityScore": 22,
+              "codeDesignScore": 34,
+              "traceabilityScore": 46,
+              "constructSpecScore": 28,
+              "reproPackageScore": 24,
+              "performanceRigorScore": 50
+            },
+            "overall": 34.42
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 18,
+              "resolvabilityScore": 26,
+              "codeDesignScore": 37,
+              "traceabilityScore": 44,
+              "constructSpecScore": 29,
+              "reproPackageScore": 24,
+              "performanceRigorScore": 50
+            },
+            "overall": 35.1
+          }
+        ]
+      }
+    },
+    {
+      "slug": "brl-openabb-fdm",
+      "repo": "bristolroboticslab/OpenABB-FDM",
+      "group": "B",
+      "inputSha256": "950ea423cb9e3e32b81dbc714ad5b3cb891bce375a0745982ebe93740e10d16c",
+      "canonical": {
+        "dims": {
+          "materialDataScore": 42,
+          "resolvabilityScore": 38,
+          "codeDesignScore": 48,
+          "traceabilityScore": 44,
+          "constructSpecScore": 32,
+          "reproPackageScore": 22,
+          "performanceRigorScore": 50
+        },
+        "overall": 41.74
+      },
+      "stats": {
+        "materialDataScore": {
+          "primary": {
+            "mean": 42,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 43.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 1.5,
+          "absCrossDelta": 1.5,
+          "canonicalDrift": 0
+        },
+        "resolvabilityScore": {
+          "primary": {
+            "mean": 38,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 58,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 20,
+          "absCrossDelta": 20,
+          "canonicalDrift": 0
+        },
+        "codeDesignScore": {
+          "primary": {
+            "mean": 52,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 50.5,
+            "sd": 4.95,
+            "range": 7,
+            "n": 2
+          },
+          "crossDelta": -1.5,
+          "absCrossDelta": 1.5,
+          "canonicalDrift": 4
+        },
+        "traceabilityScore": {
+          "primary": {
+            "mean": 44,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 49.5,
+            "sd": 3.54,
+            "range": 5,
+            "n": 2
+          },
+          "crossDelta": 5.5,
+          "absCrossDelta": 5.5,
+          "canonicalDrift": 0
+        },
+        "constructSpecScore": {
+          "primary": {
+            "mean": 31,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 40,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 9,
+          "absCrossDelta": 9,
+          "canonicalDrift": -1
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 22,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 34,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 12,
+          "absCrossDelta": 12,
+          "canonicalDrift": 0
+        },
+        "performanceRigorScore": {
+          "primary": {
+            "mean": 50,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 50,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 0,
+          "absCrossDelta": 0,
+          "canonicalDrift": 0
+        },
+        "overall": {
+          "primary": {
+            "mean": 42.08,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 47.45,
+            "sd": 0.24,
+            "range": 0.3,
+            "n": 2
+          },
+          "crossDelta": 5.4,
+          "absCrossDelta": 5.4,
+          "canonicalDrift": 0.3
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 42,
+              "resolvabilityScore": 38,
+              "codeDesignScore": 52,
+              "traceabilityScore": 44,
+              "constructSpecScore": 31,
+              "reproPackageScore": 22,
+              "performanceRigorScore": 50
+            },
+            "overall": 42.08
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 42,
+              "resolvabilityScore": 38,
+              "codeDesignScore": 52,
+              "traceabilityScore": 44,
+              "constructSpecScore": 31,
+              "reproPackageScore": 22,
+              "performanceRigorScore": 50
+            },
+            "overall": 42.08
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 42,
+              "resolvabilityScore": 38,
+              "codeDesignScore": 52,
+              "traceabilityScore": 44,
+              "constructSpecScore": 31,
+              "reproPackageScore": 22,
+              "performanceRigorScore": 50
+            },
+            "overall": 42.08
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 43,
+              "resolvabilityScore": 58,
+              "codeDesignScore": 54,
+              "traceabilityScore": 47,
+              "constructSpecScore": 39,
+              "reproPackageScore": 34,
+              "performanceRigorScore": 50
+            },
+            "overall": 47.28
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 44,
+              "resolvabilityScore": 58,
+              "codeDesignScore": 47,
+              "traceabilityScore": 52,
+              "constructSpecScore": 41,
+              "reproPackageScore": 34,
+              "performanceRigorScore": 50
+            },
+            "overall": 47.62
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cmu-borg-hydrogel-framework",
+      "repo": "CMU-BORG/Hydrogel-Characterization-Framework",
+      "group": "B",
+      "inputSha256": "11917f1ce4acc738c3b9dd357be9e654b238934662bb3c97c2bcc2e17eaefdfa",
+      "canonical": {
+        "dims": {
+          "materialDataScore": 72,
+          "resolvabilityScore": 78,
+          "codeDesignScore": 48,
+          "traceabilityScore": 68,
+          "constructSpecScore": 58,
+          "reproPackageScore": 42,
+          "performanceRigorScore": 55
+        },
+        "overall": 60.93
+      },
+      "stats": {
+        "materialDataScore": {
+          "primary": {
+            "mean": 72,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 86,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 14,
+          "absCrossDelta": 14,
+          "canonicalDrift": 0
+        },
+        "resolvabilityScore": {
+          "primary": {
+            "mean": 78,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 86.5,
+            "sd": 3.54,
+            "range": 5,
+            "n": 2
+          },
+          "crossDelta": 8.5,
+          "absCrossDelta": 8.5,
+          "canonicalDrift": 0
+        },
+        "codeDesignScore": {
+          "primary": {
+            "mean": 48,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 70,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 22,
+          "absCrossDelta": 22,
+          "canonicalDrift": 0
+        },
+        "traceabilityScore": {
+          "primary": {
+            "mean": 68,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 78.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 10.5,
+          "absCrossDelta": 10.5,
+          "canonicalDrift": 0
+        },
+        "constructSpecScore": {
+          "primary": {
+            "mean": 58,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 67.5,
+            "sd": 4.95,
+            "range": 7,
+            "n": 2
+          },
+          "crossDelta": 9.5,
+          "absCrossDelta": 9.5,
+          "canonicalDrift": 0
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 42,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 62,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 20,
+          "absCrossDelta": 20,
+          "canonicalDrift": 0
+        },
+        "performanceRigorScore": {
+          "primary": {
+            "mean": 55,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 56,
+            "sd": 2.83,
+            "range": 4,
+            "n": 2
+          },
+          "crossDelta": 1,
+          "absCrossDelta": 1,
+          "canonicalDrift": 0
+        },
+        "overall": {
+          "primary": {
+            "mean": 60.93,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 71.25,
+            "sd": 1.01,
+            "range": 1.4,
+            "n": 2
+          },
+          "crossDelta": 10.3,
+          "absCrossDelta": 10.3,
+          "canonicalDrift": 0
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 72,
+              "resolvabilityScore": 78,
+              "codeDesignScore": 48,
+              "traceabilityScore": 68,
+              "constructSpecScore": 58,
+              "reproPackageScore": 42,
+              "performanceRigorScore": 55
+            },
+            "overall": 60.93
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 72,
+              "resolvabilityScore": 78,
+              "codeDesignScore": 48,
+              "traceabilityScore": 68,
+              "constructSpecScore": 58,
+              "reproPackageScore": 42,
+              "performanceRigorScore": 55
+            },
+            "overall": 60.93
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "materialDataScore": 72,
+              "resolvabilityScore": 78,
+              "codeDesignScore": 48,
+              "traceabilityScore": 68,
+              "constructSpecScore": 58,
+              "reproPackageScore": 42,
+              "performanceRigorScore": 55
+            },
+            "overall": 60.93
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 86,
+              "resolvabilityScore": 84,
+              "codeDesignScore": 69,
+              "traceabilityScore": 79,
+              "constructSpecScore": 71,
+              "reproPackageScore": 63,
+              "performanceRigorScore": 58
+            },
+            "overall": 71.96
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "materialDataScore": 86,
+              "resolvabilityScore": 89,
+              "codeDesignScore": 71,
+              "traceabilityScore": 78,
+              "constructSpecScore": 64,
+              "reproPackageScore": 61,
+              "performanceRigorScore": 54
+            },
+            "overall": 70.53
+          }
+        ]
+      }
+    }
+  ],
+  "aggregate": {
+    "materialDataScore": {
+      "meanTestRetestSD": 0,
+      "maxTestRetestRange": 0,
+      "meanAbsCrossDelta": 15.3,
+      "meanCrossDelta": 15.3,
+      "pearsonPrimaryVsCross": 0.938,
+      "meanAbsCanonicalDrift": 0
+    },
+    "resolvabilityScore": {
+      "meanTestRetestSD": 0,
+      "maxTestRetestRange": 0,
+      "meanAbsCrossDelta": 14.5,
+      "meanCrossDelta": 14.5,
+      "pearsonPrimaryVsCross": 0.955,
+      "meanAbsCanonicalDrift": 0
+    },
+    "codeDesignScore": {
+      "meanTestRetestSD": 0.35,
+      "maxTestRetestRange": 3,
+      "meanAbsCrossDelta": 10.7,
+      "meanCrossDelta": 10.2,
+      "pearsonPrimaryVsCross": 0.878,
+      "meanAbsCanonicalDrift": 0.8
+    },
+    "traceabilityScore": {
+      "meanTestRetestSD": 0,
+      "maxTestRetestRange": 0,
+      "meanAbsCrossDelta": 6.8,
+      "meanCrossDelta": 6.8,
+      "pearsonPrimaryVsCross": 0.987,
+      "meanAbsCanonicalDrift": 0
+    },
+    "constructSpecScore": {
+      "meanTestRetestSD": 0.19,
+      "maxTestRetestRange": 2,
+      "meanAbsCrossDelta": 9,
+      "meanCrossDelta": 9,
+      "pearsonPrimaryVsCross": 0.976,
+      "meanAbsCanonicalDrift": 0.3
+    },
+    "reproPackageScore": {
+      "meanTestRetestSD": 0.63,
+      "maxTestRetestRange": 7,
+      "meanAbsCrossDelta": 13.9,
+      "meanCrossDelta": 13.9,
+      "pearsonPrimaryVsCross": 0.962,
+      "meanAbsCanonicalDrift": 0.5
+    },
+    "performanceRigorScore": {
+      "meanTestRetestSD": 0.19,
+      "maxTestRetestRange": 2,
+      "meanAbsCrossDelta": 3.4,
+      "meanCrossDelta": 3.4,
+      "pearsonPrimaryVsCross": 0.991,
+      "meanAbsCanonicalDrift": 0.2
+    },
+    "overall": {
+      "meanTestRetestSD": 0.09,
+      "maxTestRetestRange": 1,
+      "meanAbsCrossDelta": 9.4,
+      "meanCrossDelta": 9.4,
+      "pearsonPrimaryVsCross": 0.988,
+      "meanAbsCanonicalDrift": 0.1
+    }
+  }
+}

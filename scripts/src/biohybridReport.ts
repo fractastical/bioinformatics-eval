@@ -21,11 +21,13 @@ import type { PipelineResult } from "@workspace/eval-core";
 import { BIOHYBRID_CONFIG, BIOHYBRID_RUBRIC_VERSION, CONTENT_KEY, REPRO_KEYS } from "./biohybrid/config.js";
 import { CORPUS, DIRECTORY_CHECKED_AT, DIRECTORY_URL, PINNED_ON, type Subject } from "./biohybrid/corpus.js";
 import type { InputMeta } from "./biohybridEval.js";
+import type { ValidationFile } from "./biohybridValidate.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
 const RESULT_DIR = path.join(ROOT, "scripts/biohybrideval/results");
 const REC_DIR = path.join(ROOT, "scripts/biohybrideval");
+const VALIDATION_FILE = path.join(ROOT, "scripts/biohybrideval/biohybrideval-validation.json");
 const PDF_OUT = path.join(ROOT, "generated-artifacts/biohybrideval/BioHybridEval-Report.pdf");
 const REPORT_DATE = "2026-12-12";
 const REPORT_EDITION = "0.1.0";
@@ -88,6 +90,31 @@ async function loadRows(): Promise<Row[]> {
   }
   if (errors.length) throw new Error(`Corpus validation failed:\n${errors.join("\n")}`);
   return rows;
+}
+
+/** Scorer-validation results must be complete and match the canonical inputs; hard-error otherwise. */
+async function loadValidation(rows: Row[]): Promise<ValidationFile> {
+  let v: ValidationFile;
+  try {
+    v = JSON.parse(await readFile(VALIDATION_FILE, "utf8")) as ValidationFile;
+  } catch {
+    throw new Error(`Scorer validation missing: run biohybrid-validate to produce ${VALIDATION_FILE}`);
+  }
+  const errors: string[] = [];
+  if (!v.complete) errors.push("validation run is incomplete");
+  if (v.rubricVersion !== BIOHYBRID_RUBRIC_VERSION) errors.push(`validation rubric ${v.rubricVersion}`);
+  if (v.subjects.length !== v.subset.length || v.subjects.length < 3) errors.push(`validation covers ${v.subjects.length}/${v.subset.length} subjects`);
+  for (const sv of v.subjects) {
+    const row = rows.find((r) => r.s.slug === sv.slug);
+    if (!row) { errors.push(`${sv.slug}: not in corpus`); continue; }
+    if (row.r.inputSha256 !== sv.inputSha256) errors.push(`${sv.slug}: validated input hash differs from canonical result`);
+    for (const k of [...BIOHYBRID_CONFIG.dimensions.map((d) => d.key), "overall"]) {
+      const st = sv.stats[k];
+      if (!st || st.primary.n !== v.primaryRuns || st.cross.n !== v.crossRuns) errors.push(`${sv.slug}: ${k} trial counts wrong`);
+    }
+  }
+  if (errors.length) throw new Error(`Scorer validation check failed:\n${errors.join("\n")}`);
+  return v;
 }
 
 const DIM_SHORT: Record<string, string> = {
@@ -214,7 +241,7 @@ function bulletList(t: string, max: number): string[] {
 const f1 = (n: number) => n.toFixed(1);
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
-function buildPdf(rows: Row[]): Promise<void> {
+function buildPdf(rows: Row[], v: ValidationFile): Promise<void> {
   const ranked = [...rows].sort((a, b) => b.overall - a.overall);
   const A = ranked.filter((r) => r.group === "A");
   const B = ranked.filter((r) => r.group === "B");
@@ -235,8 +262,16 @@ function buildPdf(rows: Row[]): Promise<void> {
   doc.moveDown(1.2);
 
   const n = rows.length;
+  // Smallest interpretable overall difference: the larger of the test-retest bound (2.8 SD)
+  // and twice the between-subject spread of the cross-model gap (order could flip under another model).
+  const crossSpread = (() => {
+    const d = v.subjects.map((x) => x.stats.overall.crossDelta);
+    const m = mean(d);
+    return d.length > 1 ? Math.sqrt(d.reduce((a, b) => a + (b - m) ** 2, 0) / (d.length - 1)) : 0;
+  })();
+  const minDiff = Math.max(1, Math.ceil(2.8 * v.aggregate.overall.meanTestRetestSD), Math.ceil(2 * crossSpread));
   h1(doc, "Abstract");
-  p(doc, `BioHybridEval rates research code from biohybrid robotics and living-machine laboratories, together with the publication each repository accompanies, on seven weighted dimensions. Six dimensions measure transparency and reproducibility: disclosure of biological materials and data, resolvability of datasets and design files, availability of code and design files, traceability from reported results to code, specification of the construct or model, and reproducibility packaging. The seventh, weighted 25%, measures scientific-content rigor: whether the function of the biohybrid system, or of the model used to design it, is quantified and validated against controls or real measurements. The corpus is every distinct repository (${n}) listed in a public directory of biohybrid-robotics researchers, each pinned to an exact commit. ${A.length} subjects were evaluated with the open full text of their associated publication; ${B.length} had no open publication and were evaluated on repository evidence alone. Mean overall rating is ${f1(mean(rows.map((r) => r.overall)))} (range ${f1(ranked[ranked.length - 1].overall)}-${f1(ranked[0].overall)}); mean reproducibility rating ${f1(mean(rows.map((r) => r.rep)))}; mean function-rigor rating ${f1(mean(rows.map((r) => r.func)))}. Ratings are criterion-referenced judgements produced by a language-model pipeline from the supplied evidence. They are not probabilities, and no upstream code was executed.`);
+  p(doc, `BioHybridEval rates research code from biohybrid robotics and living-machine laboratories, together with the publication each repository accompanies, on seven weighted dimensions. Six dimensions measure transparency and reproducibility: disclosure of biological materials and data, resolvability of datasets and design files, availability of code and design files, traceability from reported results to code, specification of the construct or model, and reproducibility packaging. The seventh, weighted 25%, measures scientific-content rigor: whether the function of the biohybrid system, or of the model used to design it, is quantified and validated against controls or real measurements. The corpus is every distinct repository (${n}) listed in a public directory of biohybrid-robotics researchers, each pinned to an exact commit. ${A.length} subjects were evaluated with the open full text of their associated publication; ${B.length} had no open publication and were evaluated on repository evidence alone. Mean overall rating is ${f1(mean(rows.map((r) => r.overall)))} (range ${f1(ranked[ranked.length - 1].overall)}-${f1(ranked[0].overall)}); mean reproducibility rating ${f1(mean(rows.map((r) => r.rep)))}; mean function-rigor rating ${f1(mean(rows.map((r) => r.func)))}. Ratings are criterion-referenced judgements produced by a language-model pipeline from the supplied evidence. They are not probabilities, and no upstream code was executed. Re-scoring ${v.subjects.length} subjects showed a mean run-to-run SD of ${v.aggregate.overall.meanTestRetestSD.toFixed(1)} points in overall rating with the same model and a mean difference of ${f1(v.aggregate.overall.meanAbsCrossDelta)} points against a second vendor's model; the two models ordered subjects similarly (Pearson r = ${v.aggregate.overall.pearsonPrimaryVsCross ?? "n/a"}), and overall differences below about ${minDiff} points between subjects should not be interpreted.`);
 
   h1(doc, "1  Corpus");
   p(doc, `Subjects come from the Biohybrids directory (${DIRECTORY_URL}, data checked ${DIRECTORY_CHECKED_AT}), which lists ${24} researchers and their laboratories' public GitHub repositories, compiled from the speaker list of the 2026 biohybrid-robotics conference. The directory lists 21 repository entries; one (the nano-micromotor analysis tool) appears under two researchers, giving ${n} distinct repositories. Each repository was pinned to its default-branch HEAD commit on ${PINNED_ON}. The associated publication was identified from the repository README or description and matched in Europe PMC, Crossref or arXiv; the basis for each link is recorded in the catalogue. One link (the skeletal-muscle actuator repository) is inferred from the repository description because its README is empty.`);
@@ -245,7 +280,7 @@ function buildPdf(rows: Row[]): Promise<void> {
   h1(doc, "2  Method");
   p(doc, "For each subject an evaluation text was assembled: a header stating the repository, pinned commit, laboratory and publication link basis; the repository README, file tree and the first 3,000 characters of up to three leading source files, all read at the pinned commit; then the publication full text, the abstract, or nothing. The text is capped at 50,000 characters and its SHA-256 hash is recorded with every rating so the input can be verified. Publication text is not redistributed.");
   p(doc, "The text then passes through a four-stage pipeline built on claude-sonnet-4-6. (1) An extraction agent lists evidence items (positive, partial or missing), each with section and quoted span, and candidate identifiers. (2) Live GitHub signals are fetched for the repository: license, releases, tags, dependency manifests, tests and README depth. These reflect the live default branch at scoring time, not the pinned commit. (3) Identifiers found in the text or repository (DOIs, Zenodo records, GEO/SRA/ENA, DANDI, ModelDB and similar) are resolved against their registries. (4) A scoring agent rates the seven dimensions using the rubric guideposts, while a critic agent independently challenges positive evidence and unresolved identifiers; challenges are appended to the gaps. The weighted overall rating is recomputed from the dimension ratings in code rather than taken from the model.");
-  p(doc, "Each subject was scored once. The extraction stage reads the first 35,000 characters of the evaluation text and the scoring stage reads the first 20,000, so material late in long papers (for example data-availability statements after the references) can be missed. Ratings therefore reflect the supplied evidence as read by the pipeline.");
+  p(doc, "Each subject's canonical rating comes from a single pipeline run; scorer stability was measured separately on a subset (Section 4). The extraction stage reads the first 35,000 characters of the evaluation text and the scoring stage reads the first 20,000, so material late in long papers (for example data-availability statements after the references) can be missed. Ratings therefore reflect the supplied evidence as read by the pipeline.");
 
   h2(doc, "Rubric");
   table(doc, ["Dimension", "Weight", "Scores highly when"],
@@ -278,7 +313,34 @@ function buildPdf(rows: Row[]): Promise<void> {
   const nonApp = rows.filter((r) => r.func >= 45 && r.func <= 55).length;
   p(doc, `Across all ${n} subjects the lowest-rated dimension is "${weakest.d.label}" (mean ${f1(mean(rows.map((r) => r.dims[weakest.d.key])))}). Group A means overall ${f1(mean(A.map((r) => r.overall)))} versus ${f1(mean(B.map((r) => r.overall)))} for Group B; the difference partly reflects the larger body of evidence available for Group A and should not be read as a quality comparison between laboratories. ${nonApp} subjects received a function rating between 45 and 55, the band used for non-applicable or unquantified functional claims.`);
 
-  h1(doc, "4  Worked examples");
+  h1(doc, "4  Scorer validation");
+  const VA = v.subjects.filter((x) => x.group === "A").length, VB = v.subjects.length - VA;
+  const ag = v.aggregate;
+  p(doc, `To estimate how much of each rating reflects the evidence rather than run-to-run variation in the scorer, ${v.subjects.length} subjects were re-scored: within Group A (${VA}) and Group B (${VB}) separately, the lowest-, median- and highest-rated subject by canonical overall rating. Each was re-scored ${v.primaryRuns} times by the production scorer (${v.primaryModel}) to measure test-retest variation, and ${v.crossRuns} times by a model from a second vendor (${v.crossModel}) to measure cross-model agreement. Every trial used an identical scoring prompt rebuilt from the canonical records: the cached evaluation text (its SHA-256 checked against the hash recorded with the canonical rating), the canonical extracted evidence items and the canonical resolved identifiers. Repository signals were fetched once per subject and reused for all trials. Only the scoring stage was repeated; the canonical ratings in Section 3 were not changed.`);
+  p(doc, "SD is the sample standard deviation across the repeated runs of one subject, averaged over subjects; Max range is the largest spread between runs of one subject. Cross |diff| is the mean absolute difference between the two models' per-subject means, and Cross bias the signed mean difference (positive: the second model rated higher). Pearson r correlates the two models' per-subject means across the subset. Drift is the mean absolute difference between the re-scored mean and the canonical rating.", { size: 9.6, color: MUTED });
+  const vKeys = [...BIOHYBRID_CONFIG.dimensions.map((d) => d.key), "overall"];
+  const vLabel = (k: string) => (k === "overall" ? "Overall (weighted)" : BIOHYBRID_CONFIG.dimensions.find((d) => d.key === k)!.label);
+  const fr = (r: number | null) => (r == null ? "n/a" : r.toFixed(2));
+  h2(doc, "Agreement by dimension");
+  table(doc, ["Dimension", `SD (${v.primaryRuns} runs)`, "Max range", "Cross |diff|", "Cross bias", "Pearson r", "Drift"],
+    vKeys.map((k) => [vLabel(k), ag[k].meanTestRetestSD.toFixed(2), f1(ag[k].maxTestRetestRange), f1(ag[k].meanAbsCrossDelta), (ag[k].meanCrossDelta > 0 ? "+" : "") + f1(ag[k].meanCrossDelta), fr(ag[k].pearsonPrimaryVsCross), f1(ag[k].meanAbsCanonicalDrift)]),
+    [190, 50, 50, 55, 50, 50, 45], 8.2);
+  h2(doc, "Overall rating by subject");
+  table(doc, ["Subject (repository)", "Group", "Canonical", `${v.primaryModel} mean (SD)`, `${v.crossModel} mean (SD)`, "Diff"],
+    v.subjects.map((x) => { const o = x.stats.overall; return [x.repo, x.group, f1(x.canonical.overall), `${f1(o.primary.mean)} (${o.primary.sd.toFixed(1)})`, `${f1(o.cross.mean)} (${o.cross.sd.toFixed(1)})`, (o.crossDelta > 0 ? "+" : "") + f1(o.crossDelta)]; }),
+    [170, 38, 50, 80, 80, 40], 8.2);
+  const dimSorted = BIOHYBRID_CONFIG.dimensions.map((d) => ({ d, a: ag[d.key] })).sort((x, y) => y.a.meanTestRetestSD - x.a.meanTestRetestSD);
+  const crossSorted = BIOHYBRID_CONFIG.dimensions.map((d) => ({ d, a: ag[d.key] })).sort((x, y) => y.a.meanAbsCrossDelta - x.a.meanAbsCrossDelta);
+  const primOrder = [...v.subjects].sort((a, b) => b.stats.overall.primary.mean - a.stats.overall.primary.mean).map((x) => x.slug);
+  const crossOrder = [...v.subjects].sort((a, b) => b.stats.overall.cross.mean - a.stats.overall.cross.mean).map((x) => x.slug);
+  const sameTop = primOrder[0] === crossOrder[0], sameBottom = primOrder[primOrder.length - 1] === crossOrder[crossOrder.length - 1];
+  const pairs: Array<[number, number]> = [];
+  v.subjects.forEach((a, i) => v.subjects.slice(i + 1).forEach((b) => pairs.push([a.stats.overall.primary.mean - b.stats.overall.primary.mean, a.stats.overall.cross.mean - b.stats.overall.cross.mean])));
+  const concordant = pairs.filter(([x, y]) => x * y > 0).length;
+  p(doc, `With the same model and identical inputs the scoring stage was close to deterministic: the overall rating of a subject varied with a mean SD of ${ag.overall.meanTestRetestSD.toFixed(2)} points (largest run-to-run range ${f1(ag.overall.maxTestRetestRange)}), and the re-scored means differed from the canonical ratings by ${f1(ag.overall.meanAbsCanonicalDrift)} points on average. The least stable dimension was "${dimSorted[0].d.label}" (mean SD ${dimSorted[0].a.meanTestRetestSD.toFixed(2)}, largest range ${f1(dimSorted[0].a.maxTestRetestRange)}). This measures only the scoring stage; variation from re-running evidence extraction and identifier resolution was not measured.`);
+  p(doc, `The choice of scoring model mattered far more than repetition. ${v.crossModel} rated ${v.subjects.filter((x) => x.stats.overall.crossDelta > 0).length} of ${v.subjects.length} subjects higher overall, by ${f1(ag.overall.meanAbsCrossDelta)} points on average (signed bias ${(ag.overall.meanCrossDelta > 0 ? "+" : "") + f1(ag.overall.meanCrossDelta)}), with the largest disagreement on "${crossSorted[0].d.label}" (mean |diff| ${f1(crossSorted[0].a.meanAbsCrossDelta)}). The ordering was largely shared: Pearson r = ${fr(ag.overall.pearsonPrimaryVsCross)} for the overall rating, ${concordant} of ${pairs.length} subject pairs were ranked in the same order by both models, and the two models ${sameTop && sameBottom ? "agreed on which validated subject rated highest and which rated lowest" : sameTop ? "agreed on the highest-rated subject but not the lowest" : sameBottom ? "agreed on the lowest-rated subject but not the highest" : "agreed on neither the highest- nor the lowest-rated subject"}. The per-subject gap between models varied with an SD of ${crossSpread.toFixed(1)} points, so two subjects whose overall ratings differ by less than about ${minDiff} points (twice that spread) could swap order under another scoring model. Absolute rating levels are specific to the scoring model and should not be compared with ratings produced by a different model. With ${v.subjects.length} subjects, all correlation coefficients are imprecise.`);
+
+  h1(doc, "5  Worked examples");
   const ex = [A[0], A[A.length - 1], [...B].sort((a, b) => b.rep - a.rep)[0]].filter((x, i, arr) => x && arr.indexOf(x) === i);
   const exLabel = ["Highest overall rating with publication text", "Lowest overall rating with publication text", "Highest reproducibility rating on repository evidence alone"];
   ex.forEach((r, i) => {
@@ -289,7 +351,7 @@ function buildPdf(rows: Row[]): Promise<void> {
     if (gs.length) { doc.font(SERIF_I).fontSize(9.8).fillColor(MUTED).text("Gaps cited by the scorer", MARGIN, doc.y); bullets(doc, gs, 9.5); }
   });
 
-  h1(doc, "5  Catalogue of evaluated subjects");
+  h1(doc, "6  Catalogue of evaluated subjects");
   p(doc, "Each entry lists the pinned repository (linked), the associated publication and how it was linked, the evidence basis, all seven ratings, the input hash, and an excerpt of the scorer's summary, gaps and recommendations. The full record for each subject, including every evidence item and resolved identifier, is in the accompanying results file named after its slug.", { size: 10 });
   ranked.forEach((r, i) => {
     ensure(doc, 150);
@@ -304,9 +366,9 @@ function buildPdf(rows: Row[]): Promise<void> {
     if (recs.length) { doc.font(SERIF_I).fontSize(9.5).fillColor(MUTED).text("Recommendations", MARGIN, doc.y); bullets(doc, recs, 9.2); }
   });
 
-  h1(doc, "6  Limitations");
+  h1(doc, "7  Limitations");
   bullets(doc, [
-    "Ratings are produced by one language-model pipeline (claude-sonnet-4-6) in a single pass per subject. Test-retest and cross-model agreement were not measured for this corpus. Small differences between subjects (a few points) should not be interpreted.",
+    `Canonical ratings come from one language-model pipeline (claude-sonnet-4-6) in a single pass per subject. Scorer stability was measured on ${v.subjects.length} of ${n} subjects only (Section 4). The re-scoring repeated the scoring stage alone with the canonical extracted evidence, so variation from the extraction and identifier-resolution stages is not included. The cross-vendor comparison uses one second model, which rated systematically higher. Differences between subjects smaller than about ${minDiff} points in overall rating should not be interpreted.`,
     "Spot check: for four subjects (skeletal-muscle actuator, CL API documentation, SORS, xenobots) the author compared scorer statements about licenses, releases, CI and deposited files against the GitHub API and the inputs; they matched. The check found two identifier-extraction errors, both corrected before final scoring: Zenodo GitHub-badge numbers (which carry the GitHub repository id) were being read as Zenodo DOIs, and Crossref funder-registry IDs (10.13039/...) were being treated as data DOIs. The pipeline now drops both and, where a badge is present, substitutes the repository's real Zenodo archive DOI (for xenobots, 10.5281/zenodo.4435617). A related fix makes identifiers found only in repository files go through the same registry check as those in the paper text (previously they were listed as unverified). The two affected subjects were re-scored.",
     "No repository code was built or executed. Reproducibility ratings judge whether reproduction is documented and packaged, not whether it succeeds.",
     "Group B subjects were judged on README, file tree and leading source files only, and three of them are documentation or small utilities. Their ratings are not comparable to Group A ratings.",
@@ -317,9 +379,9 @@ function buildPdf(rows: Row[]): Promise<void> {
     "Scoring of a laboratory's code is not a judgement of its science. Paywalled papers could not be supplied, which lowers evidence availability rather than demonstrating missing disclosure.",
   ], 9.6);
 
-  h1(doc, "7  Records and availability");
+  h1(doc, "8  Records and availability");
   p(doc, `Per-subject results (rubric, input hash, all evidence items, resolved identifiers, dimension ratings and scorer text), a flat assessment table in CSV and JSON, and one RDF/Turtle assessment graph per subject are produced with this report. Each graph links a claim (the pinned repository) to eight assessments (seven dimensions plus overall) with the rating serialized as pk:hasScore = rating/100, assessor and generation time. These graphs are local records under the namespace ${NS}; they have not been signed or published to a nanopublication network. Rubric ${BIOHYBRID_RUBRIC_VERSION} is pre-1.0 and may change after validation.`);
-  p(doc, "Disclosure: the ratings, summaries and recommendations were generated with AI assistance (Anthropic Claude); a sample of scorer statements was checked against the inputs and repositories (Section 6). None of the evaluated repositories belongs to the author's GitHub account.", { size: 10 });
+  p(doc, "Disclosure: the ratings, summaries and recommendations were generated with AI assistance (Anthropic Claude); a sample of scorer statements was checked against the inputs and repositories (Section 7), and scorer stability was measured with repeated and cross-vendor scoring (Section 4). None of the evaluated repositories belongs to the author's GitHub account.", { size: 10 });
 
   // page numbers
   const range = doc.bufferedPageRange();
@@ -333,9 +395,10 @@ function buildPdf(rows: Row[]): Promise<void> {
 
 async function main() {
   const rows = await loadRows();
+  const validation = await loadValidation(rows);
   await writeRecords(rows);
   await mkdir(path.dirname(PDF_OUT), { recursive: true });
-  await buildPdf(rows);
+  await buildPdf(rows, validation);
   console.log(`Wrote ${rows.length} records and ${PDF_OUT}`);
 }
 
