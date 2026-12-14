@@ -1,0 +1,114 @@
+{
+  "method": "targeted maintainer review; Sonnet scoring + Opus validation",
+  "sourceCommit": "45f6f487b537a9408fb279beded3a2844e524cb9",
+  "rubricVersion": "1.0.1",
+  "originalUpdatedAt": "2026-06-13T16:34:45.162Z",
+  "review": {
+    "summary": "BindsNET v0.3.4 maintainer-feedback reassessment (2026-10-17). This is a pure-Python SNN library for machine-learning research, not a wetware/MEA study. Reviewed against the original Frontiers in Neuroinformatics 2018 paper plus commit-pinned repository (SHA 45f6f487b537a9408fb279beded3a2844e524cb9) and Zenodo record 20695116. Static source/documentation review only; CI was not independently executed and archived results are historical.",
+    "dimensions": [
+      {
+        "key": "dataStimulusScore",
+        "score": 78,
+        "rationale": "BindsNET is a simulation library with no wetware component, so electrode-count disambiguation requirements do not apply. Generative inputs are the relevant disclosure target. DATA.md (blob 2a0e5b3) enumerates every dataset and synthetic stimulus used by shipped examples: MNIST (torchvision wrapper, automatic download, Poisson encoding details including intensity scaling to 128 and PoissonEncoder time/dt), Atari Breakout/Space Invaders (ALE/gymnasium, preprocessing pipeline noted, pretrained artifact provenance stated), and the scaling-benchmark Poisson drive (U(0,100) Hz rates, N(0,1) weights, dt=1 ms, 1000 ms/run, n 250–10000). REPRODUCING.md (blob 88c71ee) adds exact CLI commands and seed for each shipped experiment. The paper itself additionally describes CIFAR-10 reservoir and Fashion-MNIST supervised examples. CIFAR-10 is listed in DATA.md only as an 'additional loader', not as a used-example with encoding details equivalent to those given for MNIST; the Fashion-MNIST supervised case is similarly underdocumented in DATA.md (no intensity or encoding specifics). Spoken MNIST, ALOV300++, and DAVIS loaders are catalogued. No accession IDs are needed for publicly downloadable standard datasets; the loaders are the access mechanism. Minor cap: Fashion-MNIST and CIFAR-10 (two paper case studies) lack the same per-dataset encoding parameter documentation that MNIST receives.",
+        "sources": [
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/DATA.md",
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/REPRODUCING.md"
+        ]
+      },
+      {
+        "key": "modelResolvabilityScore",
+        "score": 72,
+        "rationale": "CITATION.cff (blob e54f7d9) declares two Zenodo DOIs: concept DOI 10.5281/zenodo.20695115 and release DOI 10.5281/zenodo.20695116. The Zenodo API response (status 200) confirms the release record exists, lists version 0.3.4, publication date 2026-06-15, and a zip artifact (md5:d441269f47e32c90d7ea8a7ffa532522, 27.9 MB). The paper DOI 10.3389/fninf.2018.00089 is cited in CITATION.cff. No HTTP verification of the paper DOI or Zenodo concept DOI resolution was performed in this review, so blanket confirmation of every identifier cannot be made. The model is defined inline (no ModelDB/NeuroML-DB deposit), which is appropriate for a library; the inline specifications in models_spec.rst (blob 771de98) give equations and defaults sufficient for reconstruction. Upstream dataset URLs (yann.lecun.com/exdb/mnist, ALE URLs) are declared but not HTTP-verified here. Deduction for: unverified paper DOI resolution, unverified upstream dataset mirror stability, and absence of NeuroML/SONATA-format model deposit (not penalised heavily since inline spec is comprehensive).",
+        "sources": [
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/CITATION.cff",
+          "https://zenodo.org/api/records/20695116"
+        ]
+      },
+      {
+        "key": "simulatorCodeScore",
+        "score": 82,
+        "rationale": "Code is public on GitHub at a pinned commit (SHA 45f6f487b537a9408fb279beded3a2844e524cb9), archived on Zenodo (DOI 10.5281/zenodo.20695116, released 2026-06-15) under AGPL-3.0. pyproject.toml pins Python >=3.11,<3.14 and declares all dependencies with version ranges; poetry.lock (blob cf69b4d, 401933 bytes) provides exact locked versions (e.g., ale-py==0.12.1 visible in excerpt). CI is defined in .github/workflows/python-app.yml (blob f89dda1) covering Python 3.11, 3.12, 3.13 via matrix and Poetry 2.4.3. The Dockerfile (blob f3be6f2) targets python:3.14-slim with CUDA 13.0 torch wheels from the cu130 PyTorch index. README documents a benchmarking setup. Deductions: (a) pyproject.toml specifies torch>=2.14,<3 as an inequality, not an exact pin — the lockfile provides the actual pin but only an excerpt was available for review; (b) Dockerfile base is python:3.14-slim while pyproject.toml specifies requires-python <3.14, a static mismatch that represents a potential incompatibility — not confirmed as a build failure from this review; (c) no simulator-version pin is relevant (BindsNET IS the simulator); (d) docs and README are substantive but full ReadTheDocs build was not verified.",
+        "sources": [
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/pyproject.toml",
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/Dockerfile",
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/.github/workflows/python-app.yml",
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/poetry.lock",
+          "https://zenodo.org/api/records/20695116"
+        ]
+      },
+      {
+        "key": "modelTraceabilityScore",
+        "score": 80,
+        "rationale": "models_spec.rst (blob 771de98) traces every neuron model described in the paper (McCulloch-Pitts, IF, LIF, Izhikevich, adaptive-threshold LIF/DiehlAndCookNodes, SRM0, CSRM, Input) to their difference equations and default parameters, citing source files (bindsnet/network/nodes.py, bindsnet/learning/learning.py). Learning rules (PostPre, Hebbian, WeightDependentPostPre, DiehlAndCook, MSTDP/ET, Rmax) are similarly traced to their canonical papers and implementation files, with known deviations explicitly listed. REPRODUCING.md maps each paper claim to a model class, example script, and exact CLI command with seed. test/network/test_learning_rule_specs.py and test_mstdp_florian.py validate STDP and MSTDP implementations. test/repro/test_smoke_repro.py (blob 9b0c6a1) provides a seeded end-to-end smoke test asserting a pre-measured spike count (179). Data loading is handled through declared torchvision wrappers traceable in bindsnet/datasets/. Deductions: REPRODUCING.md marks batched ETH MNIST, supervised MNIST, convolutional MNIST, and reservoir MNIST as 'not measured here', so expected numeric outputs for those rows are absent; the benchmark's multi-simulator harness requires external simulators not bundled, limiting single-command traceability for that figure.",
+        "sources": [
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/docs/source/models_spec.rst",
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/REPRODUCING.md",
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/test/repro/test_smoke_repro.py"
+        ]
+      },
+      {
+        "key": "modelSpecScore",
+        "score": 81,
+        "rationale": "models_spec.rst provides complete mathematical specifications for all neuron types: LIF decay factor exp(-dt/tau), voltage update, reset, refractory masking; IF accumulator; McCulloch-Pitts stateless threshold; Izhikevich two-variable half-Euler update with excitatory/inhibitory parameterisation (a, b, c, d from Izhikevich 2003); SRM0 stochastic escape-rate formula; CurrentLIF with synaptic current decay; AdaptiveLIF with theta adaptation. Default parameters with units are stated for each (e.g., LIF: thresh=-52 mV, rest=-65 mV, reset=-65 mV, refrac=5, tc_decay=100 ms; STDP: tc_trace=20 ms). Learning rules are mapped to their source equations with deviations from published papers documented. Integrator is Euler (explicit first-order forward difference) with dt stated. Network-wide dt is set on the Network object; examples use dt=1.0 ms. Random seed control via torch.manual_seed is documented and tested. Deduction: random seeds for weight initialisation in reservoir/conv examples are not all explicitly pre-listed in the spec document (they are set via CLI --seed in REPRODUCING.md); some minor calibration details (e.g., tc_i_decay numeric default for CurrentLIF) are deferred to source code rather than stated in the RST.",
+        "sources": [
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/docs/source/models_spec.rst",
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/REPRODUCING.md"
+        ]
+      },
+      {
+        "key": "reproPackageScore",
+        "score": 72,
+        "rationale": "The package provides: pinned environment (poetry.lock with exact dependency versions, Python version bounds in pyproject.toml, Dockerfile for containerised runs), REPRODUCING.md with per-model CLI commands and seeds, DATA.md declaring all data sources with download instructions, CI via GitHub Actions (Python 3.11/3.12/3.13), and a seeded smoke-reproduction test (test_smoke_repro.py) asserting an exact pre-measured output (179 spikes). The Zenodo archive (DOI 10.5281/zenodo.20695116) provides a permanent snapshot. Deductions: (a) the main eth_mnist result (0.81/0.82 accuracy at 20000 training examples, seed 0, RTX 2070, ~7.8 h) is maintainer-reported and not independently verified in this review; (b) batched ETH MNIST, supervised MNIST, convolutional MNIST, and reservoir MNIST expected outputs are marked 'not measured here' in REPRODUCING.md; (c) the multi-simulator benchmark requires externally installed simulators (BRIAN2, PyNEST, ANNarchy, etc.) not bundled; (d) Dockerfile python:3.14-slim base conflicts with requires-python <3.14 — a static flag, not a confirmed execution failure; (e) checksums for intermediate figures are not provided.",
+        "sources": [
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/REPRODUCING.md",
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/.github/workflows/python-app.yml",
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/test/repro/test_smoke_repro.py",
+          "https://zenodo.org/api/records/20695116"
+        ]
+      },
+      {
+        "key": "neuralCodingScore",
+        "score": 50,
+        "rationale": "BindsNET is an infrastructure/library paper. Its research question is not 'how does this network encode information' but 'does this library correctly and efficiently simulate SNNs for ML use'. The applicability gate classifies this as N/A — infrastructure/platform. The paper reports classification accuracy figures (95% MNIST replication, 85% Fashion-MNIST SGD) as capability demonstrations, not as formal information-theoretic claims. These are engineering benchmarks showing the library works, not neural-coding analyses. No mutual information, Fisher information, RDM, manifold geometry, or formal decoding analysis is presented or claimed. The library does expose population-state observables (Monitor records spikes, voltages, weights at every timestep), provides encoding functions, and supports trial-structure via Pipeline — these are the relevant dimensions for the simulator-support track. However, no worked, runnable geometry or information-theory example is shipped (no script computing MI, decoding accuracy vs. Fisher bound, or manifold separability). Under rubric 0.3.0, a simulator/platform paper CAN score above 50 when it ships population-state exports plus a worked coding/geometry example; absent that worked example, the neutral ≈50 applies without penalty.",
+        "sources": [
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/REPRODUCING.md",
+          "https://github.com/BindsNET/bindsnet/blob/45f6f487b537a9408fb279beded3a2844e524cb9/DATA.md"
+        ]
+      }
+    ],
+    "findings": [
+      "Code publicly archived on Zenodo (DOI 10.5281/zenodo.20695116, status 200, v0.3.4, 2026-06-15) and pinned to commit SHA 45f6f487b537a9408fb279beded3a2844e524cb9.",
+      "DATA.md (blob 2a0e5b3) enumerates all datasets used by shipped examples with upstream URLs, loaders, preprocessing-to-spike pipeline details (especially complete for MNIST), and separates used-example datasets from additional loaders — consistent with the constraint to not label all loaders as shipped experiments.",
+      "REPRODUCING.md (blob 88c71ee) maps each paper claim to model class, example script, exact CLI command, and seed; four rows explicitly marked 'not measured here'; one result (eth_mnist, 0.81/0.82 accuracy) is maintainer-reported.",
+      "models_spec.rst (blob 771de98) gives full difference equations, default parameters with units, integrator (Euler, dt=1.0 ms), and known deviations from published papers for all neuron models and learning rules; references source files as authoritative.",
+      "CI workflow (blob f89dda1) covers Python 3.11, 3.12, 3.13 with Poetry 2.4.3; seeded smoke-reproduction test (blob 9b0c6a1) asserts EXPECTED_SPIKES=179 deterministically on CPU.",
+      "Poetry lockfile (blob cf69b4d, 401933 bytes) provides exact pinned dependency versions; ale-py==0.12.1 confirmed visible in excerpt.",
+      "CITATION.cff (blob e54f7d9) declares both concept DOI (10.5281/zenodo.20695115) and release DOI (10.5281/zenodo.20695116); Zenodo record metadata matches paper title, authors, and version.",
+      "Dockerfile (blob f3be6f2) uses python:3.14-slim base image; pyproject.toml specifies requires-python >=3.11,<3.14 — a static version-range conflict flagged as a potential incompatibility, not confirmed as a build failure from this static review.",
+      "AGPL-3.0 license declared in pyproject.toml and CITATION.cff; LICENSE file present in repository file listing.",
+      "Learning rules (PostPre, DiehlAndCook, MSTDP, MSTDPET, Rmax, WeightDependentPostPre) validated against canonical paper equations in test/network/test_learning_rule_specs.py and test/network/test_mstdp_florian.py.",
+      "No independent HTTP verification of paper DOI (10.3389/fninf.2018.00089), Zenodo concept DOI, or upstream dataset mirror URLs was performed in this review."
+    ],
+    "gaps": [
+      "Fashion-MNIST and CIFAR-10 (two paper case-study datasets) lack per-dataset encoding-parameter documentation in DATA.md equivalent to the MNIST entry (no intensity defaults or encoder specifics stated for those datasets).",
+      "Four REPRODUCING.md rows (batched ETH MNIST, supervised MNIST, convolutional MNIST, reservoir MNIST) carry 'not measured here' in the Expected output column; numeric accuracy figures for these experiments are not independently verified.",
+      "The multi-simulator benchmark (Figure 11 in the paper) requires external simulators (BRIAN2, PyNEST, ANNarchy, BRIAN2genn, Nengo) not bundled in the repository; single-command reproduction of the published benchmark figure is not possible from this package alone.",
+      "Dockerfile python:3.14-slim base image conflicts statically with pyproject.toml requires-python <3.14; whether this prevents a successful build is outside the scope of this static review.",
+      "Some CurrentLIFNodes parameter defaults (e.g., tc_i_decay numeric value) are deferred to source code rather than explicitly stated in models_spec.rst.",
+      "No worked runnable example computing a neural-coding or representation-geometry metric (mutual information, decoding accuracy, Fisher information, RDM) is shipped with the library.",
+      "HTTP resolution of all declared URLs and DOIs (paper, Zenodo concept, upstream dataset mirrors) was not independently verified in this review; resolution is assumed from available metadata."
+    ],
+    "recommendations": [
+      "Add encoding-parameter details for Fashion-MNIST and CIFAR-10 in DATA.md (intensity defaults, encoder type and settings) to match the MNIST entry's completeness.",
+      "Run and record expected numeric outputs for the four 'not measured here' REPRODUCING.md rows, or document a compute-time/hardware caveat so reviewers understand why they are omitted.",
+      "Either bundle a self-contained BindsNET-only timing script for the benchmark figure (avoiding the external-simulator dependency) or document the minimal external-simulator install steps in a dedicated BENCHMARK.md.",
+      "Resolve the Dockerfile python:3.14-slim vs. requires-python <3.14 conflict by either updating the base to python:3.13-slim or broadening the pyproject.toml upper bound and re-testing.",
+      "Explicitly state tc_i_decay and any other deferred CurrentLIFNodes defaults in models_spec.rst to make that model fully reconstructible without reading source code.",
+      "Consider shipping a short worked example script (e.g., computing decoding accuracy or MI on a small MNIST run) to move the library into the 'simulator/platform-support' scoring band above neutral on the neuralCodingScore dimension."
+    ]
+  },
+  "gate": {
+    "pass": true,
+    "issues": []
+  }
+}

@@ -18,6 +18,10 @@ tags:
     description: Author outreach + feedback tracking operations
   - name: reviewers
     description: Global reviewer candidate list + feedback tracking operations
+  - name: papers
+    description: Zenodo paper publishing platform (list / preview / publish depositions)
+  - name: neuro
+    description: Computational and biohybrid neuroscience paper evaluation operations (NeuroEval)
 paths:
   /healthz:
     get:
@@ -359,6 +363,176 @@ paths:
         "404":
           description: Not found
 
+  /neuro/evaluations/{id}/outreach:
+    get:
+      operationId: listNeuroOutreach
+      tags: [neuro-outreach]
+      summary: List outreach records (with feedback) for a neuro evaluation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of outreach records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Outreach"
+        "400":
+          description: Invalid evaluation id
+    post:
+      operationId: createNeuroOutreach
+      tags: [neuro-outreach]
+      summary: Create an outreach record for a neuro evaluation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OutreachInput"
+      responses:
+        "201":
+          description: Outreach created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Outreach"
+        "400":
+          description: Bad request
+        "404":
+          description: Evaluation not found
+
+  /neuro/evaluations/{id}/outreach/{outreachId}:
+    patch:
+      operationId: updateNeuroOutreach
+      tags: [neuro-outreach]
+      summary: Update a neuro outreach record (status, contact, notes)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: outreachId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OutreachUpdate"
+      responses:
+        "200":
+          description: Outreach updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Outreach"
+        "400":
+          description: Invalid id or request body
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteNeuroOutreach
+      tags: [neuro-outreach]
+      summary: Delete a neuro outreach record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: outreachId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "400":
+          description: Invalid id
+        "404":
+          description: Not found
+
+  /neuro/evaluations/{id}/outreach/{outreachId}/sync:
+    post:
+      operationId: syncNeuroOutreach
+      tags: [neuro-outreach]
+      summary: Pull the linked GitHub issue's state + comments into this neuro outreach record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: outreachId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Outreach synced with latest GitHub state + feedback
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Outreach"
+        "400":
+          description: Invalid id or not a GitHub-linked outreach record
+        "404":
+          description: Not found
+        "502":
+          description: Failed to reach GitHub
+
+  /neuro/evaluations/{id}/outreach/{outreachId}/feedback:
+    post:
+      operationId: addNeuroOutreachFeedback
+      tags: [neuro-outreach]
+      summary: Manually record a response (e.g. an email or forum reply) on a neuro outreach record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: outreachId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OutreachFeedbackInput"
+      responses:
+        "201":
+          description: Feedback recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Outreach"
+        "400":
+          description: Invalid id or request body
+        "404":
+          description: Not found
+
   /stats:
     get:
       operationId: getStats
@@ -452,7 +626,345 @@ paths:
         "404":
           description: Not found
 
+  /papers:
+    get:
+      operationId: listPapers
+      tags: [papers]
+      summary: List all paper depositions on the connected Zenodo account (drafts + published)
+      responses:
+        "200":
+          description: List of papers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Paper"
+        "500":
+          description: Zenodo not configured or unreachable
+
+  /papers/{id}:
+    get:
+      operationId: getPaper
+      tags: [papers]
+      summary: Get a single paper deposition with full metadata + files
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/PaperEnv"
+      responses:
+        "200":
+          description: Paper deposition
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Paper"
+        "404":
+          description: Not found
+
+  /papers/{id}/validate:
+    post:
+      operationId: validatePaper
+      tags: [papers]
+      summary: Run the Claude Opus publish-readiness gate over a paper's metadata (no side effects)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/PaperEnv"
+      responses:
+        "200":
+          description: Opus validation verdict
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OpusVerdict"
+        "404":
+          description: Not found
+
+  /papers/{id}/review:
+    post:
+      operationId: reviewPaper
+      tags: [papers]
+      summary: Run the internal Claude Opus scientific-merit review over a paper's content (no side effects)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/PaperEnv"
+      responses:
+        "200":
+          description: Scientific-merit review
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeritReview"
+        "404":
+          description: Not found
+        "422":
+          description: Paper has no readable content to review
+
+  /papers/{id}/publish:
+    post:
+      operationId: publishPaper
+      tags: [papers]
+      summary: Publish a draft paper to Zenodo (IRREVERSIBLE) behind a strict Opus gate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/PaperEnv"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PublishInput"
+      responses:
+        "200":
+          description: Published successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublishResult"
+        "400":
+          description: Missing confirmation
+        "404":
+          description: Not found
+        "422":
+          description: Opus gate blocked the publish
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublishResult"
+
+  /neuro/evaluations:
+    get:
+      operationId: listNeuroEvaluations
+      tags: [neuro]
+      summary: List all neuro evaluations
+      responses:
+        "200":
+          description: List of neuro evaluations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NeuroEvaluation"
+    post:
+      operationId: createNeuroEvaluation
+      tags: [neuro]
+      summary: Submit a computational-neuroscience paper URL for evaluation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EvaluationInput"
+      responses:
+        "201":
+          description: Neuro evaluation created and queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NeuroEvaluation"
+        "400":
+          description: Bad request
+
+  # NOTE: PDF upload (POST /neuro/evaluations/upload) is intentionally NOT in
+  # this spec. Orval cannot model a multipart binary (File/Blob) body — it emits
+  # `z.instanceof(File)` / `Blob` references that fail server-side typecheck (see
+  # the BioEval /evaluations/upload precedent). The browser posts uploads with
+  # native FormData instead; the route is implemented in routes/neuro/evaluations.ts.
+  /neuro/evaluations/{id}:
+    get:
+      operationId: getNeuroEvaluation
+      tags: [neuro]
+      summary: Get a single neuro evaluation with full results
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Neuro evaluation with results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NeuroEvaluation"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteNeuroEvaluation
+      tags: [neuro]
+      summary: Delete a neuro evaluation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /neuro/evaluations/{id}/rerun:
+    post:
+      operationId: rerunNeuroEvaluation
+      tags: [neuro]
+      summary: Re-run AI analysis on an existing neuro evaluation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Neuro evaluation updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NeuroEvaluation"
+
+  /neuro/evaluations/{id}/model-analyses:
+    get:
+      operationId: listNeuroModelAnalyses
+      tags: [neuro]
+      summary: List all model analyses for a neuro evaluation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of model analyses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NeuroModelAnalysis"
+    post:
+      operationId: createNeuroModelAnalysis
+      tags: [neuro]
+      summary: Submit simulation/model code for analysis against a neuro paper
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CodeAnalysisInput"
+      responses:
+        "201":
+          description: Model analysis created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NeuroModelAnalysis"
+
+  /neuro/evaluations/{id}/model-analyses/{analysisId}:
+    get:
+      operationId: getNeuroModelAnalysis
+      tags: [neuro]
+      summary: Get a specific model analysis
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: analysisId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Model analysis with segment breakdown
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NeuroModelAnalysis"
+        "404":
+          description: Not found
+
+  /neuro/stats:
+    get:
+      operationId: getNeuroStats
+      tags: [neuro]
+      summary: Get aggregate statistics across all neuro evaluations
+      responses:
+        "200":
+          description: Aggregate neuro stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NeuroEvaluationStats"
+
+  /segment-videos:
+    get:
+      operationId: searchSegmentVideos
+      tags: [code-analysis]
+      summary: Find YouTube videos illustrating a code-segment concept
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+        - name: max
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+            default: 3
+      responses:
+        "200":
+          description: Ranked list of matching videos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SegmentVideoList"
+        "400":
+          description: Missing or invalid query
+        "503":
+          description: Video search not configured (missing API key)
+
 components:
+  parameters:
+    PaperEnv:
+      name: env
+      in: query
+      required: false
+      description: Which Zenodo world the paper lives in. Defaults to production.
+      schema:
+        type: string
+        enum: [production, sandbox]
+        default: production
   schemas:
     HealthStatus:
       type: object
@@ -796,3 +1308,324 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Evaluation"
+
+    NeuroEvaluation:
+      type: object
+      required:
+        - id
+        - title
+        - status
+        - createdAt
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        paperUrl:
+          type: ["string", "null"]
+        pdfFilename:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [pending, analyzing, complete, error]
+        overallScore:
+          type: ["number", "null"]
+        # Dim 1: Data & Stimulus Disclosure (weight 0.15)
+        dataStimulusScore:
+          type: ["number", "null"]
+        # Dim 2: Dataset/Model Resolvability (weight 0.12)
+        modelResolvabilityScore:
+          type: ["number", "null"]
+        # Dim 3: Simulator & Code Availability (weight 0.12)
+        simulatorCodeScore:
+          type: ["number", "null"]
+        # Dim 4: Model-to-Code Traceability (weight 0.15)
+        modelTraceabilityScore:
+          type: ["number", "null"]
+        # Dim 5: Neural Model Spec Clarity (weight 0.14)
+        modelSpecScore:
+          type: ["number", "null"]
+        # Dim 6: Reproducibility Package Quality (weight 0.07)
+        reproPackageScore:
+          type: ["number", "null"]
+        # Dim 7: Neural-Coding / Information-Theoretic Rigor (weight 0.25)
+        neuralCodingScore:
+          type: ["number", "null"]
+        rubricVersion:
+          type: ["string", "null"]
+        summary:
+          type: ["string", "null"]
+        dataSourcesFound:
+          type: ["integer", "null"]
+        datasetsFound:
+          type: ["integer", "null"]
+        citationsFound:
+          type: ["integer", "null"]
+        findings:
+          type: ["string", "null"]
+        gaps:
+          type: ["string", "null"]
+        recommendations:
+          type: ["string", "null"]
+        # JSON string: ResolvedAccession[]
+        accessions:
+          type: ["string", "null"]
+        # JSON string: EvidenceItem[]
+        evidenceItems:
+          type: ["string", "null"]
+        codeRepoUrl:
+          type: ["string", "null"]
+        # JSON string: ModelSheet
+        modelSheet:
+          type: ["string", "null"]
+        # JSON string: RecordingMetricsSheet
+        recordingMetrics:
+          type: ["string", "null"]
+        # JSON string: SourceDataSheet (biohybrid/wetware electrode + culture provenance)
+        sourceData:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    NeuroModelAnalysis:
+      type: object
+      required:
+        - id
+        - neuroEvaluationId
+        - title
+        - status
+        - createdAt
+      properties:
+        id:
+          type: integer
+        neuroEvaluationId:
+          type: integer
+        title:
+          type: string
+        codeSnippet:
+          type: string
+        language:
+          type: string
+        status:
+          type: string
+          enum: [pending, analyzing, complete, error]
+        overallTraceability:
+          type: ["number", "null"]
+        summary:
+          type: ["string", "null"]
+        # JSON string: CodeSegment[] with paramSource classification
+        segments:
+          type: ["string", "null"]
+        # JSON string: TraceabilityRow[]
+        traceabilityMatrix:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    NeuroEvaluationStats:
+      type: object
+      required:
+        - totalEvaluations
+        - averageOverallScore
+        - averageDataStimulusScore
+        - statusBreakdown
+      properties:
+        totalEvaluations:
+          type: integer
+        averageOverallScore:
+          type: number
+        averageDataStimulusScore:
+          type: number
+        averageModelResolvabilityScore:
+          type: number
+        averageNeuralCodingScore:
+          type: number
+        statusBreakdown:
+          type: object
+          additionalProperties:
+            type: integer
+        recentEvaluations:
+          type: array
+          items:
+            $ref: "#/components/schemas/NeuroEvaluation"
+
+    PaperFile:
+      type: object
+      required: [filename, filesize]
+      properties:
+        filename:
+          type: string
+        filesize:
+          type: integer
+
+    PaperCreator:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        affiliation:
+          type: ["string", "null"]
+        orcid:
+          type: ["string", "null"]
+
+    Paper:
+      type: object
+      required: [id, environment, title, state, submitted, files]
+      properties:
+        id:
+          type: integer
+        environment:
+          type: string
+          enum: [production, sandbox]
+          description: Which Zenodo world this record lives in (sandbox and production ids may collide).
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        # Zenodo deposition state: unsubmitted | inprogress | done | error
+        state:
+          type: string
+        submitted:
+          type: boolean
+        doi:
+          type: ["string", "null"]
+        reservedDoi:
+          type: ["string", "null"]
+        conceptDoi:
+          type: ["string", "null"]
+        conceptRecid:
+          type: ["string", "null"]
+        version:
+          type: ["string", "null"]
+        publicationDate:
+          type: ["string", "null"]
+        uploadType:
+          type: ["string", "null"]
+        license:
+          type: ["string", "null"]
+        keywords:
+          type: array
+          items:
+            type: string
+        creators:
+          type: array
+          items:
+            $ref: "#/components/schemas/PaperCreator"
+        htmlUrl:
+          type: ["string", "null"]
+        recordUrl:
+          type: ["string", "null"]
+        files:
+          type: array
+          items:
+            $ref: "#/components/schemas/PaperFile"
+        createdAt:
+          type: ["string", "null"]
+        modifiedAt:
+          type: ["string", "null"]
+
+    OpusIssue:
+      type: object
+      required: [severity, field, problem, suggestedFix]
+      properties:
+        severity:
+          type: string
+          enum: [high, medium, low]
+        field:
+          type: string
+        problem:
+          type: string
+        suggestedFix:
+          type: string
+
+    OpusVerdict:
+      type: object
+      required: [verdict, issues, summary]
+      properties:
+        verdict:
+          type: string
+          enum: [pass, revise]
+        issues:
+          type: array
+          items:
+            $ref: "#/components/schemas/OpusIssue"
+        summary:
+          type: string
+
+    MeritCheck:
+      type: object
+      required: [key, label, status, rationale]
+      properties:
+        key:
+          type: string
+        label:
+          type: string
+        status:
+          type: string
+          enum: [yes, partial, no, unclear]
+        rationale:
+          type: string
+
+    MeritReview:
+      type: object
+      required: [checks, summary]
+      properties:
+        checks:
+          type: array
+          items:
+            $ref: "#/components/schemas/MeritCheck"
+        summary:
+          type: string
+
+    PublishInput:
+      type: object
+      required: [confirm]
+      properties:
+        confirm:
+          type: boolean
+          description: Must be true — publishing to Zenodo is irreversible.
+
+    PublishResult:
+      type: object
+      required: [published, verdict]
+      properties:
+        published:
+          type: boolean
+        doi:
+          type: ["string", "null"]
+        recordUrl:
+          type: ["string", "null"]
+        verdict:
+          $ref: "#/components/schemas/OpusVerdict"
+
+    SegmentVideo:
+      type: object
+      required: [videoId, title, url]
+      properties:
+        videoId:
+          type: string
+        title:
+          type: string
+        channelTitle:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        thumbnailUrl:
+          type: ["string", "null"]
+        url:
+          type: string
+    SegmentVideoList:
+      type: object
+      required: [query, videos]
+      properties:
+        query:
+          type: string
+        videos:
+          type: array
+          items:
+            $ref: "#/components/schemas/SegmentVideo"

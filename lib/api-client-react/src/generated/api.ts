@@ -25,14 +25,28 @@ import type {
   Evaluation,
   EvaluationInput,
   EvaluationStats,
+  GetPaperParams,
   HealthStatus,
+  MeritReview,
+  NeuroEvaluation,
+  NeuroEvaluationStats,
+  NeuroModelAnalysis,
+  OpusVerdict,
   Outreach,
   OutreachFeedbackInput,
   OutreachInput,
   OutreachUpdate,
+  Paper,
+  PublishInput,
+  PublishPaperParams,
+  PublishResult,
+  ReviewPaperParams,
   Reviewer,
   ReviewerInput,
-  ReviewerUpdate
+  ReviewerUpdate,
+  SearchSegmentVideosParams,
+  SegmentVideoList,
+  ValidatePaperParams
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -1161,6 +1175,447 @@ export const useAddOutreachFeedback = <TError = ErrorType<void>,
       return useMutation(getAddOutreachFeedbackMutationOptions(options));
     }
 
+export const getListNeuroOutreachUrl = (id: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}/outreach`
+}
+
+/**
+ * @summary List outreach records (with feedback) for a neuro evaluation
+ */
+export const listNeuroOutreach = async (id: number, options?: RequestInit): Promise<Outreach[]> => {
+
+  return customFetch<Outreach[]>(getListNeuroOutreachUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListNeuroOutreachQueryKey = (id: number,) => {
+    return [
+    `/api/neuro/evaluations/${id}/outreach`
+    ] as const;
+    }
+
+
+export const getListNeuroOutreachQueryOptions = <TData = Awaited<ReturnType<typeof listNeuroOutreach>>, TError = ErrorType<void>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listNeuroOutreach>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListNeuroOutreachQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listNeuroOutreach>>> = ({ signal }) => listNeuroOutreach(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listNeuroOutreach>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListNeuroOutreachQueryResult = NonNullable<Awaited<ReturnType<typeof listNeuroOutreach>>>
+export type ListNeuroOutreachQueryError = ErrorType<void>
+
+
+/**
+ * @summary List outreach records (with feedback) for a neuro evaluation
+ */
+
+export function useListNeuroOutreach<TData = Awaited<ReturnType<typeof listNeuroOutreach>>, TError = ErrorType<void>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listNeuroOutreach>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListNeuroOutreachQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateNeuroOutreachUrl = (id: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}/outreach`
+}
+
+/**
+ * @summary Create an outreach record for a neuro evaluation
+ */
+export const createNeuroOutreach = async (id: number,
+    outreachInput: OutreachInput, options?: RequestInit): Promise<Outreach> => {
+
+  return customFetch<Outreach>(getCreateNeuroOutreachUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      outreachInput,)
+  }
+);}
+
+
+
+
+export const getCreateNeuroOutreachMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createNeuroOutreach>>, TError,{id: number;data: BodyType<OutreachInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createNeuroOutreach>>, TError,{id: number;data: BodyType<OutreachInput>}, TContext> => {
+
+const mutationKey = ['createNeuroOutreach'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createNeuroOutreach>>, {id: number;data: BodyType<OutreachInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  createNeuroOutreach(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateNeuroOutreachMutationResult = NonNullable<Awaited<ReturnType<typeof createNeuroOutreach>>>
+    export type CreateNeuroOutreachMutationBody = BodyType<OutreachInput>
+    export type CreateNeuroOutreachMutationError = ErrorType<void>
+
+    /**
+ * @summary Create an outreach record for a neuro evaluation
+ */
+export const useCreateNeuroOutreach = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createNeuroOutreach>>, TError,{id: number;data: BodyType<OutreachInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createNeuroOutreach>>,
+        TError,
+        {id: number;data: BodyType<OutreachInput>},
+        TContext
+      > => {
+      return useMutation(getCreateNeuroOutreachMutationOptions(options));
+    }
+
+export const getUpdateNeuroOutreachUrl = (id: number,
+    outreachId: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}/outreach/${outreachId}`
+}
+
+/**
+ * @summary Update a neuro outreach record (status, contact, notes)
+ */
+export const updateNeuroOutreach = async (id: number,
+    outreachId: number,
+    outreachUpdate: OutreachUpdate, options?: RequestInit): Promise<Outreach> => {
+
+  return customFetch<Outreach>(getUpdateNeuroOutreachUrl(id,outreachId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      outreachUpdate,)
+  }
+);}
+
+
+
+
+export const getUpdateNeuroOutreachMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateNeuroOutreach>>, TError,{id: number;outreachId: number;data: BodyType<OutreachUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateNeuroOutreach>>, TError,{id: number;outreachId: number;data: BodyType<OutreachUpdate>}, TContext> => {
+
+const mutationKey = ['updateNeuroOutreach'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateNeuroOutreach>>, {id: number;outreachId: number;data: BodyType<OutreachUpdate>}> = (props) => {
+          const {id,outreachId,data} = props ?? {};
+
+          return  updateNeuroOutreach(id,outreachId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateNeuroOutreachMutationResult = NonNullable<Awaited<ReturnType<typeof updateNeuroOutreach>>>
+    export type UpdateNeuroOutreachMutationBody = BodyType<OutreachUpdate>
+    export type UpdateNeuroOutreachMutationError = ErrorType<void>
+
+    /**
+ * @summary Update a neuro outreach record (status, contact, notes)
+ */
+export const useUpdateNeuroOutreach = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateNeuroOutreach>>, TError,{id: number;outreachId: number;data: BodyType<OutreachUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateNeuroOutreach>>,
+        TError,
+        {id: number;outreachId: number;data: BodyType<OutreachUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpdateNeuroOutreachMutationOptions(options));
+    }
+
+export const getDeleteNeuroOutreachUrl = (id: number,
+    outreachId: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}/outreach/${outreachId}`
+}
+
+/**
+ * @summary Delete a neuro outreach record
+ */
+export const deleteNeuroOutreach = async (id: number,
+    outreachId: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteNeuroOutreachUrl(id,outreachId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteNeuroOutreachMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteNeuroOutreach>>, TError,{id: number;outreachId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteNeuroOutreach>>, TError,{id: number;outreachId: number}, TContext> => {
+
+const mutationKey = ['deleteNeuroOutreach'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteNeuroOutreach>>, {id: number;outreachId: number}> = (props) => {
+          const {id,outreachId} = props ?? {};
+
+          return  deleteNeuroOutreach(id,outreachId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteNeuroOutreachMutationResult = NonNullable<Awaited<ReturnType<typeof deleteNeuroOutreach>>>
+
+    export type DeleteNeuroOutreachMutationError = ErrorType<void>
+
+    /**
+ * @summary Delete a neuro outreach record
+ */
+export const useDeleteNeuroOutreach = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteNeuroOutreach>>, TError,{id: number;outreachId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteNeuroOutreach>>,
+        TError,
+        {id: number;outreachId: number},
+        TContext
+      > => {
+      return useMutation(getDeleteNeuroOutreachMutationOptions(options));
+    }
+
+export const getSyncNeuroOutreachUrl = (id: number,
+    outreachId: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}/outreach/${outreachId}/sync`
+}
+
+/**
+ * @summary Pull the linked GitHub issue's state + comments into this neuro outreach record
+ */
+export const syncNeuroOutreach = async (id: number,
+    outreachId: number, options?: RequestInit): Promise<Outreach> => {
+
+  return customFetch<Outreach>(getSyncNeuroOutreachUrl(id,outreachId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getSyncNeuroOutreachMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof syncNeuroOutreach>>, TError,{id: number;outreachId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof syncNeuroOutreach>>, TError,{id: number;outreachId: number}, TContext> => {
+
+const mutationKey = ['syncNeuroOutreach'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof syncNeuroOutreach>>, {id: number;outreachId: number}> = (props) => {
+          const {id,outreachId} = props ?? {};
+
+          return  syncNeuroOutreach(id,outreachId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SyncNeuroOutreachMutationResult = NonNullable<Awaited<ReturnType<typeof syncNeuroOutreach>>>
+
+    export type SyncNeuroOutreachMutationError = ErrorType<void>
+
+    /**
+ * @summary Pull the linked GitHub issue's state + comments into this neuro outreach record
+ */
+export const useSyncNeuroOutreach = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof syncNeuroOutreach>>, TError,{id: number;outreachId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof syncNeuroOutreach>>,
+        TError,
+        {id: number;outreachId: number},
+        TContext
+      > => {
+      return useMutation(getSyncNeuroOutreachMutationOptions(options));
+    }
+
+export const getAddNeuroOutreachFeedbackUrl = (id: number,
+    outreachId: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}/outreach/${outreachId}/feedback`
+}
+
+/**
+ * @summary Manually record a response (e.g. an email or forum reply) on a neuro outreach record
+ */
+export const addNeuroOutreachFeedback = async (id: number,
+    outreachId: number,
+    outreachFeedbackInput: OutreachFeedbackInput, options?: RequestInit): Promise<Outreach> => {
+
+  return customFetch<Outreach>(getAddNeuroOutreachFeedbackUrl(id,outreachId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      outreachFeedbackInput,)
+  }
+);}
+
+
+
+
+export const getAddNeuroOutreachFeedbackMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addNeuroOutreachFeedback>>, TError,{id: number;outreachId: number;data: BodyType<OutreachFeedbackInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addNeuroOutreachFeedback>>, TError,{id: number;outreachId: number;data: BodyType<OutreachFeedbackInput>}, TContext> => {
+
+const mutationKey = ['addNeuroOutreachFeedback'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addNeuroOutreachFeedback>>, {id: number;outreachId: number;data: BodyType<OutreachFeedbackInput>}> = (props) => {
+          const {id,outreachId,data} = props ?? {};
+
+          return  addNeuroOutreachFeedback(id,outreachId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddNeuroOutreachFeedbackMutationResult = NonNullable<Awaited<ReturnType<typeof addNeuroOutreachFeedback>>>
+    export type AddNeuroOutreachFeedbackMutationBody = BodyType<OutreachFeedbackInput>
+    export type AddNeuroOutreachFeedbackMutationError = ErrorType<void>
+
+    /**
+ * @summary Manually record a response (e.g. an email or forum reply) on a neuro outreach record
+ */
+export const useAddNeuroOutreachFeedback = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addNeuroOutreachFeedback>>, TError,{id: number;outreachId: number;data: BodyType<OutreachFeedbackInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof addNeuroOutreachFeedback>>,
+        TError,
+        {id: number;outreachId: number;data: BodyType<OutreachFeedbackInput>},
+        TContext
+      > => {
+      return useMutation(getAddNeuroOutreachFeedbackMutationOptions(options));
+    }
+
 export const getGetStatsUrl = () => {
 
 
@@ -1527,4 +1982,1166 @@ export const useDeleteReviewer = <TError = ErrorType<void>,
       > => {
       return useMutation(getDeleteReviewerMutationOptions(options));
     }
+
+export const getListPapersUrl = () => {
+
+
+
+
+  return `/api/papers`
+}
+
+/**
+ * @summary List all paper depositions on the connected Zenodo account (drafts + published)
+ */
+export const listPapers = async ( options?: RequestInit): Promise<Paper[]> => {
+
+  return customFetch<Paper[]>(getListPapersUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPapersQueryKey = () => {
+    return [
+    `/api/papers`
+    ] as const;
+    }
+
+
+export const getListPapersQueryOptions = <TData = Awaited<ReturnType<typeof listPapers>>, TError = ErrorType<void>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPapers>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPapersQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPapers>>> = ({ signal }) => listPapers({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPapers>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListPapersQueryResult = NonNullable<Awaited<ReturnType<typeof listPapers>>>
+export type ListPapersQueryError = ErrorType<void>
+
+
+/**
+ * @summary List all paper depositions on the connected Zenodo account (drafts + published)
+ */
+
+export function useListPapers<TData = Awaited<ReturnType<typeof listPapers>>, TError = ErrorType<void>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPapers>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListPapersQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetPaperUrl = (id: number,
+    params?: GetPaperParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/papers/${id}?${stringifiedParams}` : `/api/papers/${id}`
+}
+
+/**
+ * @summary Get a single paper deposition with full metadata + files
+ */
+export const getPaper = async (id: number,
+    params?: GetPaperParams, options?: RequestInit): Promise<Paper> => {
+
+  return customFetch<Paper>(getGetPaperUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPaperQueryKey = (id: number,
+    params?: GetPaperParams,) => {
+    return [
+    `/api/papers/${id}`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetPaperQueryOptions = <TData = Awaited<ReturnType<typeof getPaper>>, TError = ErrorType<void>>(id: number,
+    params?: GetPaperParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPaper>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPaperQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPaper>>> = ({ signal }) => getPaper(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPaper>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetPaperQueryResult = NonNullable<Awaited<ReturnType<typeof getPaper>>>
+export type GetPaperQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get a single paper deposition with full metadata + files
+ */
+
+export function useGetPaper<TData = Awaited<ReturnType<typeof getPaper>>, TError = ErrorType<void>>(
+ id: number,
+    params?: GetPaperParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPaper>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetPaperQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getValidatePaperUrl = (id: number,
+    params?: ValidatePaperParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/papers/${id}/validate?${stringifiedParams}` : `/api/papers/${id}/validate`
+}
+
+/**
+ * @summary Run the Claude Opus publish-readiness gate over a paper's metadata (no side effects)
+ */
+export const validatePaper = async (id: number,
+    params?: ValidatePaperParams, options?: RequestInit): Promise<OpusVerdict> => {
+
+  return customFetch<OpusVerdict>(getValidatePaperUrl(id,params),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getValidatePaperMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof validatePaper>>, TError,{id: number;params?: ValidatePaperParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof validatePaper>>, TError,{id: number;params?: ValidatePaperParams}, TContext> => {
+
+const mutationKey = ['validatePaper'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof validatePaper>>, {id: number;params?: ValidatePaperParams}> = (props) => {
+          const {id,params} = props ?? {};
+
+          return  validatePaper(id,params,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ValidatePaperMutationResult = NonNullable<Awaited<ReturnType<typeof validatePaper>>>
+
+    export type ValidatePaperMutationError = ErrorType<void>
+
+    /**
+ * @summary Run the Claude Opus publish-readiness gate over a paper's metadata (no side effects)
+ */
+export const useValidatePaper = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof validatePaper>>, TError,{id: number;params?: ValidatePaperParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof validatePaper>>,
+        TError,
+        {id: number;params?: ValidatePaperParams},
+        TContext
+      > => {
+      return useMutation(getValidatePaperMutationOptions(options));
+    }
+
+export const getReviewPaperUrl = (id: number,
+    params?: ReviewPaperParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/papers/${id}/review?${stringifiedParams}` : `/api/papers/${id}/review`
+}
+
+/**
+ * @summary Run the internal Claude Opus scientific-merit review over a paper's content (no side effects)
+ */
+export const reviewPaper = async (id: number,
+    params?: ReviewPaperParams, options?: RequestInit): Promise<MeritReview> => {
+
+  return customFetch<MeritReview>(getReviewPaperUrl(id,params),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getReviewPaperMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reviewPaper>>, TError,{id: number;params?: ReviewPaperParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof reviewPaper>>, TError,{id: number;params?: ReviewPaperParams}, TContext> => {
+
+const mutationKey = ['reviewPaper'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reviewPaper>>, {id: number;params?: ReviewPaperParams}> = (props) => {
+          const {id,params} = props ?? {};
+
+          return  reviewPaper(id,params,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReviewPaperMutationResult = NonNullable<Awaited<ReturnType<typeof reviewPaper>>>
+
+    export type ReviewPaperMutationError = ErrorType<void>
+
+    /**
+ * @summary Run the internal Claude Opus scientific-merit review over a paper's content (no side effects)
+ */
+export const useReviewPaper = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reviewPaper>>, TError,{id: number;params?: ReviewPaperParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof reviewPaper>>,
+        TError,
+        {id: number;params?: ReviewPaperParams},
+        TContext
+      > => {
+      return useMutation(getReviewPaperMutationOptions(options));
+    }
+
+export const getPublishPaperUrl = (id: number,
+    params?: PublishPaperParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/papers/${id}/publish?${stringifiedParams}` : `/api/papers/${id}/publish`
+}
+
+/**
+ * @summary Publish a draft paper to Zenodo (IRREVERSIBLE) behind a strict Opus gate
+ */
+export const publishPaper = async (id: number,
+    publishInput: PublishInput,
+    params?: PublishPaperParams, options?: RequestInit): Promise<PublishResult> => {
+
+  return customFetch<PublishResult>(getPublishPaperUrl(id,params),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      publishInput,)
+  }
+);}
+
+
+
+
+export const getPublishPaperMutationOptions = <TError = ErrorType<void | PublishResult>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof publishPaper>>, TError,{id: number;data: BodyType<PublishInput>;params?: PublishPaperParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof publishPaper>>, TError,{id: number;data: BodyType<PublishInput>;params?: PublishPaperParams}, TContext> => {
+
+const mutationKey = ['publishPaper'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof publishPaper>>, {id: number;data: BodyType<PublishInput>;params?: PublishPaperParams}> = (props) => {
+          const {id,data,params} = props ?? {};
+
+          return  publishPaper(id,data,params,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PublishPaperMutationResult = NonNullable<Awaited<ReturnType<typeof publishPaper>>>
+    export type PublishPaperMutationBody = BodyType<PublishInput>
+    export type PublishPaperMutationError = ErrorType<void | PublishResult>
+
+    /**
+ * @summary Publish a draft paper to Zenodo (IRREVERSIBLE) behind a strict Opus gate
+ */
+export const usePublishPaper = <TError = ErrorType<void | PublishResult>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof publishPaper>>, TError,{id: number;data: BodyType<PublishInput>;params?: PublishPaperParams}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof publishPaper>>,
+        TError,
+        {id: number;data: BodyType<PublishInput>;params?: PublishPaperParams},
+        TContext
+      > => {
+      return useMutation(getPublishPaperMutationOptions(options));
+    }
+
+export const getListNeuroEvaluationsUrl = () => {
+
+
+
+
+  return `/api/neuro/evaluations`
+}
+
+/**
+ * @summary List all neuro evaluations
+ */
+export const listNeuroEvaluations = async ( options?: RequestInit): Promise<NeuroEvaluation[]> => {
+
+  return customFetch<NeuroEvaluation[]>(getListNeuroEvaluationsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListNeuroEvaluationsQueryKey = () => {
+    return [
+    `/api/neuro/evaluations`
+    ] as const;
+    }
+
+
+export const getListNeuroEvaluationsQueryOptions = <TData = Awaited<ReturnType<typeof listNeuroEvaluations>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listNeuroEvaluations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListNeuroEvaluationsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listNeuroEvaluations>>> = ({ signal }) => listNeuroEvaluations({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listNeuroEvaluations>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListNeuroEvaluationsQueryResult = NonNullable<Awaited<ReturnType<typeof listNeuroEvaluations>>>
+export type ListNeuroEvaluationsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List all neuro evaluations
+ */
+
+export function useListNeuroEvaluations<TData = Awaited<ReturnType<typeof listNeuroEvaluations>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listNeuroEvaluations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListNeuroEvaluationsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateNeuroEvaluationUrl = () => {
+
+
+
+
+  return `/api/neuro/evaluations`
+}
+
+/**
+ * @summary Submit a computational-neuroscience paper URL for evaluation
+ */
+export const createNeuroEvaluation = async (evaluationInput: EvaluationInput, options?: RequestInit): Promise<NeuroEvaluation> => {
+
+  return customFetch<NeuroEvaluation>(getCreateNeuroEvaluationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      evaluationInput,)
+  }
+);}
+
+
+
+
+export const getCreateNeuroEvaluationMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createNeuroEvaluation>>, TError,{data: BodyType<EvaluationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createNeuroEvaluation>>, TError,{data: BodyType<EvaluationInput>}, TContext> => {
+
+const mutationKey = ['createNeuroEvaluation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createNeuroEvaluation>>, {data: BodyType<EvaluationInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createNeuroEvaluation(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateNeuroEvaluationMutationResult = NonNullable<Awaited<ReturnType<typeof createNeuroEvaluation>>>
+    export type CreateNeuroEvaluationMutationBody = BodyType<EvaluationInput>
+    export type CreateNeuroEvaluationMutationError = ErrorType<void>
+
+    /**
+ * @summary Submit a computational-neuroscience paper URL for evaluation
+ */
+export const useCreateNeuroEvaluation = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createNeuroEvaluation>>, TError,{data: BodyType<EvaluationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createNeuroEvaluation>>,
+        TError,
+        {data: BodyType<EvaluationInput>},
+        TContext
+      > => {
+      return useMutation(getCreateNeuroEvaluationMutationOptions(options));
+    }
+
+export const getGetNeuroEvaluationUrl = (id: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}`
+}
+
+/**
+ * @summary Get a single neuro evaluation with full results
+ */
+export const getNeuroEvaluation = async (id: number, options?: RequestInit): Promise<NeuroEvaluation> => {
+
+  return customFetch<NeuroEvaluation>(getGetNeuroEvaluationUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetNeuroEvaluationQueryKey = (id: number,) => {
+    return [
+    `/api/neuro/evaluations/${id}`
+    ] as const;
+    }
+
+
+export const getGetNeuroEvaluationQueryOptions = <TData = Awaited<ReturnType<typeof getNeuroEvaluation>>, TError = ErrorType<void>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getNeuroEvaluation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetNeuroEvaluationQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getNeuroEvaluation>>> = ({ signal }) => getNeuroEvaluation(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getNeuroEvaluation>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetNeuroEvaluationQueryResult = NonNullable<Awaited<ReturnType<typeof getNeuroEvaluation>>>
+export type GetNeuroEvaluationQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get a single neuro evaluation with full results
+ */
+
+export function useGetNeuroEvaluation<TData = Awaited<ReturnType<typeof getNeuroEvaluation>>, TError = ErrorType<void>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getNeuroEvaluation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetNeuroEvaluationQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getDeleteNeuroEvaluationUrl = (id: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}`
+}
+
+/**
+ * @summary Delete a neuro evaluation
+ */
+export const deleteNeuroEvaluation = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteNeuroEvaluationUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteNeuroEvaluationMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteNeuroEvaluation>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteNeuroEvaluation>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteNeuroEvaluation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteNeuroEvaluation>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteNeuroEvaluation(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteNeuroEvaluationMutationResult = NonNullable<Awaited<ReturnType<typeof deleteNeuroEvaluation>>>
+
+    export type DeleteNeuroEvaluationMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Delete a neuro evaluation
+ */
+export const useDeleteNeuroEvaluation = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteNeuroEvaluation>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteNeuroEvaluation>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteNeuroEvaluationMutationOptions(options));
+    }
+
+export const getRerunNeuroEvaluationUrl = (id: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}/rerun`
+}
+
+/**
+ * @summary Re-run AI analysis on an existing neuro evaluation
+ */
+export const rerunNeuroEvaluation = async (id: number, options?: RequestInit): Promise<NeuroEvaluation> => {
+
+  return customFetch<NeuroEvaluation>(getRerunNeuroEvaluationUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getRerunNeuroEvaluationMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof rerunNeuroEvaluation>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof rerunNeuroEvaluation>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['rerunNeuroEvaluation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof rerunNeuroEvaluation>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  rerunNeuroEvaluation(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RerunNeuroEvaluationMutationResult = NonNullable<Awaited<ReturnType<typeof rerunNeuroEvaluation>>>
+
+    export type RerunNeuroEvaluationMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Re-run AI analysis on an existing neuro evaluation
+ */
+export const useRerunNeuroEvaluation = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof rerunNeuroEvaluation>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof rerunNeuroEvaluation>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getRerunNeuroEvaluationMutationOptions(options));
+    }
+
+export const getListNeuroModelAnalysesUrl = (id: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}/model-analyses`
+}
+
+/**
+ * @summary List all model analyses for a neuro evaluation
+ */
+export const listNeuroModelAnalyses = async (id: number, options?: RequestInit): Promise<NeuroModelAnalysis[]> => {
+
+  return customFetch<NeuroModelAnalysis[]>(getListNeuroModelAnalysesUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListNeuroModelAnalysesQueryKey = (id: number,) => {
+    return [
+    `/api/neuro/evaluations/${id}/model-analyses`
+    ] as const;
+    }
+
+
+export const getListNeuroModelAnalysesQueryOptions = <TData = Awaited<ReturnType<typeof listNeuroModelAnalyses>>, TError = ErrorType<unknown>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listNeuroModelAnalyses>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListNeuroModelAnalysesQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listNeuroModelAnalyses>>> = ({ signal }) => listNeuroModelAnalyses(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listNeuroModelAnalyses>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListNeuroModelAnalysesQueryResult = NonNullable<Awaited<ReturnType<typeof listNeuroModelAnalyses>>>
+export type ListNeuroModelAnalysesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List all model analyses for a neuro evaluation
+ */
+
+export function useListNeuroModelAnalyses<TData = Awaited<ReturnType<typeof listNeuroModelAnalyses>>, TError = ErrorType<unknown>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listNeuroModelAnalyses>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListNeuroModelAnalysesQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateNeuroModelAnalysisUrl = (id: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}/model-analyses`
+}
+
+/**
+ * @summary Submit simulation/model code for analysis against a neuro paper
+ */
+export const createNeuroModelAnalysis = async (id: number,
+    codeAnalysisInput: CodeAnalysisInput, options?: RequestInit): Promise<NeuroModelAnalysis> => {
+
+  return customFetch<NeuroModelAnalysis>(getCreateNeuroModelAnalysisUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      codeAnalysisInput,)
+  }
+);}
+
+
+
+
+export const getCreateNeuroModelAnalysisMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createNeuroModelAnalysis>>, TError,{id: number;data: BodyType<CodeAnalysisInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createNeuroModelAnalysis>>, TError,{id: number;data: BodyType<CodeAnalysisInput>}, TContext> => {
+
+const mutationKey = ['createNeuroModelAnalysis'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createNeuroModelAnalysis>>, {id: number;data: BodyType<CodeAnalysisInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  createNeuroModelAnalysis(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateNeuroModelAnalysisMutationResult = NonNullable<Awaited<ReturnType<typeof createNeuroModelAnalysis>>>
+    export type CreateNeuroModelAnalysisMutationBody = BodyType<CodeAnalysisInput>
+    export type CreateNeuroModelAnalysisMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Submit simulation/model code for analysis against a neuro paper
+ */
+export const useCreateNeuroModelAnalysis = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createNeuroModelAnalysis>>, TError,{id: number;data: BodyType<CodeAnalysisInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createNeuroModelAnalysis>>,
+        TError,
+        {id: number;data: BodyType<CodeAnalysisInput>},
+        TContext
+      > => {
+      return useMutation(getCreateNeuroModelAnalysisMutationOptions(options));
+    }
+
+export const getGetNeuroModelAnalysisUrl = (id: number,
+    analysisId: number,) => {
+
+
+
+
+  return `/api/neuro/evaluations/${id}/model-analyses/${analysisId}`
+}
+
+/**
+ * @summary Get a specific model analysis
+ */
+export const getNeuroModelAnalysis = async (id: number,
+    analysisId: number, options?: RequestInit): Promise<NeuroModelAnalysis> => {
+
+  return customFetch<NeuroModelAnalysis>(getGetNeuroModelAnalysisUrl(id,analysisId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetNeuroModelAnalysisQueryKey = (id: number,
+    analysisId: number,) => {
+    return [
+    `/api/neuro/evaluations/${id}/model-analyses/${analysisId}`
+    ] as const;
+    }
+
+
+export const getGetNeuroModelAnalysisQueryOptions = <TData = Awaited<ReturnType<typeof getNeuroModelAnalysis>>, TError = ErrorType<void>>(id: number,
+    analysisId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getNeuroModelAnalysis>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetNeuroModelAnalysisQueryKey(id,analysisId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getNeuroModelAnalysis>>> = ({ signal }) => getNeuroModelAnalysis(id,analysisId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id && analysisId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getNeuroModelAnalysis>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetNeuroModelAnalysisQueryResult = NonNullable<Awaited<ReturnType<typeof getNeuroModelAnalysis>>>
+export type GetNeuroModelAnalysisQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get a specific model analysis
+ */
+
+export function useGetNeuroModelAnalysis<TData = Awaited<ReturnType<typeof getNeuroModelAnalysis>>, TError = ErrorType<void>>(
+ id: number,
+    analysisId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getNeuroModelAnalysis>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetNeuroModelAnalysisQueryOptions(id,analysisId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetNeuroStatsUrl = () => {
+
+
+
+
+  return `/api/neuro/stats`
+}
+
+/**
+ * @summary Get aggregate statistics across all neuro evaluations
+ */
+export const getNeuroStats = async ( options?: RequestInit): Promise<NeuroEvaluationStats> => {
+
+  return customFetch<NeuroEvaluationStats>(getGetNeuroStatsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetNeuroStatsQueryKey = () => {
+    return [
+    `/api/neuro/stats`
+    ] as const;
+    }
+
+
+export const getGetNeuroStatsQueryOptions = <TData = Awaited<ReturnType<typeof getNeuroStats>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getNeuroStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetNeuroStatsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getNeuroStats>>> = ({ signal }) => getNeuroStats({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getNeuroStats>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetNeuroStatsQueryResult = NonNullable<Awaited<ReturnType<typeof getNeuroStats>>>
+export type GetNeuroStatsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get aggregate statistics across all neuro evaluations
+ */
+
+export function useGetNeuroStats<TData = Awaited<ReturnType<typeof getNeuroStats>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getNeuroStats>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetNeuroStatsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getSearchSegmentVideosUrl = (params: SearchSegmentVideosParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/segment-videos?${stringifiedParams}` : `/api/segment-videos`
+}
+
+/**
+ * @summary Find YouTube videos illustrating a code-segment concept
+ */
+export const searchSegmentVideos = async (params: SearchSegmentVideosParams, options?: RequestInit): Promise<SegmentVideoList> => {
+
+  return customFetch<SegmentVideoList>(getSearchSegmentVideosUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getSearchSegmentVideosQueryKey = (params?: SearchSegmentVideosParams,) => {
+    return [
+    `/api/segment-videos`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getSearchSegmentVideosQueryOptions = <TData = Awaited<ReturnType<typeof searchSegmentVideos>>, TError = ErrorType<void>>(params: SearchSegmentVideosParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof searchSegmentVideos>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSearchSegmentVideosQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof searchSegmentVideos>>> = ({ signal }) => searchSegmentVideos(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof searchSegmentVideos>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type SearchSegmentVideosQueryResult = NonNullable<Awaited<ReturnType<typeof searchSegmentVideos>>>
+export type SearchSegmentVideosQueryError = ErrorType<void>
+
+
+/**
+ * @summary Find YouTube videos illustrating a code-segment concept
+ */
+
+export function useSearchSegmentVideos<TData = Awaited<ReturnType<typeof searchSegmentVideos>>, TError = ErrorType<void>>(
+ params: SearchSegmentVideosParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof searchSegmentVideos>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getSearchSegmentVideosQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
 

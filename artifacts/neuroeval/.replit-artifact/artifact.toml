@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/neuroeval/"
+title = "NeuroEval — Computational Neuroscience Paper Evaluator"
+version = "1.0.0"
+id = "artifacts/neuroeval"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/neuroeval/" ]
+localPort = 20589
+
+[services.development]
+run = "pnpm --filter @workspace/neuroeval run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/neuroeval", "run", "build" ]
+publicDir = "artifacts/neuroeval/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20589"
+BASE_PATH = "/neuroeval/"

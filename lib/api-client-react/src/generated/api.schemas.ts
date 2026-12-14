@@ -306,3 +306,303 @@ export interface EvaluationStats {
   recentEvaluations?: Evaluation[];
 }
 
+export type NeuroEvaluationStatus = typeof NeuroEvaluationStatus[keyof typeof NeuroEvaluationStatus];
+
+
+export const NeuroEvaluationStatus = {
+  pending: 'pending',
+  analyzing: 'analyzing',
+  complete: 'complete',
+  error: 'error',
+} as const;
+
+export interface NeuroEvaluation {
+  id: number;
+  title: string;
+  /** @nullable */
+  paperUrl?: string | null;
+  /** @nullable */
+  pdfFilename?: string | null;
+  status: NeuroEvaluationStatus;
+  /** @nullable */
+  overallScore?: number | null;
+  /** @nullable */
+  dataStimulusScore?: number | null;
+  /** @nullable */
+  modelResolvabilityScore?: number | null;
+  /** @nullable */
+  simulatorCodeScore?: number | null;
+  /** @nullable */
+  modelTraceabilityScore?: number | null;
+  /** @nullable */
+  modelSpecScore?: number | null;
+  /** @nullable */
+  reproPackageScore?: number | null;
+  /** @nullable */
+  neuralCodingScore?: number | null;
+  /** @nullable */
+  rubricVersion?: string | null;
+  /** @nullable */
+  summary?: string | null;
+  /** @nullable */
+  dataSourcesFound?: number | null;
+  /** @nullable */
+  datasetsFound?: number | null;
+  /** @nullable */
+  citationsFound?: number | null;
+  /** @nullable */
+  findings?: string | null;
+  /** @nullable */
+  gaps?: string | null;
+  /** @nullable */
+  recommendations?: string | null;
+  /** @nullable */
+  accessions?: string | null;
+  /** @nullable */
+  evidenceItems?: string | null;
+  /** @nullable */
+  codeRepoUrl?: string | null;
+  /** @nullable */
+  modelSheet?: string | null;
+  /** @nullable */
+  recordingMetrics?: string | null;
+  /** @nullable */
+  sourceData?: string | null;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export type NeuroModelAnalysisStatus = typeof NeuroModelAnalysisStatus[keyof typeof NeuroModelAnalysisStatus];
+
+
+export const NeuroModelAnalysisStatus = {
+  pending: 'pending',
+  analyzing: 'analyzing',
+  complete: 'complete',
+  error: 'error',
+} as const;
+
+export interface NeuroModelAnalysis {
+  id: number;
+  neuroEvaluationId: number;
+  title: string;
+  codeSnippet?: string;
+  language?: string;
+  status: NeuroModelAnalysisStatus;
+  /** @nullable */
+  overallTraceability?: number | null;
+  /** @nullable */
+  summary?: string | null;
+  /** @nullable */
+  segments?: string | null;
+  /** @nullable */
+  traceabilityMatrix?: string | null;
+  createdAt: string;
+  updatedAt?: string;
+}
+
+export type NeuroEvaluationStatsStatusBreakdown = {[key: string]: number};
+
+export interface NeuroEvaluationStats {
+  totalEvaluations: number;
+  averageOverallScore: number;
+  averageDataStimulusScore: number;
+  averageModelResolvabilityScore?: number;
+  averageNeuralCodingScore?: number;
+  statusBreakdown: NeuroEvaluationStatsStatusBreakdown;
+  recentEvaluations?: NeuroEvaluation[];
+}
+
+export interface PaperFile {
+  filename: string;
+  filesize: number;
+}
+
+export interface PaperCreator {
+  name: string;
+  /** @nullable */
+  affiliation?: string | null;
+  /** @nullable */
+  orcid?: string | null;
+}
+
+/**
+ * Which Zenodo world this record lives in (sandbox and production ids may collide).
+ */
+export type PaperEnvironment = typeof PaperEnvironment[keyof typeof PaperEnvironment];
+
+
+export const PaperEnvironment = {
+  production: 'production',
+  sandbox: 'sandbox',
+} as const;
+
+export interface Paper {
+  id: number;
+  /** Which Zenodo world this record lives in (sandbox and production ids may collide). */
+  environment: PaperEnvironment;
+  title: string;
+  /** @nullable */
+  description?: string | null;
+  state: string;
+  submitted: boolean;
+  /** @nullable */
+  doi?: string | null;
+  /** @nullable */
+  reservedDoi?: string | null;
+  /** @nullable */
+  conceptDoi?: string | null;
+  /** @nullable */
+  conceptRecid?: string | null;
+  /** @nullable */
+  version?: string | null;
+  /** @nullable */
+  publicationDate?: string | null;
+  /** @nullable */
+  uploadType?: string | null;
+  /** @nullable */
+  license?: string | null;
+  keywords?: string[];
+  creators?: PaperCreator[];
+  /** @nullable */
+  htmlUrl?: string | null;
+  /** @nullable */
+  recordUrl?: string | null;
+  files: PaperFile[];
+  /** @nullable */
+  createdAt?: string | null;
+  /** @nullable */
+  modifiedAt?: string | null;
+}
+
+export type OpusIssueSeverity = typeof OpusIssueSeverity[keyof typeof OpusIssueSeverity];
+
+
+export const OpusIssueSeverity = {
+  high: 'high',
+  medium: 'medium',
+  low: 'low',
+} as const;
+
+export interface OpusIssue {
+  severity: OpusIssueSeverity;
+  field: string;
+  problem: string;
+  suggestedFix: string;
+}
+
+export type OpusVerdictVerdict = typeof OpusVerdictVerdict[keyof typeof OpusVerdictVerdict];
+
+
+export const OpusVerdictVerdict = {
+  pass: 'pass',
+  revise: 'revise',
+} as const;
+
+export interface OpusVerdict {
+  verdict: OpusVerdictVerdict;
+  issues: OpusIssue[];
+  summary: string;
+}
+
+export type MeritCheckStatus = typeof MeritCheckStatus[keyof typeof MeritCheckStatus];
+
+
+export const MeritCheckStatus = {
+  yes: 'yes',
+  partial: 'partial',
+  no: 'no',
+  unclear: 'unclear',
+} as const;
+
+export interface MeritCheck {
+  key: string;
+  label: string;
+  status: MeritCheckStatus;
+  rationale: string;
+}
+
+export interface MeritReview {
+  checks: MeritCheck[];
+  summary: string;
+}
+
+export interface PublishInput {
+  /** Must be true — publishing to Zenodo is irreversible. */
+  confirm: boolean;
+}
+
+export interface PublishResult {
+  published: boolean;
+  /** @nullable */
+  doi?: string | null;
+  /** @nullable */
+  recordUrl?: string | null;
+  verdict: OpusVerdict;
+}
+
+export interface SegmentVideo {
+  videoId: string;
+  title: string;
+  /** @nullable */
+  channelTitle?: string | null;
+  /** @nullable */
+  description?: string | null;
+  /** @nullable */
+  thumbnailUrl?: string | null;
+  url: string;
+}
+
+export interface SegmentVideoList {
+  query: string;
+  videos: SegmentVideo[];
+}
+
+export type PaperEnvParameter = typeof PaperEnvParameter[keyof typeof PaperEnvParameter];
+
+
+export const PaperEnvParameter = {
+  production: 'production',
+  sandbox: 'sandbox',
+} as const;
+
+export type GetPaperParams = {
+/**
+ * Which Zenodo world the paper lives in. Defaults to production.
+ */
+env?: PaperEnvParameter;
+};
+
+export type ValidatePaperParams = {
+/**
+ * Which Zenodo world the paper lives in. Defaults to production.
+ */
+env?: PaperEnvParameter;
+};
+
+export type ReviewPaperParams = {
+/**
+ * Which Zenodo world the paper lives in. Defaults to production.
+ */
+env?: PaperEnvParameter;
+};
+
+export type PublishPaperParams = {
+/**
+ * Which Zenodo world the paper lives in. Defaults to production.
+ */
+env?: PaperEnvParameter;
+};
+
+export type SearchSegmentVideosParams = {
+/**
+ * @minLength 1
+ */
+q: string;
+/**
+ * @minimum 1
+ * @maximum 5
+ */
+max?: number;
+};
+

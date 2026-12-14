@@ -1,9 +1,13 @@
 // Fetches structured repository signals from the GitHub API so the scorer can
 // judge Code Availability / Reproducibility Package on concrete evidence rather
 // than guessing from README prose. Best-effort: returns null on any failure.
+//
+// Domain-agnostic: the in-repo source scan delegates identifier extraction to an
+// injected `extract` function (the registry adapter's extractor) so bio and neuro
+// pick up their own accession schemes.
 
 import { ReplitConnectors } from "@replit/connectors-sdk";
-import { extractAccessions } from "./accessionResolver";
+import type { AccessionCandidate } from "./types";
 
 const connectors = new ReplitConnectors();
 
@@ -51,21 +55,21 @@ export interface RepoSignals {
   accessions: string[];
 }
 
-// Read a small budget of likely data/provenance source files and scan them for
-// accession IDs and DOIs, so the review reflects the actual CODE — not just the
-// PDF. This is what catches datasets declared in e.g. src/.../datasets.py that a
-// PDF-only review would wrongly report as "no accessions provided".
+type ExtractFn = (text: string) => AccessionCandidate[];
+
 async function scanRepoSourceFiles(
   base: string,
   branch: string,
+  extract: ExtractFn,
 ): Promise<{ findings: string[]; accessions: string[]; scanned: number }> {
   const findings: string[] = [];
   const accessions = new Set<string>();
   const KEYWORDS = [
     "dataset", "data_source", "datasource", "accession", "sources", "citation",
     "reference", "provenance", "config", "param", "metadata", "manifest", "data",
+    "model", "stimulus", "stimuli", "neuron", "network", "simulation",
   ];
-  const EXT = /\.(py|json|ya?ml|toml|csv|tsv|md|txt|bib|r|jl|ipynb)$/i;
+  const EXT = /\.(py|json|ya?ml|toml|csv|tsv|md|txt|bib|r|jl|ipynb|hoc|mod|nml)$/i;
   try {
     const treeRes = await gh(`${base}/git/trees/${encodeURIComponent(branch)}?recursive=1`).catch(() => null);
     if (!treeRes?.ok) return { findings, accessions: [], scanned: 0 };
@@ -84,7 +88,7 @@ async function scanRepoSourceFiles(
       const blob = (await blobRes.json()) as { content?: string; encoding?: string };
       if (blob.encoding !== "base64" || !blob.content) continue;
       const content = Buffer.from(blob.content, "base64").toString("utf8");
-      const accs = extractAccessions(content);
+      const accs = extract(content);
       if (accs.length) {
         const uniq = [...new Set(accs.map((a) => a.identifier))];
         uniq.forEach((id) => accessions.add(id));
@@ -97,7 +101,7 @@ async function scanRepoSourceFiles(
   }
 }
 
-export async function fetchGithubRepoSignals(url: string | null): Promise<RepoSignals | null> {
+export async function fetchGithubRepoSignals(url: string | null, extract: ExtractFn): Promise<RepoSignals | null> {
   if (!url) return null;
   const parsed = parseRepo(url);
   if (!parsed) return null;
@@ -109,7 +113,6 @@ export async function fetchGithubRepoSignals(url: string | null): Promise<RepoSi
     if (!repoRes.ok) return null;
     const meta = (await repoRes.json()) as Record<string, unknown>;
 
-    // Run the remaining lookups in parallel; tolerate individual failures.
     const [readmeRes, contentsRes, releasesRes, tagsRes] = await Promise.all([
       gh(`${base}/readme`).catch(() => null),
       gh(`${base}/contents`).catch(() => null),
@@ -117,14 +120,12 @@ export async function fetchGithubRepoSignals(url: string | null): Promise<RepoSi
       gh(`${base}/tags?per_page=100`).catch(() => null),
     ]);
 
-    // README
     let readmeChars = 0;
     if (readmeRes?.ok) {
       const r = (await readmeRes.json()) as { size?: number; content?: string };
       readmeChars = r.size ?? 0;
     }
 
-    // Root contents → manifests, license file, tests dir, CI, Dockerfile
     const foundManifests: string[] = [];
     let hasTestsDir = false;
     let hasGithubDir = false;
@@ -144,7 +145,6 @@ export async function fetchGithubRepoSignals(url: string | null): Promise<RepoSi
       }
     }
 
-    // CI: check .github/workflows if .github exists
     let hasCI = false;
     if (hasGithubDir) {
       const wf = await gh(`${base}/contents/.github/workflows`).catch(() => null);
@@ -165,13 +165,10 @@ export async function fetchGithubRepoSignals(url: string | null): Promise<RepoSi
       license && license !== "NOASSERTION" ? license : hasLicenseFile ? "present (unrecognized)" : "none detected";
 
     const pushedAt = typeof meta.pushed_at === "string" ? meta.pushed_at : null;
-    const ageStr = pushedAt
-      ? `${pushedAt.slice(0, 10)} (${monthsSince(pushedAt)} months ago)`
-      : "unknown";
+    const ageStr = pushedAt ? `${pushedAt.slice(0, 10)} (${monthsSince(pushedAt)} months ago)` : "unknown";
 
-    // Scan in-repo source/config files for dataset accessions and DOIs.
     const defaultBranch = typeof meta.default_branch === "string" ? meta.default_branch : "main";
-    const srcScan = await scanRepoSourceFiles(base, defaultBranch);
+    const srcScan = await scanRepoSourceFiles(base, defaultBranch, extract);
     const srcLine = srcScan.findings.length
       ? `accession/DOI identifiers found inside repository source/config files (these are real IDs present in the code, not just the PDF) — ${srcScan.findings.slice(0, 6).join(" | ")}`
       : srcScan.scanned > 0

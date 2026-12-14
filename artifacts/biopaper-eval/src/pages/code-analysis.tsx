@@ -1,13 +1,14 @@
 import React, { useState, useMemo } from "react";
 import { useParams, Link } from "wouter";
-import { useGetCodeAnalysis, useGetEvaluation } from "@workspace/api-client-react";
+import { useGetCodeAnalysis, useGetEvaluation, useSearchSegmentVideos } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ChevronLeft, Database, BookOpen, AlertTriangle, FileCode2, LayoutList, FileText, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronLeft, Database, BookOpen, AlertTriangle, FileCode2, LayoutList, FileText, ChevronDown, ChevronUp, Video, ExternalLink, Loader2 } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { scoreTextBorder } from "@/lib/score-color";
 
 export interface CodeSegment {
@@ -34,6 +35,106 @@ export interface TraceabilityRow {
   confidence: string;
   status: "traceable" | "weak" | "unexplained" | "undisclosed";
   issues: string[];
+}
+
+function conceptVideoQuery(seg: CodeSegment): string {
+  const roleText = (seg.role || "").replace(/_/g, " ").trim();
+  const parts = [seg.label?.trim(), roleText].filter(Boolean) as string[];
+  const concept = parts.join(" ").trim() || "bioinformatics simulation";
+  return `${concept} explained tutorial`;
+}
+
+function conceptVideoSearchUrl(seg: CodeSegment): string {
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(conceptVideoQuery(seg))}`;
+}
+
+function SegmentVideoPopover({ seg, index }: { seg: CodeSegment; index: number }) {
+  const [open, setOpen] = useState(false);
+  const query = conceptVideoQuery(seg);
+  const { data, isLoading, isError } = useSearchSegmentVideos(
+    { q: query, max: 3 },
+    { query: { enabled: open, staleTime: 1000 * 60 * 60, retry: false } } as any,
+  );
+  const videos = data?.videos ?? [];
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          size="sm"
+          className="h-7 px-2 text-xs gap-1.5"
+          title="Find a video illustrating this concept"
+          data-testid={`segment-video-${index}`}
+        >
+          <Video className="w-3.5 h-3.5" /> Find a video
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-80 p-0">
+        <div className="px-3 py-2 border-b border-border">
+          <p className="text-xs font-semibold">Videos for this concept</p>
+          <p className="text-[11px] text-muted-foreground truncate" title={query}>{query}</p>
+        </div>
+        <div className="max-h-72 overflow-y-auto p-2" data-testid={`segment-video-results-${index}`}>
+          {isLoading ? (
+            <div className="flex items-center justify-center gap-2 py-6 text-xs text-muted-foreground">
+              <Loader2 className="w-4 h-4 animate-spin" /> Searching…
+            </div>
+          ) : isError ? (
+            <p className="px-1 py-4 text-xs text-muted-foreground">
+              In-app video search is unavailable right now. Use the YouTube link below.
+            </p>
+          ) : videos.length === 0 ? (
+            <p className="px-1 py-4 text-xs text-muted-foreground">
+              No videos found. Try the YouTube link below.
+            </p>
+          ) : (
+            <ul className="space-y-1.5">
+              {videos.map((v) => (
+                <li key={v.videoId}>
+                  <a
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex gap-2 rounded-md p-1.5 hover:bg-muted transition-colors"
+                    data-testid={`segment-video-${index}-result-${v.videoId}`}
+                  >
+                    {v.thumbnailUrl ? (
+                      <img
+                        src={v.thumbnailUrl}
+                        alt=""
+                        className="w-20 h-[45px] rounded object-cover flex-shrink-0 bg-muted"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-20 h-[45px] rounded bg-muted flex items-center justify-center flex-shrink-0">
+                        <Video className="w-4 h-4 text-muted-foreground" />
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-medium leading-tight line-clamp-2">{v.title}</p>
+                      {v.channelTitle ? (
+                        <p className="text-[10px] text-muted-foreground truncate mt-0.5">{v.channelTitle}</p>
+                      ) : null}
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <a
+          href={conceptVideoSearchUrl(seg)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-1.5 border-t border-border px-3 py-2 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+          data-testid={`segment-video-${index}-youtube`}
+        >
+          <ExternalLink className="w-3 h-3" /> Search on YouTube
+        </a>
+      </PopoverContent>
+    </Popover>
+  );
 }
 
 const PARAM_SOURCE_LABELS: Record<string, string> = {
@@ -264,9 +365,12 @@ export default function CodeAnalysisDetail() {
                         <span className="font-mono text-sm font-bold">{seg.label || `Segment ${i+1}`}</span>
                         <Badge variant="outline" className="capitalize text-[10px]">{seg.role?.replace(/_/g, ' ')}</Badge>
                       </div>
-                      <Badge variant={seg.confidence === 'high' ? 'default' : seg.confidence === 'medium' ? 'secondary' : 'outline'} className={seg.confidence === 'low' ? 'text-red-500 border-red-200' : ''}>
-                        {seg.confidence} Conf
-                      </Badge>
+                      <div className="flex items-center gap-2">
+                        <SegmentVideoPopover seg={seg} index={i} />
+                        <Badge variant={seg.confidence === 'high' ? 'default' : seg.confidence === 'medium' ? 'secondary' : 'outline'} className={seg.confidence === 'low' ? 'text-red-500 border-red-200' : ''}>
+                          {seg.confidence} Conf
+                        </Badge>
+                      </div>
                     </div>
                     <div className="grid md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-border">
                       <div className="md:col-span-3 bg-slate-950 p-4 overflow-x-auto">

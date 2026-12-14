@@ -243,7 +243,7 @@ export default function Dashboard() {
                 ? (
                     <TableRow>
                       <TableCell colSpan={10} className="text-center py-12 text-muted-foreground">
-                        No evaluations yet. <Link href="/" className="text-primary underline">Submit a paper</Link> to get started.
+                        No evaluations yet. <Link href="/evaluate" className="text-primary underline">Submit a paper</Link> to get started.
                       </TableCell>
                     </TableRow>
                   )

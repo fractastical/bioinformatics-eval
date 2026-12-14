@@ -1,0 +1,117 @@
+{
+  "method": "targeted maintainer review; Sonnet scoring + Opus validation",
+  "sourceCommit": "5af75d193bae5d43fad3fc87912ab22b53bf41d6",
+  "rubricVersion": "1.0.1",
+  "originalUpdatedAt": "2026-06-13T16:43:20.137Z",
+  "review": {
+    "summary": "Arbor (arXiv:1901.07454v1) is a performance-portable HPC library for multi-compartment neural network simulation. This reassessment covers the original paper plus the commit-pinned nsuite repository (sha 5af75d193bae5d43fad3fc87912ab22b53bf41d6). It is a static source/documentation review; simulations and CI were not independently executed. Arbor is a simulator/infrastructure paper with no empirical wetware data and no independent neural-coding scientific claims; it is N/A on the neural-coding dimension.",
+    "dimensions": [
+      {
+        "key": "dataStimulusScore",
+        "score": 62,
+        "rationale": "Arbor is a pure simulation library; there are no empirical recordings, MEA cultures, or external datasets. The relevant disclosure is therefore of generative inputs (driving currents, model parameters, initial conditions, configuration). The paper describes two benchmark models in prose: the 'ring' model (avg 130 compartments, Hodgkin-Huxley soma, passive dendrites, exponential synapses, 10,000 synapses/cell, one live connection) and the '10k connectivity' model (50 Hz synchronous firing, 10 ms or 20 ms minimum delay). The nsuite repository at the pinned commit provides concrete JSON parameter files for ring/small, ring/medium, ring/large, kway/small, kway/medium, kway/large (e.g., benchmarks/models/ring/medium.json; benchmarks/models/kway/medium.json) and the C++ parameter struct in parameters.hpp specifying defaults (dt=0.025 ms, duration=100 ms, min_delay=10 ms, num_cells=10). The ring.cpp source encodes morphology generation rules, random seeds (mt19937 seeded with gid), synapse placement, and mechanism choices inline. However, the paper's benchmark-specific configurations (e.g., exact cell counts for TABLE III, exact random seeds for the vectorization benchmark) are not fully pinned in a single reproducible config artifact: the paper states 'randomly generated cell morphologies with on average 130 compartments' without providing the exact JSON that reproduces that average. The dry-run parameters (87.5 Hz, 10 ms min-delay, 20 epochs) are stated in prose but not as a committed config file visible at this pinned sha. No external data accessions are needed or absent. Deductions: paper-specific benchmark parameter sets are partially prose-only; the vectorization benchmark configuration (TABLE I CPU specs) is hardware-described rather than as a committed config.",
+        "sources": [
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/benchmarks/models/ring/medium.json",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/benchmarks/models/kway/medium.json",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/benchmarks/engines/busyring/arbor/parameters.hpp",
+          "arXiv:1901.07454v1 §V.A (model descriptions in prose)"
+        ]
+      },
+      {
+        "key": "modelResolvabilityScore",
+        "score": 72,
+        "rationale": "The primary software artifact is cited as Zenodo DOI 10.5281/zenodo.1459679 (Arbor v0.1) with GitHub URL https://github.com/arbor-sim/arbor — both cited identifiers are present and the GitHub repository is publicly accessible. The nsuite benchmarking framework is publicly accessible at the pinned commit verified in this review. NEURON 7.6.2 is named and publicly available. No ModelDB/NeuroML-DB/DANDI accessions are cited (none are expected for a simulator paper). The paper cites reference [10] for the Zenodo release; HTTP resolution of the Zenodo DOI was not independently verified in this review (scope limitation, not confirmed absence). Ring.cpp and the JSON configs are present and internally self-consistent. Deduction: the exact paper benchmark outputs (TABLE III, IV, Fig. 5–8 raw data) have not been deposited as a data artifact; whether the v0.1 Zenodo archive matches the nsuite pinned commit has not been verified. NEURON comparison outputs are not archived.",
+        "sources": [
+          "arXiv:1901.07454v1 ref [10]: DOI 10.5281/zenodo.1459679",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/readme.md",
+          "https://github.com/arbor-sim/arbor (cited in paper)"
+        ]
+      },
+      {
+        "key": "simulatorCodeScore",
+        "score": 68,
+        "rationale": "Arbor's source code is publicly hosted on GitHub under an open-source license (HBP/CSCS). The Zenodo release (v0.1, DOI 10.5281/zenodo.1459679) provides a versioned, archived snapshot. The nsuite benchmarking suite is public at the verified pinned commit (5af75d1) with a CI workflow (.github/workflows/main.yml) specifying g++-10, cmake 3.22.x, ubuntu-20.04. The paper names Arbor version 0.1, NEURON version 7.6.2 with Python 3, CUDA 9.2, GCC 7.2.0 and GCC 6.2.0, and Cray MPI — hardware platform and compiler versions are stated. The nsuite gh.sh system file is present. Deductions: no pinned dependency manifest (e.g., Conan/vcpkg lockfile) for Arbor itself; no exact Cray MPI version pinned; the nsuite CI tests only the 'small' config (./run-bench.sh arbor --config=small), not the paper's medium/large benchmark configurations; no Zenodo archive for nsuite itself at this commit; CI execution success was not independently verified.",
+        "sources": [
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/.github/workflows/main.yml",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/systems/gh.sh",
+          "arXiv:1901.07454v1 §V.A.2 (software versions: Arbor 0.1, NEURON 7.6.2, CUDA 9.2, GCC 7.2.0/6.2.0)",
+          "arXiv:1901.07454v1 ref [10]: DOI 10.5281/zenodo.1459679"
+        ]
+      },
+      {
+        "key": "modelTraceabilityScore",
+        "score": 70,
+        "rationale": "The paper's ring model maps directly to benchmarks/engines/busyring/arbor/ring.cpp: the recipe class, morphology generation (branch_cell/complex_cell), HH on soma, passive dendrites, exponential synapses, spike threshold detector, and event generators are all present and traceable. The parameter struct in parameters.hpp matches the JSON configs for ring and kway models. The bench_config.sh and config.sh scripts link model configs to runner scripts. Validation models (rallpack1, cable-steadystate, rc-expsyn, rc-exp2syn-spike) are each in their own directory with parameter files, run scripts, and source. The paper's vectorization benchmark (Fig. 4) is described as 300 compartments, HH, 5,000 synapses — this does not exactly match a committed config in nsuite at this sha (the ring/medium.json uses depth=4, synapses=1); this specific benchmark configuration is not directly traceable to a committed file. The dry-run parameters (87.5 Hz, TABLE V) are prose-only with no corresponding committed JSON. The NEURON comparison runner (benchmarks/engines/busyring/neuron/run.py) is present. Deduction: the specific cell configuration producing 'avg 130 compartments' for TABLE III is not pinned as a committed parameter file; the vectorization and dry-run benchmark configs are not directly committed.",
+        "sources": [
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/benchmarks/engines/busyring/arbor/ring.cpp",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/benchmarks/engines/busyring/arbor/parameters.hpp",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/benchmarks/models/ring/medium.json",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/benchmarks/engines/busyring/neuron/run.py",
+          "arXiv:1901.07454v1 §V.A.3, §IV.C"
+        ]
+      },
+      {
+        "key": "modelSpecScore",
+        "score": 72,
+        "rationale": "The paper specifies the cable equation discretization (vertex-centered 1-D FVM, first-order axial flux), time integration (implicit Euler for voltages, state variables updated with updated voltage), Hines matrix solver, and operator-splitting scheme with full mathematical notation (Eq. 1–2). The benchmark models specify HH mechanisms on soma, passive conductance on dendrites, exponential synapses, threshold detection, and random morphology generation rules. In the nsuite code, random seeds are gid-seeded mt19937 (traceable in ring.cpp). The complex_cell function provides explicit ion-channel parameter values (NaV gbar=0.0499779, SK gbar=0.000733676, etc.). Default integration time step dt=0.025 ms is in parameters.hpp. Deductions: the specific morphology statistics reported in the paper (avg 130 compartments) are not pinned as a committed parameter set — they are an average over a random distribution whose exact seed and parameter combination is not fully committed in nsuite at this sha. The modcc transpiler is described conceptually but NMODL source files for the benchmark mechanisms (hh, pas, expsyn) are not visible in the nsuite tree (they are presumably part of the Arbor v0.1 distribution). The integrator for state variables other than implicit Euler is described as 'will depend upon the particular set of ODEs' without specifying what was used in the benchmarks.",
+        "sources": [
+          "arXiv:1901.07454v1 §II (Eq. 1–2, discretization, integration scheme)",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/benchmarks/engines/busyring/arbor/ring.cpp (complex_cell parameters)",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/benchmarks/engines/busyring/arbor/parameters.hpp (dt=0.025)"
+        ]
+      },
+      {
+        "key": "reproPackageScore",
+        "score": 48,
+        "rationale": "NSuite provides install-local.sh, run-bench.sh, run-validation.sh, and system configuration scripts for Daint-mc, Daint-gpu, Tave-knl, and other HPC systems. CI runs the small benchmark config on ubuntu-20.04 with gcc-10 and cmake 3.22.x. The ring and kway models have small/medium/large JSON configs, and scripts to generate and run benchmarks. Validation models include rallpack1, cable-steadystate, rc-expsyn, and rc-exp2syn-spike with reference outputs and comparison tooling. However: (1) the paper's specific benchmark configurations (TABLE III/IV, Fig. 5–8) are not committed as discrete reproducible configs with expected outputs; (2) the Cray HPC systems (Daint-mc/gpu, Tave-knl) are not publicly accessible, making those benchmark figures not practically reproducible; (3) no checksums or expected output values for TABLE III/IV are deposited; (4) the NEURON comparison requires a separately built NEURON 7.6.2; (5) CI was not independently executed and success is not confirmed. The validation suite is the strongest reproducibility asset, but the main benchmark results require restricted hardware.",
+        "sources": [
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/.github/workflows/main.yml",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/install-local.sh",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/run-bench.sh",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/systems/daint-mc.sh",
+          "https://github.com/arbor-sim/nsuite/blob/5af75d193bae5d43fad3fc87912ab22b53bf41d6/validation/rallpack1/README.md"
+        ]
+      },
+      {
+        "key": "neuralCodingScore",
+        "score": 50,
+        "rationale": "Arbor is a simulator/infrastructure paper. It makes no neural-coding, encoding, decoding, information-theoretic, representation-geometry, or closed-loop learning claims. The paper's scientific content is entirely about HPC performance (time-to-solution, weak/strong scaling, energy efficiency, memory footprint) and software engineering (vectorization, task scheduling, MPI overlapping). Per the applicability gate, this is a non-applicable infrastructure paper and receives the neutral score of ~50. No deduction is warranted for absence of mutual information or coding analyses — that is not the paper's research question.",
+        "sources": [
+          "arXiv:1901.07454v1 (entire paper — no neural-coding or information-theoretic claims present)"
+        ]
+      }
+    ],
+    "findings": [
+      "Arbor v0.1 is publicly released on Zenodo (DOI 10.5281/zenodo.1459679) and GitHub (arbor-sim/arbor); the nsuite benchmarking suite is public at verified pinned commit 5af75d1.",
+      "NSuite contains concrete implementations of both paper benchmark models: ring (busyring engine) and kway (10k-connectivity), with ring.cpp, parameters.hpp, and JSON config files at small/medium/large scales.",
+      "The ring.cpp source provides full traceable implementations of the recipe, morphology generation (branch_cell, complex_cell), HH/passive mechanisms, exponential synapses, spike detectors, random seeds (mt19937 seeded by gid), and MPI/GPU context setup.",
+      "Paper software versions are stated: Arbor 0.1, NEURON 7.6.2 with Python 3, CUDA 9.2, GCC 7.2.0/6.2.0, Cray MPI; compiler and hardware are documented in TABLE I and TABLE II.",
+      "CI workflow (.github/workflows/main.yml) is present and runs the small benchmark configuration on ubuntu-20.04 with g++-10 and cmake 3.22.x.",
+      "Validation suite covers rallpack1, cable-steadystate, rc-expsyn, and rc-exp2syn-spike with parameter files, run scripts, and reference-output comparison tooling.",
+      "Cable equation, FVM discretization, implicit Euler integration, and Hines matrix solver are mathematically specified in §II with full equations.",
+      "The paper explicitly notes that full validation is ongoing work to be made available online; brief validation of voltage traces and spike trains is described in prose."
+    ],
+    "gaps": [
+      "The exact JSON parameter configuration that reproduces the paper's 'average 130 compartment' ring benchmark (TABLE III) is not committed as a discrete file in the nsuite pinned tree; the paper's benchmark config is partially reconstructable from defaults but not fully pinned.",
+      "Vectorization benchmark configuration (Fig. 4: 300 compartments, HH, 5,000 synapses) is described only in prose and does not correspond to a committed config file in the nsuite tree at this sha.",
+      "Dry-run benchmark parameters (87.5 Hz firing rate, TABLE V) are prose-only and not committed as a reproducible config artifact.",
+      "Raw benchmark output data (TABLE III, IV, Fig. 5–8 numerical values) are not deposited as a data artifact; reproduction requires access to restricted Cray HPC systems (Daint-mc, Daint-gpu, Tave-knl).",
+      "NMODL mechanism source files for the benchmark mechanisms (hh, pas, expsyn) are not visible in the nsuite tree; they are part of the Arbor distribution but their exact versions used in v0.1 benchmarks are not pinned in nsuite.",
+      "No pinned dependency manifest for Arbor v0.1 itself; Cray MPI version is unstated.",
+      "HTTP resolution of Zenodo DOI 10.5281/zenodo.1459679 and GitHub URLs was not independently verified in this static review (scope limitation).",
+      "Whether the nsuite pinned commit corresponds to the exact benchmark scripts used for the paper's results has not been confirmed; the paper predates the nsuite CI configuration."
+    ],
+    "recommendations": [
+      "Deposit a committed JSON parameter file (or a dedicated paper-benchmark config directory) that exactly reproduces the 130-compartment ring and 10k-connectivity benchmarks from TABLE III/IV, including the specific random seed or morphology generation parameters.",
+      "Add a committed config for the vectorization benchmark (300 compartments, HH, 5,000 synapses) referenced in Fig. 4 so it is traceable from paper to code.",
+      "Archive the raw benchmark output data (TABLE III, IV, Fig. 5–8) as a Zenodo data deposit with a DOI, so historical results are citable even if HPC systems change.",
+      "Pin the Cray MPI version and add it to the TABLE II software documentation or a requirements file.",
+      "Tag or archive the nsuite version used for the paper's benchmarks on Zenodo to create a citable, versioned snapshot of the benchmark suite alongside the Arbor v0.1 release.",
+      "Include the NMODL source files for hh, pas, and expsyn (as used in v0.1) in the nsuite tree or reference their exact file paths in the Arbor v0.1 Zenodo archive."
+    ]
+  },
+  "gate": {
+    "pass": true,
+    "issues": []
+  }
+}

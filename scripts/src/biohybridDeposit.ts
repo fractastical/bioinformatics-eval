@@ -35,7 +35,8 @@ const REC_DIR = path.join(ROOT, "scripts/biohybrideval");
 const ZIP_PATH = "/tmp/biohybrideval-records.zip";
 const PDF_FILENAME = "BioHybridEval-Report.pdf";
 const ZIP_FILENAME = "biohybrideval-records.zip";
-const REPORT_EDITION = "0.1.1";
+const REPORT_EDITION = "0.1.2";
+const CONCEPT_DOI = "10.5281/zenodo.25131011";
 // First published production record (v0.1.0). Production deposits chain new versions under its concept.
 const CANONICAL_PRODUCTION_RECORD = 25131012;
 const SOURCE_REPO = "https://github.com/fractastical/bioinformatics-eval";
@@ -51,7 +52,7 @@ function buildMetadata(commit: string): ZenodoMetadata {
     publication_type: "report",
     title: "BioHybridEval: Reproducibility and Function-Validation Ratings for Biohybrid Robotics Code and Publications",
     description: [
-      `<p>BioHybridEval rates research code from biohybrid robotics and living-machine laboratories, together with the publication each repository accompanies, on seven weighted dimensions (rubric ${BIOHYBRID_RUBRIC_VERSION}). The report presents ratings in tables and figures: a ranked chart of overall, reproducibility and function ratings per repository, a dimension-by-repository heatmap, and a cross-model comparison from the scorer-validation study. Six dimensions measure transparency and reproducibility: disclosure of biological materials and data, resolvability of datasets and design files, availability of code and design files, traceability from reported results to code, specification of the construct or model, and reproducibility packaging. The seventh, weighted 25%, measures whether the function of the biohybrid system, or of the model used to design it, is quantified and validated against controls or real measurements.</p>`,
+      `<p>BioHybridEval rates research code from biohybrid robotics and living-machine laboratories, together with the publication each repository accompanies, on seven weighted dimensions (rubric ${BIOHYBRID_RUBRIC_VERSION}). The report presents ratings in tables and figures: a ranked chart of overall, reproducibility and function ratings per repository, a dimension-by-repository heatmap, and a cross-model comparison from the scorer-validation study, with a reference list covering every evaluated publication, data source and model. Six dimensions measure transparency and reproducibility: disclosure of biological materials and data, resolvability of datasets and design files, availability of code and design files, traceability from reported results to code, specification of the construct or model, and reproducibility packaging. The seventh, weighted 25%, measures whether the function of the biohybrid system, or of the model used to design it, is quantified and validated against controls or real measurements.</p>`,
       `<p>The corpus is every distinct public repository (${CORPUS.length}) listed in the Biohybrids researcher directory (${DIRECTORY_URL}), each pinned to an exact commit. Subjects with an open-access publication were evaluated with its full text; the others on repository evidence alone (with the abstract where the paper is paywalled), and the two groups are ranked separately. Ratings were produced by a language-model pipeline (Anthropic claude-sonnet-4-6) with live identifier resolution against Crossref, DataCite and biological data registries. A scorer-validation study re-scored ${v.subjects.length} stratified subjects three times with the same model and twice with a second vendor's model (OpenAI gpt-5.4). Ratings are criterion-referenced judgements of the supplied evidence, not probabilities; no repository code was executed.</p>`,
       `<p>Files: the report PDF, and a records archive containing per-subject result files (all evidence items, resolved identifiers, dimension ratings and scorer text, plus the SHA-256 of each evaluation input), the assessment table in CSV and JSON, the scorer-validation results, and one RDF/Turtle assessment graph per subject. Publication full texts are not redistributed. The evaluation code is available at ${SOURCE_REPO} (commit ${commit}).</p>`,
       `<p>Licence: the report and the records are released under CC BY 4.0. Short quoted spans from evaluated publications and repositories appear in the records as evidence and remain the property of their authors. The evaluation software is separately licensed under MIT in the linked repository. The ratings, summaries and recommendations were generated with AI assistance (Anthropic Claude).</p>`,
@@ -72,10 +73,13 @@ function buildMetadata(commit: string): ZenodoMetadata {
   };
 }
 
-function makeRecordsZip(): Buffer {
+function makeRecordsZip(versionDoi: string, commit: string): Buffer {
   if (fs.existsSync(ZIP_PATH)) fs.rmSync(ZIP_PATH);
   const readme = [
     "BioHybridEval records (report edition " + REPORT_EDITION + ", rubric " + BIOHYBRID_RUBRIC_VERSION + ")",
+    "Zenodo: doi:" + versionDoi + " (this version); doi:" + CONCEPT_DOI + " (all versions).",
+    "Companion report: BioHybridEval-Report.pdf in the same Zenodo record.",
+    "Evaluation code: " + SOURCE_REPO + " at commit " + commit + ".",
     "",
     "results/<slug>.json            full per-subject record (evidence items, identifiers, ratings, scorer text, input SHA-256)",
     "biohybrideval-assessments.*    one row per subject: ratings, group, evidence basis, pinned commit",
@@ -130,11 +134,6 @@ async function main() {
   const ci = args.indexOf("--commit");
   const commit = ci !== -1 ? args[ci + 1] : "";
   if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error("--commit <40-char sha of the pushed GitHub commit> is required");
-  if (!fs.existsSync(PDF_PATH)) throw new Error(`Missing ${PDF_PATH}; run biohybrid-report first.`);
-  const pdf = fs.readFileSync(PDF_PATH);
-  const zip = makeRecordsZip();
-  console.log(`PDF ${(pdf.length / 1024).toFixed(0)} KB; records zip ${(zip.length / 1024).toFixed(0)} KB`);
-
   const metadata = buildMetadata(commit);
   console.log("Running Opus gate (draft mode: blocks on HIGH)...");
   const v = await validateForPublish(metadata);
@@ -149,6 +148,17 @@ async function main() {
   } else {
     ({ id, bucketUrl } = await client.createDraft());
   }
+  // The report and records must carry their own address: rebuild the report with the
+  // reserved version DOI and the code commit, and check both appear in the PDF.
+  const reservedDoi = (await client.getDeposition(id)).reservedDoi;
+  if (!reservedDoi) throw new Error(`Draft #${id} has no reserved DOI; cannot build an addressed report.`);
+  execFileSync("pnpm", ["run", "biohybrid-report"], { cwd: path.join(ROOT, "scripts"), stdio: "inherit",
+    env: { ...process.env, BIOHYBRID_REPORT_DOI: reservedDoi, BIOHYBRID_CODE_COMMIT: commit } });
+  const pdfText = execFileSync("pdftotext", [PDF_PATH, "-"]).toString().replace(/\s+/g, "");
+  if (!pdfText.includes(reservedDoi) || !pdfText.includes(commit)) throw new Error("Rebuilt report does not print its DOI and commit.");
+  const pdf = fs.readFileSync(PDF_PATH);
+  const zip = makeRecordsZip(reservedDoi, commit);
+  console.log(`Reserved DOI ${reservedDoi}; PDF ${(pdf.length / 1024).toFixed(0)} KB; records zip ${(zip.length / 1024).toFixed(0)} KB`);
   await client.uploadFile(bucketUrl, PDF_FILENAME, pdf);
   await client.uploadFile(bucketUrl, ZIP_FILENAME, zip);
   await client.updateMetadata(id, metadata);

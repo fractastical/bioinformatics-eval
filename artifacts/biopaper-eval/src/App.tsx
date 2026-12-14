@@ -9,6 +9,8 @@ import EvaluationDetail from "@/pages/evaluation-detail";
 import CodeAnalysisDetail from "@/pages/code-analysis";
 import Dashboard from "@/pages/dashboard";
 import Reviewers from "@/pages/reviewers";
+import Papers from "@/pages/papers";
+import PaperDetail from "@/pages/paper-detail";
 import Layout from "@/components/layout";
 
 const queryClient = new QueryClient();
@@ -17,7 +19,10 @@ function Router() {
   return (
     <Layout>
       <Switch>
-        <Route path="/" component={Home} />
+        <Route path="/" component={Papers} />
+        <Route path="/papers" component={Papers} />
+        <Route path="/papers/:id" component={PaperDetail} />
+        <Route path="/evaluate" component={Home} />
         <Route path="/evaluations" component={Evaluations} />
         <Route path="/evaluations/:id" component={EvaluationDetail} />
         <Route path="/evaluations/:id/code/:analysisId" component={CodeAnalysisDetail} />

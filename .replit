@@ -11,6 +11,71 @@ env = { "CI" = "true" }
 [workflows]
 runButton = "Project"
 
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "NeuroEval maintainer review"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "NeuroEval editorial correction"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "BioHybridEval scoring"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "BioHybridEval validation"
+
+[[workflows.workflow]]
+name = "NeuroEval maintainer review"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm --filter @workspace/scripts exec tsx src/neuroMaintainerReview.ts --apply"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "NeuroEval editorial correction"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm --filter @workspace/scripts exec tsx src/neuroFinalizeMaintainerReview.ts --apply"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "BioHybridEval scoring"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm --filter @workspace/scripts run biohybrid-eval"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "BioHybridEval validation"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm --filter @workspace/scripts run biohybrid-validate"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
 [agent]
 stack = "PNPM_WORKSPACE"
 expertMode = true
@@ -29,11 +94,20 @@ localPort = 8081
 externalPort = 8081
 
 [[ports]]
+localPort = 18255
+externalPort = 3002
+
+[[ports]]
+localPort = 20589
+externalPort = 5000
+
+[[ports]]
 localPort = 22624
 externalPort = 3000
 
 [nix]
 channel = "stable-25_05"
+packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "gobject-introspection", "gtk3", "gumbo", "harfbuzz", "jbig2dec", "lcms2", "libimagequant", "libjpeg", "libjpeg_turbo", "libtiff", "libwebp", "libxcrypt", "libyaml", "mupdf", "openjpeg", "pandoc", "pkg-config", "qhull", "swig", "tcl", "tectonic", "tk", "xcbuild", "xsimd", "zlib"]
 
 [userenv]
 

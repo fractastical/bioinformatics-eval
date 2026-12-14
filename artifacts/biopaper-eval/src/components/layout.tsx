@@ -1,13 +1,14 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Activity, FlaskConical, LayoutDashboard, FileText, Database, Users } from "lucide-react";
+import { Activity, FlaskConical, LayoutDashboard, FileText, Database, Users, BookMarked } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
 
   const navItems = [
-    { href: "/", icon: Activity, label: "Submit Evaluation" },
+    { href: "/", icon: BookMarked, label: "Papers", match: ["/", "/papers"] },
+    { href: "/evaluate", icon: Activity, label: "Submit Evaluation" },
     { href: "/evaluations", icon: FileText, label: "All Evaluations" },
     { href: "/dashboard", icon: LayoutDashboard, label: "Scores Dashboard" },
     { href: "/reviewers", icon: Users, label: "Reviewers" },
@@ -26,7 +27,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
         <nav className="flex-1 p-4 space-y-1">
           {navItems.map((item) => {
-            const isActive = location === item.href || (item.href !== "/" && location.startsWith(item.href));
+            const matchers = item.match ?? [item.href];
+            const isActive = matchers.some(
+              (m) => location === m || location.startsWith(m === "/" ? "/!" : m + "/"),
+            );
             return (
               <Link
                 key={item.href}

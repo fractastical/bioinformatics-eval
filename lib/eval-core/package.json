@@ -1,0 +1,17 @@
+{
+  "name": "@workspace/eval-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@replit/connectors-sdk": "^0.4.1",
+    "@workspace/integrations-anthropic-ai": "workspace:*",
+    "unpdf": "^1.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:"
+  }
+}

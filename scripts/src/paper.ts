@@ -78,12 +78,59 @@ export async function fetchPaperEval(id: number): Promise<PaperEval> {
   return (await r.json()) as PaperEval;
 }
 
+// ---- Author outreach (Appendix B) ------------------------------------------
+// Each evaluation can carry one or more outreach records (we open a GitHub issue
+// on every evaluated project's repository linking the evaluation and inviting a
+// response). Each record nests the feedback (issue comments / manual replies)
+// pulled from that channel. Shapes mirror GET /api/evaluations/:id/outreach.
+
+export interface OutreachFeedback {
+  id: number;
+  source: string;
+  author: string | null;
+  body: string;
+  externalUrl: string | null;
+  externalCreatedAt: string | null;
+  createdAt: string;
+}
+
+export interface OutreachRecord {
+  id: number;
+  evaluationId: number;
+  channel: string;
+  contact: string | null;
+  githubOwner: string | null;
+  githubRepo: string | null;
+  githubIssueNumber: number | null;
+  githubUrl: string | null;
+  githubState: string | null;
+  status: string;
+  notes: string | null;
+  feedback: OutreachFeedback[];
+}
+
+export async function fetchOutreach(id: number): Promise<OutreachRecord[]> {
+  const r = await fetch(`${API_BASE}/api/evaluations/${id}/outreach`);
+  if (!r.ok) throw new Error(`Failed to fetch outreach for #${id}: ${r.status}`);
+  return (await r.json()) as OutreachRecord[];
+}
+
 // The seven scored dimensions (keys of WEIGHTS). Every one must be present and
 // numeric for an eval to appear in the paper — the report claims to present the
 // RAW seven-dimension v0.9.0 scores, so a missing dimension is a hard error, not
 // a silent zero.
 const DIMENSION_KEYS = Object.keys(WEIGHTS) as (keyof typeof WEIGHTS)[];
 const REQUIRED_RUBRIC_VERSION = "0.9.0";
+
+// The report/deposition EDITION, distinct from the rubric version. Adding the
+// author-outreach appendix (Appendix B) is a document change, not a scoring
+// change — so the rubric stays at REQUIRED_RUBRIC_VERSION (0.9.0; corpus not
+// re-scored) while the report edition advances to 0.9.1. This labels the
+// document and the Zenodo `version`; "rubric v0.9.0" still appears wherever
+// scores are described.
+const REPORT_EDITION = "0.9.2";
+// Zenodo concept DOI for the BioEval report series (resolves to the newest version).
+const CONCEPT_DOI = "10.5281/zenodo.20567719";
 
 /** Read a dimension that MUST be a finite number; throw otherwise. */
 function dim(ev: PaperEval, k: keyof typeof WEIGHTS): number {
@@ -206,15 +253,69 @@ const DIMENSIONS: Array<{ name: string; weight: string; tests: string }> = [
   },
 ];
 
-const REFERENCES: string[] = [
-  "Shannon, C. E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal, 27, 379–423, 623–656.",
-  "Grassé, P.-P. (1959). La reconstruction du nid et les coordinations interindividuelles: la théorie de la stigmergie. Insectes Sociaux, 6, 41–80.",
-  "Dorigo, M., & Stützle, T. (2004). Ant Colony Optimization. MIT Press.",
-  "Kuramoto, Y. (1984). Chemical Oscillations, Waves, and Turbulence. Springer.",
-  "Schreiber, T. (2000). Measuring Information Transfer. Physical Review Letters, 85(2), 461–464.",
-  "Wilkinson, M. D., et al. (2016). The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3, 160018.",
-  "Sandve, G. K., et al. (2013). Ten Simple Rules for Reproducible Computational Research. PLoS Computational Biology, 9(10), e1003285.",
-];
+const REFERENCES: Record<string, string> = {
+  shannon: "Shannon, C. E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal, 27, 379–423, 623–656. doi:10.1002/j.1538-7305.1948.tb01338.x",
+  grasse: "Grassé, P.-P. (1959). La reconstruction du nid et les coordinations interindividuelles chez Bellicositermes natalensis et Cubitermes sp. La théorie de la stigmergie. Insectes Sociaux, 6, 41–80. doi:10.1007/BF02223791",
+  dorigo: "Dorigo, M., & Stützle, T. (2004). Ant Colony Optimization. MIT Press. doi:10.7551/mitpress/1290.001.0001",
+  kuramoto: "Kuramoto, Y. (1984). Chemical Oscillations, Waves, and Turbulence. Springer. doi:10.1007/978-3-642-69689-3",
+  schreiber: "Schreiber, T. (2000). Measuring Information Transfer. Physical Review Letters, 85(2), 461–464. doi:10.1103/PhysRevLett.85.461",
+  fair: "Wilkinson, M. D., et al. (2016). The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3, 160018. doi:10.1038/sdata.2016.18",
+  sandve: "Sandve, G. K., Nekrutenko, A., Taylor, J., & Hovig, E. (2013). Ten Simple Rules for Reproducible Computational Research. PLoS Computational Biology, 9(10), e1003285. doi:10.1371/journal.pcbi.1003285",
+  claude: "Anthropic. Claude Sonnet 4.6 (model id claude-sonnet-4-6). Large language model, accessed via API, June 2026.",
+  crossref: "Crossref REST API. https://api.crossref.org (accessed 2026-06-06).",
+  datacite: "DataCite REST API. https://api.datacite.org (accessed 2026-06-06).",
+};
+
+// The evaluated systems themselves, keyed by evaluation id. Each is cited where
+// it is discussed (Section 4 and the Section 5.3 synopsis).
+const CORPUS_REFERENCES: Record<number, string> = {
+  12: "Friedman, D. A., & Chambers, T. C. (2026). BeeStack: An Evidence-Typed Scaffold for Whole-Colony Honeybee Simulation (Version 1.0) [Software]. Zenodo. doi:10.5281/zenodo.20420557. Source: https://github.com/docxology/BeeStack",
+  35: "docxology. ant_stack: a reproducible research workspace for embodied AI and ant-inspired systems [Software repository]. GitHub. https://github.com/docxology/ant_stack (accessed 2026-06-06).",
+  36: "fractastical. bee-swarm-sim [Software repository]. GitHub. https://github.com/fractastical/bee-swarm-sim (accessed 2026-06-06).",
+  37: "MeoMix. symbiants [Software repository]. GitHub. https://github.com/MeoMix/symbiants (accessed 2026-06-06).",
+  38: "bones-ai. rust-ants-colony-simulation [Software repository]. GitHub. https://github.com/bones-ai/rust-ants-colony-simulation (accessed 2026-06-06).",
+  39: "tulustul. ants-sandbox [Software repository]. GitHub. https://github.com/tulustul/ants-sandbox (accessed 2026-06-06).",
+  40: "darwiiiish. swarm-abc [Software repository]. GitHub. https://github.com/darwiiiish/swarm-abc (accessed 2026-06-06).",
+  41: "piXelicidio. locas-ants [Software repository]. GitHub. https://github.com/piXelicidio/locas-ants (accessed 2026-06-06).",
+  42: "Haghrah. ACO---Robot-Path-Planning [Software repository]. GitHub. https://github.com/Haghrah/ACO---Robot-Path-Planning (accessed 2026-06-06).",
+  43: "cfrBernard. ant-colony-optimization [Software repository]. GitHub. https://github.com/cfrBernard/ant-colony-optimization (accessed 2026-06-06).",
+  44: "matheuslosilva. Hardware-Accelerated-Ant-Colony-Based-Swarm-System [Software repository]. GitHub. https://github.com/matheuslosilva/Hardware-Accelerated-Ant-Colony-Based-Swarm-System (accessed 2026-06-06).",
+  45: "lrdcxdes. ant-simulation [Software repository]. GitHub. https://github.com/lrdcxdes/ant-simulation (accessed 2026-06-06).",
+  46: "lax4mike. firefly [Software repository]. GitHub. https://github.com/lax4mike/firefly (accessed 2026-06-06).",
+  47: "Dougarasu. termite-multiagent-system [Software repository]. GitHub. https://github.com/Dougarasu/termite-multiagent-system (accessed 2026-06-06).",
+};
+
+/** Numbered citations assigned in order of first use. */
+function makeCiter() {
+  const order: string[] = [];
+  const text = (k: string) => (k.startsWith("eval:") ? CORPUS_REFERENCES[Number(k.slice(5))] : REFERENCES[k]);
+  const cite = (...keys: string[]): string => {
+    const nums = keys.map((k) => {
+      if (!text(k)) throw new Error(`No reference for key ${k}`);
+      let i = order.indexOf(k);
+      if (i === -1) { order.push(k); i = order.length - 1; }
+      return i + 1;
+    });
+    // Compress runs of consecutive numbers: [3, 4, 5, 9] -> [3–5, 9]
+    const sorted = [...new Set(nums)].sort((a, b) => a - b);
+    const parts: string[] = [];
+    for (let i = 0; i < sorted.length; ) {
+      let j = i;
+      while (j + 1 < sorted.length && sorted[j + 1] === sorted[j] + 1) j++;
+      parts.push(j - i >= 2 ? `${sorted[i]}–${sorted[j]}` : sorted.slice(i, j + 1).join(", "));
+      i = j + 1;
+    }
+    return `[${parts.join(", ")}]`;
+  };
+  return { cite, list: () => order.map(text) };
+}
+
+/** Where this report lives; set by the Zenodo deposit script (reserved DOI + exact source commit). */
+export interface PaperAddress {
+  versionDoi?: string;
+  sourceCommit?: string;
+}
+
 
 // ---- PDF assembly -----------------------------------------------------------
 
@@ -230,7 +331,7 @@ function drawTitleBlock(doc: PDFKit.PDFDocument, dateStr: string): void {
     .font(SANS)
     .fontSize(8.5)
     .fillColor(MUTED)
-    .text("BIOEVAL REPRODUCIBILITY REPORT · PREPRINT · v0.9.0", MARGIN, MARGIN, {
+    .text(`BIOEVAL REPRODUCIBILITY REPORT · PREPRINT · v${REPORT_EDITION}`, MARGIN, MARGIN, {
       width: cw,
       align: "center",
       characterSpacing: 1.2,
@@ -457,8 +558,20 @@ function drawResultsTable(doc: PDFKit.PDFDocument, evals: PaperEval[]): void {
 function firstSentences(text: string | null, max = 2): string {
   if (!text) return "";
   const clean = text.replace(/\s+/g, " ").trim();
-  const parts = clean.match(/[^.!?]+[.!?]+/g);
-  if (!parts) return clean.slice(0, 240);
+  // Split only at a sentence end followed by a capital letter, and never after
+  // common abbreviations (e.g., i.e., et al., vs., Fig.), so a synopsis is never
+  // cut mid-sentence.
+  const parts: string[] = [];
+  const re = /[.!?](?=\s+[A-Z("'])/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(clean))) {
+    const before = clean.slice(Math.max(0, m.index - 7), m.index + 1);
+    if (/\b(e\.g|i\.e|et al|vs|cf|Fig|Eq|approx|ca|No)\.$/i.test(before)) continue;
+    parts.push(clean.slice(last, m.index + 1).trim());
+    last = m.index + 1;
+  }
+  if (last < clean.length) parts.push(clean.slice(last).trim());
   return parts.slice(0, max).join(" ").trim();
 }
 
@@ -468,7 +581,9 @@ function firstBullet(text: string | null): string {
     .split("\n")
     .map((l) => l.replace(/^[-•*]\s*/, "").trim())
     .find((l) => l.length > 0);
-  return line ? line.replace(/\s+/g, " ").trim() : "";
+  if (!line) return "";
+  const t = line.replace(/\s+/g, " ").trim();
+  return /[.!?)]$/.test(t) ? t : `${t}.`;
 }
 
 /** Split a newline/bullet-delimited field into cleaned individual bullet lines. */
@@ -523,7 +638,224 @@ function scoreReadout(ev: PaperEval): string {
   );
 }
 
-export async function buildPaper(evals: PaperEval[]): Promise<Buffer> {
+// ---- Appendix B helpers (author outreach) -----------------------------------
+
+function fmtOutreachDate(iso: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+/** Collapse a project's outreach records into one human-readable status. */
+function outreachStatusLabel(records: OutreachRecord[]): string {
+  if (records.length === 0) return "No outreach";
+  if (records.some((r) => r.status === "responded" || r.status === "closed")) {
+    return "Responded";
+  }
+  if (records.some((r) => r.status === "contacted")) return "Awaiting reply";
+  return "Pending";
+}
+
+/** Per-project outreach status table (project · issue · issue state · status). */
+function drawOutreachTable(
+  doc: PDFKit.PDFDocument,
+  ranked: PaperEval[],
+  outreachByEval: Map<number, OutreachRecord[]>,
+): void {
+  const cw = contentWidth(doc);
+  const wState = 50;
+  const wStatus = 80;
+  const wIssue = 150;
+  const wProject = cw - wState - wStatus - wIssue;
+  const padX = 4;
+
+  const drawHeader = () => {
+    const y = doc.y;
+    doc.rect(MARGIN, y, cw, 16).fillColor("#1a2230").fill();
+    doc.font(SERIF_B).fontSize(8).fillColor("#ffffff");
+    doc.text("Simulation project", MARGIN + padX, y + 4, { width: wProject - padX });
+    doc.text("GitHub issue", MARGIN + wProject, y + 4, { width: wIssue });
+    doc.text("Issue", MARGIN + wProject + wIssue, y + 4, {
+      width: wState,
+      align: "center",
+    });
+    doc.text("Outreach", MARGIN + wProject + wIssue + wState, y + 4, {
+      width: wStatus,
+      align: "center",
+    });
+    doc.y = y + 16;
+  };
+
+  ensureSpace(doc, 50);
+  drawHeader();
+
+  ranked.forEach((ev, idx) => {
+    const recs = outreachByEval.get(ev.id) ?? [];
+    const gh = recs.find((r) => r.channel === "github");
+    const issueRef =
+      gh && gh.githubOwner && gh.githubRepo && gh.githubIssueNumber != null
+        ? `${gh.githubOwner}/${gh.githubRepo}#${gh.githubIssueNumber}`
+        : "—";
+    const state = gh?.githubState ?? "—";
+    const status = outreachStatusLabel(recs);
+    const title = ev.title.length > 46 ? ev.title.slice(0, 45) + "…" : ev.title;
+
+    doc.font(SERIF).fontSize(8);
+    const titleH = doc.heightOfString(title, { width: wProject - padX * 2, lineGap: 1 });
+    const issueH = doc.heightOfString(issueRef, { width: wIssue - padX, lineGap: 1 });
+    const rowH = Math.max(titleH + 8, issueH + 8, 16);
+    if (doc.y + rowH > doc.page.height - MARGIN - 24) {
+      doc.addPage();
+      drawHeader();
+    }
+    const y = doc.y;
+    if (idx % 2 === 1) doc.rect(MARGIN, y, cw, rowH).fillColor("#f4f6f9").fill();
+    doc
+      .font(SERIF)
+      .fontSize(8)
+      .fillColor(INK)
+      .text(title, MARGIN + padX, y + 4, { width: wProject - padX * 2, lineGap: 1 });
+    doc
+      .font(SERIF)
+      .fontSize(7.6)
+      .fillColor(INK)
+      .text(issueRef, MARGIN + wProject, y + 4, { width: wIssue - padX, lineGap: 1 });
+    doc
+      .font(SERIF)
+      .fontSize(8)
+      .fillColor(INK)
+      .text(state, MARGIN + wProject + wIssue, y + 4, { width: wState, align: "center" });
+    doc
+      .font(SERIF)
+      .fontSize(8)
+      .fillColor(INK)
+      .text(status, MARGIN + wProject + wIssue + wState, y + 4, {
+        width: wStatus,
+        align: "center",
+      });
+    doc.y = y + rowH;
+  });
+  doc.moveDown(0.3);
+  doc
+    .font(SERIF_I)
+    .fontSize(8)
+    .fillColor(MUTED)
+    .text(
+      'Outreach status: "Responded" = at least one author reply received (or the issue was closed after ' +
+        'contact); "Awaiting reply" = issue opened, no reply yet. Issue state is the live open/closed state of ' +
+        "the GitHub issue at build time.",
+      MARGIN,
+      doc.y,
+      { width: cw, align: "justify", lineGap: 1.2 },
+    );
+  doc.moveDown(0.5);
+}
+
+/**
+ * Appendix B: the author-outreach record. A short methodology note, a snapshot
+ * count, a per-project status table, and every received response reproduced
+ * verbatim. Always starts on a fresh page.
+ */
+function drawOutreachAppendix(
+  doc: PDFKit.PDFDocument,
+  ranked: PaperEval[],
+  outreachByEval: Map<number, OutreachRecord[]>,
+  dateStr: string,
+): void {
+  doc.addPage();
+  sectionHeading(doc, "B", "Author Outreach & Feedback");
+
+  let contacted = 0;
+  let responded = 0;
+  for (const ev of ranked) {
+    const recs = outreachByEval.get(ev.id) ?? [];
+    if (recs.length === 0) continue;
+    contacted++;
+    if (recs.some((r) => r.status === "responded" || r.status === "closed")) {
+      responded++;
+    }
+  }
+  const awaiting = contacted - responded;
+
+  body(
+    doc,
+    "As part of validating the rubric with the community it assesses, we opened a GitHub issue on each " +
+      "evaluated project's repository, linking the BioEval evaluation and inviting the authors to review their " +
+      "scores and respond. This appendix records the state of that outreach and reproduces, verbatim, every " +
+      "response received as of " +
+      dateStr +
+      ". Outreach is ongoing, so this is a snapshot rather than a final tally; later editions will incorporate " +
+      "responses that arrive after this one.",
+  );
+  body(
+    doc,
+    `Of the ${ranked.length} evaluated projects, ${contacted} were contacted via a GitHub issue; ` +
+      `${responded} have responded and ${awaiting} are still awaiting a reply.`,
+  );
+
+  drawOutreachTable(doc, ranked, outreachByEval);
+
+  const withFeedback = ranked
+    .map((ev) => ({ ev, recs: outreachByEval.get(ev.id) ?? [] }))
+    .filter(({ recs }) => recs.some((r) => r.feedback.length > 0));
+
+  if (withFeedback.length === 0) {
+    doc.moveDown(0.2);
+    body(
+      doc,
+      "No author responses have been received yet; as replies arrive they will be reproduced here in full.",
+    );
+    return;
+  }
+
+  subHeading(doc, "Responses received");
+  for (const { ev, recs } of withFeedback) {
+    ensureSpace(doc, 60);
+    doc.moveDown(0.3);
+    doc
+      .font(SERIF_B)
+      .fontSize(10)
+      .fillColor(HEAD)
+      .text(ev.title, MARGIN, doc.y, { width: contentWidth(doc) });
+    for (const rec of recs) {
+      for (const f of rec.feedback) {
+        ensureSpace(doc, 40);
+        doc.moveDown(0.12);
+        const who = f.author ? `@${f.author}` : "Anonymous";
+        const when = fmtOutreachDate(f.externalCreatedAt ?? f.createdAt);
+        const meta = when ? `${who} · ${when}` : who;
+        doc
+          .font(SERIF_I)
+          .fontSize(8.8)
+          .fillColor(MUTED)
+          .text(meta, MARGIN, doc.y, { width: contentWidth(doc) });
+        doc.moveDown(0.05);
+        doc
+          .font(SERIF)
+          .fontSize(9.2)
+          .fillColor(INK)
+          .text(f.body.replace(/\s+/g, " ").trim(), MARGIN + 14, doc.y, {
+            width: contentWidth(doc) - 14,
+            align: "justify",
+            lineGap: 1.4,
+          });
+      }
+    }
+    doc.moveDown(0.25);
+  }
+}
+
+export async function buildPaper(
+  evals: PaperEval[],
+  outreachByEval: Map<number, OutreachRecord[]> = new Map(),
+  address: PaperAddress = {},
+): Promise<Buffer> {
+  const { cite, list: refList } = makeCiter();
   const ranked = [...evals].sort(
     (a, b) => weightedOverall(b) - weightedOverall(a),
   );
@@ -547,9 +879,9 @@ export async function buildPaper(evals: PaperEval[]): Promise<Buffer> {
     body(
       doc,
       "Agent-based and computational simulations are now a primary vehicle for claims about " +
-        "biological coordination: how ant and termite colonies self-organize through stigmergy, " +
-        "how honeybee colonies allocate labor, how populations of fireflies synchronize, and how " +
-        "ant-colony optimization transfers these mechanisms to engineering. The credibility of such " +
+        `biological coordination: how ant and termite colonies self-organize through stigmergy ${cite("grasse")}, ` +
+        `how honeybee colonies allocate labor, how populations of fireflies synchronize ${cite("kuramoto")}, and how ` +
+        `ant-colony optimization ${cite("dorigo")} transfers these mechanisms to engineering. The credibility of such ` +
         "claims rests on two things that are easy to assert and hard to verify. First, the data and " +
         "code behind a simulation must be disclosed in a way that a reader can actually resolve and " +
         "re-run — declaring that a dataset 'is available' is not the same as providing a resolvable " +
@@ -575,8 +907,8 @@ export async function buildPaper(evals: PaperEval[]): Promise<Buffer> {
       "A submission is fetched through an SSRF-guarded path and its text is extracted from the real PDF " +
         "(via a pure-JavaScript pdf.js build); if too little text can be recovered — for example a scanned, " +
         "image-only document — the evaluation errors out with a stated reason rather than scoring garbage. " +
-        "The extracted text is then analyzed by Anthropic's Claude in an evidence-gathering pass that " +
-        "resolves declared identifiers against Crossref and DataCite and inspects any linked code " +
+        `The extracted text is then analyzed by Anthropic's Claude ${cite("claude")} in an evidence-gathering pass that ` +
+        `resolves declared identifiers against Crossref and DataCite ${cite("crossref", "datacite")} and inspects any linked code ` +
         "repository for live facts (license presence, releases, structure). Only after evidence is " +
         "collected does the model assign the seven dimension scores together with a structured set of " +
         "findings, gaps, and recommendations, all persisted and aggregated in a dashboard.",
@@ -594,7 +926,7 @@ export async function buildPaper(evals: PaperEval[]): Promise<Buffer> {
     body(
       doc,
       "Six of the seven dimensions measure whether a simulation accords with established good practice for " +
-        "data and software. Data Disclosure and Dataset Resolvability test the FAIR ideal that data be " +
+        `data and software ${cite("sandve")}. Data Disclosure and Dataset Resolvability test the FAIR ideal ${cite("fair")} that data be ` +
         "findable and accessible through identifiers that genuinely resolve — a declared dataset with no " +
         "resolvable accession scores poorly even if the prose claims openness. Code Availability & Versioning " +
         "and Reproducibility Package Quality test whether the software is archived, licensed, versioned, and " +
@@ -621,8 +953,8 @@ export async function buildPaper(evals: PaperEval[]): Promise<Buffer> {
         "transparency. Many papers in this domain model communication and coordination systems — pheromone " +
         "stigmergy in ants and termites, waggle-dance signaling in bees, phase coupling in firefly and Kuramoto " +
         "synchronization — where information flow is not a side effect but the phenomenon itself. For such " +
-        "systems, rigor means formalizing that information: the Shannon entropy of agent state or signal " +
-        "distributions, the mutual or transfer entropy that captures directed information flow between agents, " +
+        `systems, rigor means formalizing that information: the Shannon entropy ${cite("shannon")} of agent state or signal ` +
+        `distributions, the mutual or transfer entropy ${cite("schreiber")} that captures directed information flow between agents, ` +
         "and the channel capacity or communication bit rate of the signaling mechanism (bits per pheromone " +
         "deposit, bits per dance, bits per second), including how these scale with colony size and " +
         "signal-to-noise.",
@@ -641,7 +973,7 @@ export async function buildPaper(evals: PaperEval[]): Promise<Buffer> {
     body(
       doc,
       `We evaluated ${ranked.length} computational-simulation projects spanning ant, bee, termite, and firefly ` +
-        "systems and ant-colony optimization, drawn from the insect-swarm simulation series. Every project was " +
+        `systems and ant-colony optimization, drawn from the insect-swarm simulation series ${cite(...ranked.map((e) => `eval:${e.id}`))}. Every project was ` +
         "scored under a single rubric version (v0.9.0) so the results are mutually comparable. Scores are " +
         "assigned by the language model against the fixed guideposts of Section 2, grounded in the external " +
         "evidence gathered during analysis. In the table below the overall column is recomputed as the exact " +
@@ -671,7 +1003,7 @@ export async function buildPaper(evals: PaperEval[]): Promise<Buffer> {
         .fontSize(9.5)
         .fillColor(HEAD)
         .text(
-          `${ev.title}  —  overall ${weightedOverall(ev).toFixed(1)} (IT ${Math.round(
+          `${ev.title} ${cite(`eval:${ev.id}`)}  —  overall ${weightedOverall(ev).toFixed(1)} (IT ${Math.round(
             dim(ev, "informationTheoryScore"),
           )})`,
           MARGIN,
@@ -710,7 +1042,7 @@ export async function buildPaper(evals: PaperEval[]): Promise<Buffer> {
       .fontSize(9.2)
       .fillColor(MUTED)
       .text(
-        "The complete evaluation for every project — full summary, findings, gaps, and recommendations — is reproduced in Appendix A.",
+        "The complete evaluation for every project — full summary, findings, gaps, and recommendations — is reproduced in Appendix A, and the evaluated projects' authors' responses to our per-paper outreach are collected in Appendix B.",
         MARGIN,
         doc.y,
         { width: contentWidth(doc), align: "justify", lineGap: 1.4 },
@@ -742,17 +1074,25 @@ export async function buildPaper(evals: PaperEval[]): Promise<Buffer> {
     sectionHeading(doc, "8", "Availability and Reproducibility");
     body(
       doc,
-      "BioEval is released under the MIT license. The source repository is hosted at " +
-        "github.com/fractastical/bioinformatics-eval, and this Zenodo deposition bundles the present report " +
-        "together with a complete archive of the source code at the corresponding revision. The system is built " +
-        "as a pnpm monorepo (React + Vite frontend, Express 5 API, PostgreSQL with Drizzle ORM, contract-first " +
-        "OpenAPI/Orval codegen) and uses Anthropic Claude through Replit's AI integrations. The evaluation rubric " +
-        "and the software are co-versioned at v0.9.0.",
+      `This report is deposited on Zenodo${address.versionDoi ? ` as doi:${address.versionDoi} (this version)` : ""}; ` +
+        `doi:${CONCEPT_DOI} always resolves to the newest version. The deposit contains two files: ` +
+        "BioEval-Reproducibility-Report.pdf (this report) and bioinformatics-eval-source.zip, an archive of the " +
+        "BioEval source repository, https://github.com/fractastical/bioinformatics-eval" +
+        `${address.sourceCommit ? `, at commit ${address.sourceCommit}` : ""}. The code is released under the MIT license. ` +
+        "The system is built as a pnpm monorepo (React + Vite frontend, Express 5 API, PostgreSQL with Drizzle ORM, " +
+        "contract-first OpenAPI/Orval codegen) and uses Anthropic Claude through Replit's AI integrations. " +
+        `This is report edition v${REPORT_EDITION}; every evaluation was scored under rubric v${REQUIRED_RUBRIC_VERSION}.`,
+    );
+    body(
+      doc,
+      "Disclosure: the evaluation scores, summaries, findings, gaps and recommendations were generated by a " +
+        "language model (Anthropic Claude) and are reproduced as generated. The author designed the rubric and " +
+        "the pipeline and wrote the surrounding text with AI assistance.",
     );
 
     sectionHeading(doc, "", "References");
     doc.moveDown(0.1);
-    REFERENCES.forEach((r, i) => {
+    refList().forEach((r, i) => {
       ensureSpace(doc, 26);
       doc
         .font(SERIF)
@@ -827,6 +1167,9 @@ export async function buildPaper(evals: PaperEval[]): Promise<Buffer> {
       doc.moveDown(0.3);
     });
 
+    // ---- Appendix B: author outreach & feedback -----------------------------
+    drawOutreachAppendix(doc, ranked, outreachByEval, dateStr);
+
     // Footer with page numbers. Write inside the bottom margin band with
     // lineBreak:false so PDFKit does NOT treat the low y-position as an overflow
     // and auto-append a blank page (which would also misplace the footer onto
@@ -855,7 +1198,7 @@ export async function buildPaper(evals: PaperEval[]): Promise<Buffer> {
 }
 
 /** Fetch the corpus and render the paper to a Buffer. */
-export async function generatePaperPdf(): Promise<Buffer> {
+export async function generatePaperPdf(address: PaperAddress = {}): Promise<Buffer> {
   const evals = await Promise.all(PAPER_EVAL_IDS.map(fetchPaperEval));
 
   // The paper claims to present the RAW, completed seven-dimension scores under a
@@ -888,7 +1231,22 @@ export async function generatePaperPdf(): Promise<Buffer> {
     );
   }
 
-  return buildPaper(evals);
+  // Appendix B reads the live author-outreach record for each corpus eval. This
+  // is informational (not gated): outreach being empty/sparse is itself a valid,
+  // reported state, so a fetch failure should not block the report — fall back
+  // to an empty record for that eval.
+  const outreachByEval = new Map<number, OutreachRecord[]>();
+  await Promise.all(
+    evals.map(async (e) => {
+      try {
+        outreachByEval.set(e.id, await fetchOutreach(e.id));
+      } catch {
+        outreachByEval.set(e.id, []);
+      }
+    }),
+  );
+
+  return buildPaper(evals, outreachByEval, address);
 }
 
 async function main(): Promise<void> {

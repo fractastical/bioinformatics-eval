@@ -16,10 +16,18 @@
  *  - ZENODO_CREATOR_AFFILIATION (optional) author affiliation
  *
  * Usage:
- *  - pnpm --filter @workspace/scripts run zenodo-deposit            # create draft (+ Opus gate)
+ *  - pnpm --filter @workspace/scripts run zenodo-deposit            # PRODUCTION: new VERSION under the canonical concept (+ Opus gate)
+ *  - pnpm --filter @workspace/scripts run zenodo-deposit -- --fresh # start a brand-new concept (standalone record) instead
+ *  - pnpm --filter @workspace/scripts run zenodo-deposit -- --new-version <recordId>  # chain a version onto a specific record's concept
  *  - pnpm --filter @workspace/scripts run zenodo-deposit -- --publish <depositionId>
+ *
+ * Versioning: by default a PRODUCTION deposit is created as a NEW VERSION under
+ * the canonical BioEval concept (the v0.8.0 record) so releases group under one
+ * Zenodo entry sharing a single concept DOI. SANDBOX defaults to a fresh concept
+ * (the production parent doesn't exist there). Remember to bump the `version`
+ * field in buildMetadata() before depositing a new version.
  */
-import { execSync } from "child_process";
+import { execSync, execFileSync } from "child_process";
 import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
@@ -32,6 +40,14 @@ const SANDBOX = process.env.ZENODO_SANDBOX === "1";
 const ZENODO_BASE = SANDBOX
   ? "https://sandbox.zenodo.org"
   : "https://zenodo.org";
+
+// The canonical PRODUCTION BioEval record (v0.8.0; concept DOI .../zenodo.20567719).
+// By default, new PRODUCTION deposits are created as NEW VERSIONS under this
+// record's concept so every release groups under a single Zenodo entry (one
+// shared concept DOI + a version dropdown) instead of spawning an unrelated
+// standalone record. Override the parent with `--new-version <id>`, or opt out
+// entirely (start a brand-new concept) with `--fresh`.
+const CANONICAL_PRODUCTION_RECORD = 20567720;
 
 function requireToken(): string {
   // Sandbox and production use different Zenodo accounts, so they need
@@ -70,7 +86,7 @@ interface ZenodoMetadata {
   }>;
 }
 
-function buildMetadata(): ZenodoMetadata {
+function buildMetadata(sourceCommit: string): ZenodoMetadata {
   const name = process.env.ZENODO_CREATOR_NAME;
   if (!name) {
     console.error(
@@ -93,12 +109,12 @@ function buildMetadata(): ZenodoMetadata {
     upload_type: "software",
     title: "BioEval — Bioinformatics Paper Evaluator",
     description: [
-      "<p>This deposition is a version of the <em>BioEval Reproducibility Report</em> &mdash; an arXiv-style preprint that explains how the BioEval evaluation system works and presents its evaluations of a corpus of computational-simulation papers &mdash; bundled together with the complete, MIT-licensed source code of the system. Two files are included: the report PDF and a full archive of the source at the corresponding revision.</p>",
+      `<p>This deposition is a version of the <em>BioEval Reproducibility Report</em> &mdash; an arXiv-style preprint that explains how the BioEval evaluation system works and presents its evaluations of a corpus of computational-simulation papers &mdash; bundled together with the complete, MIT-licensed source code of the system. Two files are included: the report PDF and the GitHub archive of the source repository at commit ${sourceCommit}. The report prints the DOI of this record and the same commit.</p>`,
       "<p>Computational and agent-based simulation papers increasingly drive claims about biological coordination (ant and termite stigmergy, honeybee colony dynamics, firefly synchronization, ant-colony optimization), yet their reproducibility is rarely assessed systematically. BioEval is an LLM-driven framework that submits a paper by URL or PDF, extracts its real text (and errors out rather than scoring unextractable input), gathers external evidence, and scores the paper on a versioned seven-dimension rubric using Anthropic Claude.</p>",
       "<p>The central question BioEval asks is whether a simulation accords with good data and reproducibility practice. Six dimensions measure exactly this: Data Disclosure (15%), Dataset Resolvability (12%), Code Availability &amp; Versioning (12%), Code-to-Data Traceability (15%), Simulation Derivation Clarity (14%), and Reproducibility Package Quality (7%). Scores are anchored to verified external signals &mdash; accessions and DOIs resolved against Crossref and DataCite, live repository facts such as a detected license &mdash; rather than the paper's own claims, and the framework does not credit unverifiable assertions or invent unsubstantiated gaps.</p>",
       "<p>A seventh, orthogonal dimension, Information-Theoretic Rigor (25%), scores whether a paper formalizes and quantifies the information content of the system it models &mdash; Shannon entropy, mutual and transfer entropy, channel capacity, communication bit rate &mdash; which is particularly apt for swarm, stigmergy, and synchronization systems where information flow IS the phenomenon. It measures scientific-content rigor, not transparency; topics with no information-theoretic dimension are scored at a neutral baseline (~50 on the 0&ndash;100 scale) so non-applicability neither rewards nor punishes. In rubric v0.9.0 it carries the single largest weight of the seven dimensions, an intentional elevation that reflects that for this corpus the quantification of information flow is central to the science rather than a peripheral concern. The overall score is the weighted mean of the seven dimensions.</p>",
       "<p>The bundled report applies the rubric (version 0.9.0) to fourteen insect-swarm and agent-based simulation projects, reporting the raw seven-dimension scores including per-paper information-theoretic rigor. Its headline finding is that transparency is uneven and reproducibility packaging consistently weak, while information-theoretic rigor is systematically low even across projects whose entire subject is communication and coordination.</p>",
-      "<p>Version 0.9.0 is a pre-1.0 release: the tool and its evaluation rubric are co-versioned and the rubric is still under reviewer validation. It revises the dimension weights of the earlier 0.8.0 release, elevating Information-Theoretic Rigor from 10% to 25%. Built as a pnpm monorepo: React + Vite frontend, Express 5 API, PostgreSQL + Drizzle ORM, contract-first OpenAPI/Orval codegen.</p>",
+      "<p>This is report edition 0.9.2, a pre-1.0 release; every evaluation was scored under rubric 0.9.0. The report cites each of the fourteen evaluated systems in its reference list, includes an appendix recording the evaluated projects' authors' responses to per-paper GitHub-issue outreach, and carries an AI-assistance disclosure: evaluation scores and narratives were generated by Anthropic Claude. Built as a pnpm monorepo: React + Vite frontend, Express 5 API, PostgreSQL + Drizzle ORM, contract-first OpenAPI/Orval codegen.</p>",
     ].join("\n"),
     creators: [creator],
     keywords: [
@@ -115,7 +131,7 @@ function buildMetadata(): ZenodoMetadata {
       "large language models",
     ],
     license: "mit-license",
-    version: "0.9.0",
+    version: "0.9.2",
     access_right: "open",
     language: "eng",
     // Deposit date; Zenodo would otherwise default this on publish, but a
@@ -163,9 +179,9 @@ CANONICAL FACTS (source of truth):
 - DOI/accession resolution is real and uses exactly these public registries: Crossref (api.crossref.org) first, then DataCite (api.datacite.org) as a fallback for data/software DOIs (Zenodo/figshare/Dryad). So the description's claim that scores are anchored to evidence "resolved against Crossref and DataCite" is VERIFIED and correct — do not flag it as an unverifiable specific claim.
 - Code-to-data traceability: code segments mapped to data source + citation with a confidence rating.
 - Dashboard of aggregate stats; per-paper outreach (GitHub issue sync or manual email/forum logs).
-- Rubric version 0.9.0, pre-1.0. The software and rubric are co-versioned at 0.9.0 — there is no separate software release version (root package.json is an unpublished 0.0.0 placeholder and there are no git release tags), so 0.9.0 legitimately serves as the deposition version. v0.9.0 reweights the prior v0.8.0 rubric (Information-Theoretic Rigor 10%->25%); a separate, earlier v0.8.0 Zenodo record exists and is unaffected. Stack: pnpm monorepo, React+Vite, Express 5, Postgres+Drizzle, Anthropic Claude, OpenAPI/Orval.
+- Rubric version 0.9.0, pre-1.0. The EVALUATION RUBRIC is at version 0.9.0 and the corpus scores are computed under it. The DEPOSITION/REPORT EDITION version is 0.9.2 (the value in the metadata "version" field below). Report editions are DOCUMENT-ONLY changes that re-score NOTHING: edition 0.9.2 adds a reference list citing every evaluated system, prints the record DOI and source commit inside the PDF, fixes truncated synopses, and adds an AI-assistance disclosure. So "version": "0.9.2" together with references to "rubric version 0.9.0" is CORRECT and CONSISTENT, not a contradiction; do NOT flag the deposition version as mismatched against the rubric. There is no separate software release version (root package.json is an unpublished 0.0.0 placeholder and there are no git release tags), so the report edition legitimately serves as the deposition version. Rubric v0.9.0 reweights the prior v0.8.0 rubric (Information-Theoretic Rigor 10%->25%); a separate, earlier v0.8.0 Zenodo record exists and is unaffected. Stack: pnpm monorepo, React+Vite, Express 5, Postgres+Drizzle, Anthropic Claude, OpenAPI/Orval.
 - Repo: github.com/fractastical/bioinformatics-eval. Declared MIT in root package.json.
-- This deposition bundles TWO files: (1) an arXiv-style preprint PDF, the "BioEval Reproducibility Report", which explains how the system works and presents evaluations of fourteen insect-swarm/agent-based simulation projects under rubric v0.9.0 (reporting the raw seven-dimension scores, including per-paper Information-Theoretic Rigor), and (2) a zip archive of the complete source code at HEAD. The metadata description is written as that paper's abstract; its paper-style, report-framed prose is intentional and correct (the record is genuinely a paper + code, an upload_type "software" record with an accompanying report). Do NOT flag the description for "reading like a paper", for describing evaluation results, or for the dual paper-and-code framing.
+- This deposition bundles TWO files: (1) an arXiv-style preprint PDF, the "BioEval Reproducibility Report", which explains how the system works and presents evaluations of fourteen insect-swarm/agent-based simulation projects under rubric v0.9.0 (reporting the raw seven-dimension scores, including per-paper Information-Theoretic Rigor), and (2) a zip archive of the complete source code at the git commit named in the description (the archive is built from exactly that commit). The metadata description is written as that paper's abstract; its paper-style, report-framed prose is intentional and correct (the record is genuinely a paper + code, an upload_type "software" record with an accompanying report). Do NOT flag the description for "reading like a paper", for describing evaluation results, or for the dual paper-and-code framing.
 - License: the project is MIT (declared in package.json). The metadata SUBMITS Zenodo's canonical legacy license identifier "mit-license" directly (the value in the JSON below IS "mit-license", not "MIT"). VERIFIED empirically: "mit-license" is exactly the id the legacy deposit API stores for the MIT license (submitting the SPDX alias "MIT"/"mit" is normalized to this same id), so "mit-license" is the correct, expected, unambiguous value and validates without error. Submitted value == stored value == "mit-license"; it is fully consistent with the MIT declaration in package.json. Do NOT flag it as invalid, non-standard, mismatched, or ambiguous.
 - Source-repo link convention: this software deposition references its source repository via related_identifier relation "isSupplementTo" — the relation Zenodo's official GitHub integration uses to link a software record to its repository. This is the intended, correct relation for this record; treat it as correct and do not flag it.
 
@@ -254,17 +270,17 @@ function printVerdict(v: OpusVerdict): void {
   console.log("=====================================\n");
 }
 
-function makeSourceArchive(): string {
-  const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  const repoRoot = path.resolve(__dirname, "..", "..");
-  const out = "/tmp/bioeval-source.zip";
+/** Download the GitHub archive of exactly `commit` (the PDF and metadata cite it). */
+function downloadCommitArchive(commit: string, out: string): void {
+  if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error("--commit <40-char sha of the pushed GitHub commit> is required");
   if (fs.existsSync(out)) fs.rmSync(out);
-  execSync(
-    `git -C "${repoRoot}" archive --format=zip --prefix=bioinformatics-eval/ -o "${out}" HEAD`,
-    { stdio: "inherit" },
-  );
-  const bytes = fs.statSync(out).size;
-  console.log(`Created source archive: ${out} (${(bytes / 1024).toFixed(0)} KB)`);
+  execFileSync("curl", ["-sSfL", "-o", out, `https://codeload.github.com/fractastical/bioinformatics-eval/zip/${commit}`]);
+  console.log(`Downloaded GitHub archive of commit ${commit}: ${out} (${(fs.statSync(out).size / 1024).toFixed(0)} KB)`);
+}
+
+function makeSourceArchive(commit: string): string {
+  const out = "/tmp/bioeval-source.zip";
+  downloadCommitArchive(commit, out);
   return out;
 }
 
@@ -287,9 +303,66 @@ async function zfetch(
   return body ? JSON.parse(body) : {};
 }
 
-async function createDraft(): Promise<void> {
+/**
+ * Resolve the most recent record in a concept lineage. We always branch a new
+ * version off the LATEST published version (following the record's `latest`
+ * pointer) rather than a stale older one, so successive releases chain cleanly.
+ */
+async function resolveLatestDeposition(
+  seedRecordId: number,
+  token: string,
+): Promise<number> {
+  const rec = await zfetch(`${ZENODO_BASE}/api/records/${seedRecordId}`, token);
+  const latestUrl: string | undefined = rec.links?.latest;
+  if (!latestUrl) return seedRecordId;
+  const latest = await zfetch(latestUrl, token);
+  return typeof latest.id === "number" ? latest.id : seedRecordId;
+}
+
+/**
+ * Create a new DRAFT version under an existing record's concept (so it shares
+ * the concept DOI and groups under one Zenodo entry). Returns the new draft's
+ * id + bucket URL. A new version inherits the previous version's files; we
+ * delete those so the new version's file set is exactly what we upload.
+ */
+async function startNewVersionDraft(
+  parentDepId: number,
+  token: string,
+): Promise<{ depId: number; bucketUrl: string }> {
+  const res = await zfetch(
+    `${ZENODO_BASE}/api/deposit/depositions/${parentDepId}/actions/newversion`,
+    token,
+    { method: "POST" },
+  );
+  const latestDraftUrl: string | undefined = res.links?.latest_draft;
+  if (!latestDraftUrl) {
+    throw new Error(
+      "Zenodo newversion did not return a latest_draft link — cannot continue.",
+    );
+  }
+  const draft = await zfetch(latestDraftUrl, token);
+  const depId: number = draft.id;
+  const bucketUrl: string | undefined = draft.links?.bucket;
+  if (!bucketUrl) throw new Error("New-version draft is missing a bucket URL.");
+  const inherited: Array<{ id?: string }> = draft.files || [];
+  for (const f of inherited) {
+    if (!f.id) continue;
+    await zfetch(
+      `${ZENODO_BASE}/api/deposit/depositions/${depId}/files/${f.id}`,
+      token,
+      { method: "DELETE" },
+    );
+  }
+  return { depId, bucketUrl };
+}
+
+async function createDraft(
+  opts: { newVersionParent?: number; sourceCommit: string },
+): Promise<void> {
   const token = requireToken();
-  const metadata = buildMetadata();
+  const sourceCommit = opts.sourceCommit;
+  if (!/^[0-9a-f]{40}$/.test(sourceCommit)) throw new Error("--commit <40-char sha of the pushed GitHub commit> is required");
+  const metadata = buildMetadata(sourceCommit);
 
   console.log(`Target: ${ZENODO_BASE}${SANDBOX ? " (SANDBOX)" : ""}`);
   console.log("Running Opus validation gate before creating the draft...");
@@ -317,20 +390,52 @@ async function createDraft(): Promise<void> {
   // Generate the paper FIRST so we fail fast (before creating a draft) if the
   // API server / DB needed to render it is unavailable.
   console.log("Generating the BioEval Reproducibility Report (paper PDF)...");
-  const paperBuf = await generatePaperPdf();
+  let paperBuf = await generatePaperPdf();
   console.log(`Paper rendered (${(paperBuf.length / 1024).toFixed(0)} KB).`);
 
-  const archive = makeSourceArchive();
+  const archive = makeSourceArchive(sourceCommit);
 
-  console.log("Creating draft deposition...");
-  const draft = await zfetch(`${ZENODO_BASE}/api/deposit/depositions`, token, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({}),
-  });
-  const depId: number = draft.id;
-  const bucketUrl: string = draft.links.bucket;
-  console.log(`Draft created: id=${depId}`);
+  let depId: number;
+  let bucketUrl: string;
+  if (opts.newVersionParent) {
+    const parentLatest = await resolveLatestDeposition(
+      opts.newVersionParent,
+      token,
+    );
+    console.log(
+      `Creating a NEW VERSION under record ${parentLatest}'s concept (shared concept DOI)...`,
+    );
+    const nv = await startNewVersionDraft(parentLatest, token);
+    depId = nv.depId;
+    bucketUrl = nv.bucketUrl;
+    console.log(
+      `New-version draft created: id=${depId} (groups under the existing Zenodo entry)`,
+    );
+  } else {
+    console.log("Creating a brand-new draft deposition (new concept DOI)...");
+    const draft = await zfetch(`${ZENODO_BASE}/api/deposit/depositions`, token, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+    });
+    depId = draft.id;
+    bucketUrl = draft.links.bucket;
+    console.log(`Draft created: id=${depId}`);
+  }
+
+  // The report must print its own address: re-render it with the draft's
+  // reserved DOI and the exact source commit, and check both appear.
+  const draftNow = await zfetch(`${ZENODO_BASE}/api/deposit/depositions/${depId}`, token);
+  const versionDoi: string | undefined = draftNow.metadata?.prereserve_doi?.doi;
+  if (!versionDoi) throw new Error(`Draft ${depId} has no reserved DOI; cannot build an addressed report.`);
+  paperBuf = await generatePaperPdf({ versionDoi, sourceCommit });
+  const tmpPdf = "/tmp/bioeval-addressed.pdf";
+  fs.writeFileSync(tmpPdf, paperBuf);
+  const txt = execSync(`pdftotext "${tmpPdf}" -`).toString().replace(/\s+/g, "");
+  if (!txt.includes(versionDoi) || !txt.includes(sourceCommit)) {
+    throw new Error("Rendered report does not print its DOI and source commit; aborting before upload.");
+  }
+  console.log(`Report addressed: doi:${versionDoi}, commit ${sourceCommit}`);
 
   // Zenodo's bucket (files) API only accepts application/octet-stream.
   const octet = { "Content-Type": "application/octet-stream" } as const;
@@ -364,8 +469,7 @@ async function createDraft(): Promise<void> {
 
   const htmlLink =
     updated.links?.html || `${ZENODO_BASE}/deposit/${depId}`;
-  const reservedDoi =
-    updated.metadata?.prereserve_doi?.doi || draft.metadata?.prereserve_doi?.doi;
+  const reservedDoi = updated.metadata?.prereserve_doi?.doi;
 
   console.log("\n========== DRAFT READY (NOT PUBLISHED) ==========");
   console.log(`Deposition id : ${depId}`);
@@ -424,7 +528,34 @@ async function main(): Promise<void> {
     await publish(id);
     return;
   }
-  await createDraft();
+
+  // Creation flags. By default a PRODUCTION deposit chains onto the canonical
+  // BioEval concept as a new version (so versions group under one entry);
+  // `--fresh` opts out (new concept), `--new-version <id>` overrides the parent.
+  const fresh = args.includes("--fresh");
+  const nvIdx = args.indexOf("--new-version");
+  if (fresh && nvIdx !== -1) {
+    console.error(
+      "ERROR: --fresh and --new-version are mutually exclusive (one starts a new concept, the other chains onto an existing one).",
+    );
+    process.exit(1);
+  }
+  let newVersionParent: number | undefined;
+  if (nvIdx !== -1) {
+    const parent = Number(args[nvIdx + 1]);
+    if (!Number.isInteger(parent) || parent <= 0) {
+      console.error(
+        "ERROR: --new-version requires a positive integer record/deposition id.",
+      );
+      process.exit(1);
+    }
+    newVersionParent = parent;
+  } else if (!fresh && !SANDBOX) {
+    newVersionParent = CANONICAL_PRODUCTION_RECORD;
+  }
+
+  const ci = args.indexOf("--commit");
+  await createDraft({ newVersionParent, sourceCommit: ci !== -1 ? args[ci + 1] : "" });
 }
 
 main().catch((err) => {

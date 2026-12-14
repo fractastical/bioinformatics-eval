@@ -357,6 +357,159 @@ export const AddOutreachFeedbackBody = zod.object({
 
 
 /**
+ * @summary List outreach records (with feedback) for a neuro evaluation
+ */
+export const ListNeuroOutreachParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const ListNeuroOutreachResponseItem = zod.object({
+  "id": zod.number(),
+  "evaluationId": zod.number(),
+  "channel": zod.enum(['github', 'email', 'forum', 'other']),
+  "contact": zod.string().nullish(),
+  "githubOwner": zod.string().nullish(),
+  "githubRepo": zod.string().nullish(),
+  "githubIssueNumber": zod.number().nullish(),
+  "githubUrl": zod.string().nullish(),
+  "githubState": zod.string().nullish(),
+  "status": zod.enum(['pending', 'contacted', 'responded', 'closed']),
+  "notes": zod.string().nullish(),
+  "lastSyncedAt": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().optional(),
+  "feedback": zod.array(zod.object({
+  "id": zod.number(),
+  "outreachId": zod.number(),
+  "source": zod.enum(['github', 'manual']),
+  "author": zod.string().nullish(),
+  "body": zod.string(),
+  "externalUrl": zod.string().nullish(),
+  "externalCreatedAt": zod.string().nullish(),
+  "createdAt": zod.string()
+}))
+})
+export const ListNeuroOutreachResponse = zod.array(ListNeuroOutreachResponseItem)
+
+
+/**
+ * @summary Create an outreach record for a neuro evaluation
+ */
+export const CreateNeuroOutreachParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const CreateNeuroOutreachBody = zod.object({
+  "channel": zod.enum(['github', 'email', 'forum', 'other']),
+  "contact": zod.string().optional(),
+  "githubUrl": zod.string().optional(),
+  "status": zod.enum(['pending', 'contacted', 'responded', 'closed']).optional(),
+  "notes": zod.string().optional()
+})
+
+
+/**
+ * @summary Update a neuro outreach record (status, contact, notes)
+ */
+export const UpdateNeuroOutreachParams = zod.object({
+  "id": zod.coerce.number(),
+  "outreachId": zod.coerce.number()
+})
+
+export const UpdateNeuroOutreachBody = zod.object({
+  "contact": zod.string().optional(),
+  "status": zod.enum(['pending', 'contacted', 'responded', 'closed']).optional(),
+  "notes": zod.string().optional()
+})
+
+export const UpdateNeuroOutreachResponse = zod.object({
+  "id": zod.number(),
+  "evaluationId": zod.number(),
+  "channel": zod.enum(['github', 'email', 'forum', 'other']),
+  "contact": zod.string().nullish(),
+  "githubOwner": zod.string().nullish(),
+  "githubRepo": zod.string().nullish(),
+  "githubIssueNumber": zod.number().nullish(),
+  "githubUrl": zod.string().nullish(),
+  "githubState": zod.string().nullish(),
+  "status": zod.enum(['pending', 'contacted', 'responded', 'closed']),
+  "notes": zod.string().nullish(),
+  "lastSyncedAt": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().optional(),
+  "feedback": zod.array(zod.object({
+  "id": zod.number(),
+  "outreachId": zod.number(),
+  "source": zod.enum(['github', 'manual']),
+  "author": zod.string().nullish(),
+  "body": zod.string(),
+  "externalUrl": zod.string().nullish(),
+  "externalCreatedAt": zod.string().nullish(),
+  "createdAt": zod.string()
+}))
+})
+
+
+/**
+ * @summary Delete a neuro outreach record
+ */
+export const DeleteNeuroOutreachParams = zod.object({
+  "id": zod.coerce.number(),
+  "outreachId": zod.coerce.number()
+})
+
+
+/**
+ * @summary Pull the linked GitHub issue's state + comments into this neuro outreach record
+ */
+export const SyncNeuroOutreachParams = zod.object({
+  "id": zod.coerce.number(),
+  "outreachId": zod.coerce.number()
+})
+
+export const SyncNeuroOutreachResponse = zod.object({
+  "id": zod.number(),
+  "evaluationId": zod.number(),
+  "channel": zod.enum(['github', 'email', 'forum', 'other']),
+  "contact": zod.string().nullish(),
+  "githubOwner": zod.string().nullish(),
+  "githubRepo": zod.string().nullish(),
+  "githubIssueNumber": zod.number().nullish(),
+  "githubUrl": zod.string().nullish(),
+  "githubState": zod.string().nullish(),
+  "status": zod.enum(['pending', 'contacted', 'responded', 'closed']),
+  "notes": zod.string().nullish(),
+  "lastSyncedAt": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().optional(),
+  "feedback": zod.array(zod.object({
+  "id": zod.number(),
+  "outreachId": zod.number(),
+  "source": zod.enum(['github', 'manual']),
+  "author": zod.string().nullish(),
+  "body": zod.string(),
+  "externalUrl": zod.string().nullish(),
+  "externalCreatedAt": zod.string().nullish(),
+  "createdAt": zod.string()
+}))
+})
+
+
+/**
+ * @summary Manually record a response (e.g. an email or forum reply) on a neuro outreach record
+ */
+export const AddNeuroOutreachFeedbackParams = zod.object({
+  "id": zod.coerce.number(),
+  "outreachId": zod.coerce.number()
+})
+
+export const AddNeuroOutreachFeedbackBody = zod.object({
+  "author": zod.string().optional(),
+  "body": zod.string()
+})
+
+
+/**
  * @summary Get aggregate statistics across all evaluations
  */
 export const GetStatsResponse = zod.object({
@@ -465,6 +618,437 @@ export const UpdateReviewerResponse = zod.object({
  */
 export const DeleteReviewerParams = zod.object({
   "reviewerId": zod.coerce.number()
+})
+
+
+/**
+ * @summary List all paper depositions on the connected Zenodo account (drafts + published)
+ */
+export const ListPapersResponseItem = zod.object({
+  "id": zod.number(),
+  "environment": zod.enum(['production', 'sandbox']).describe('Which Zenodo world this record lives in (sandbox and production ids may collide).'),
+  "title": zod.string(),
+  "description": zod.string().nullish(),
+  "state": zod.string(),
+  "submitted": zod.boolean(),
+  "doi": zod.string().nullish(),
+  "reservedDoi": zod.string().nullish(),
+  "conceptDoi": zod.string().nullish(),
+  "conceptRecid": zod.string().nullish(),
+  "version": zod.string().nullish(),
+  "publicationDate": zod.string().nullish(),
+  "uploadType": zod.string().nullish(),
+  "license": zod.string().nullish(),
+  "keywords": zod.array(zod.string()).optional(),
+  "creators": zod.array(zod.object({
+  "name": zod.string(),
+  "affiliation": zod.string().nullish(),
+  "orcid": zod.string().nullish()
+})).optional(),
+  "htmlUrl": zod.string().nullish(),
+  "recordUrl": zod.string().nullish(),
+  "files": zod.array(zod.object({
+  "filename": zod.string(),
+  "filesize": zod.number()
+})),
+  "createdAt": zod.string().nullish(),
+  "modifiedAt": zod.string().nullish()
+})
+export const ListPapersResponse = zod.array(ListPapersResponseItem)
+
+
+/**
+ * @summary Get a single paper deposition with full metadata + files
+ */
+export const GetPaperParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const getPaperQueryEnvDefault = `production`;
+
+export const GetPaperQueryParams = zod.object({
+  "env": zod.enum(['production', 'sandbox']).default(getPaperQueryEnvDefault).describe('Which Zenodo world the paper lives in. Defaults to production.')
+})
+
+export const GetPaperResponse = zod.object({
+  "id": zod.number(),
+  "environment": zod.enum(['production', 'sandbox']).describe('Which Zenodo world this record lives in (sandbox and production ids may collide).'),
+  "title": zod.string(),
+  "description": zod.string().nullish(),
+  "state": zod.string(),
+  "submitted": zod.boolean(),
+  "doi": zod.string().nullish(),
+  "reservedDoi": zod.string().nullish(),
+  "conceptDoi": zod.string().nullish(),
+  "conceptRecid": zod.string().nullish(),
+  "version": zod.string().nullish(),
+  "publicationDate": zod.string().nullish(),
+  "uploadType": zod.string().nullish(),
+  "license": zod.string().nullish(),
+  "keywords": zod.array(zod.string()).optional(),
+  "creators": zod.array(zod.object({
+  "name": zod.string(),
+  "affiliation": zod.string().nullish(),
+  "orcid": zod.string().nullish()
+})).optional(),
+  "htmlUrl": zod.string().nullish(),
+  "recordUrl": zod.string().nullish(),
+  "files": zod.array(zod.object({
+  "filename": zod.string(),
+  "filesize": zod.number()
+})),
+  "createdAt": zod.string().nullish(),
+  "modifiedAt": zod.string().nullish()
+})
+
+
+/**
+ * @summary Run the Claude Opus publish-readiness gate over a paper's metadata (no side effects)
+ */
+export const ValidatePaperParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const validatePaperQueryEnvDefault = `production`;
+
+export const ValidatePaperQueryParams = zod.object({
+  "env": zod.enum(['production', 'sandbox']).default(validatePaperQueryEnvDefault).describe('Which Zenodo world the paper lives in. Defaults to production.')
+})
+
+export const ValidatePaperResponse = zod.object({
+  "verdict": zod.enum(['pass', 'revise']),
+  "issues": zod.array(zod.object({
+  "severity": zod.enum(['high', 'medium', 'low']),
+  "field": zod.string(),
+  "problem": zod.string(),
+  "suggestedFix": zod.string()
+})),
+  "summary": zod.string()
+})
+
+
+/**
+ * @summary Run the internal Claude Opus scientific-merit review over a paper's content (no side effects)
+ */
+export const ReviewPaperParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const reviewPaperQueryEnvDefault = `production`;
+
+export const ReviewPaperQueryParams = zod.object({
+  "env": zod.enum(['production', 'sandbox']).default(reviewPaperQueryEnvDefault).describe('Which Zenodo world the paper lives in. Defaults to production.')
+})
+
+export const ReviewPaperResponse = zod.object({
+  "checks": zod.array(zod.object({
+  "key": zod.string(),
+  "label": zod.string(),
+  "status": zod.enum(['yes', 'partial', 'no', 'unclear']),
+  "rationale": zod.string()
+})),
+  "summary": zod.string()
+})
+
+
+/**
+ * @summary Publish a draft paper to Zenodo (IRREVERSIBLE) behind a strict Opus gate
+ */
+export const PublishPaperParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const publishPaperQueryEnvDefault = `production`;
+
+export const PublishPaperQueryParams = zod.object({
+  "env": zod.enum(['production', 'sandbox']).default(publishPaperQueryEnvDefault).describe('Which Zenodo world the paper lives in. Defaults to production.')
+})
+
+export const PublishPaperBody = zod.object({
+  "confirm": zod.boolean().describe('Must be true — publishing to Zenodo is irreversible.')
+})
+
+export const PublishPaperResponse = zod.object({
+  "published": zod.boolean(),
+  "doi": zod.string().nullish(),
+  "recordUrl": zod.string().nullish(),
+  "verdict": zod.object({
+  "verdict": zod.enum(['pass', 'revise']),
+  "issues": zod.array(zod.object({
+  "severity": zod.enum(['high', 'medium', 'low']),
+  "field": zod.string(),
+  "problem": zod.string(),
+  "suggestedFix": zod.string()
+})),
+  "summary": zod.string()
+})
+})
+
+
+/**
+ * @summary List all neuro evaluations
+ */
+export const ListNeuroEvaluationsResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "paperUrl": zod.string().nullish(),
+  "pdfFilename": zod.string().nullish(),
+  "status": zod.enum(['pending', 'analyzing', 'complete', 'error']),
+  "overallScore": zod.number().nullish(),
+  "dataStimulusScore": zod.number().nullish(),
+  "modelResolvabilityScore": zod.number().nullish(),
+  "simulatorCodeScore": zod.number().nullish(),
+  "modelTraceabilityScore": zod.number().nullish(),
+  "modelSpecScore": zod.number().nullish(),
+  "reproPackageScore": zod.number().nullish(),
+  "neuralCodingScore": zod.number().nullish(),
+  "rubricVersion": zod.string().nullish(),
+  "summary": zod.string().nullish(),
+  "dataSourcesFound": zod.number().nullish(),
+  "datasetsFound": zod.number().nullish(),
+  "citationsFound": zod.number().nullish(),
+  "findings": zod.string().nullish(),
+  "gaps": zod.string().nullish(),
+  "recommendations": zod.string().nullish(),
+  "accessions": zod.string().nullish(),
+  "evidenceItems": zod.string().nullish(),
+  "codeRepoUrl": zod.string().nullish(),
+  "modelSheet": zod.string().nullish(),
+  "recordingMetrics": zod.string().nullish(),
+  "sourceData": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().optional()
+})
+export const ListNeuroEvaluationsResponse = zod.array(ListNeuroEvaluationsResponseItem)
+
+
+/**
+ * @summary Submit a computational-neuroscience paper URL for evaluation
+ */
+export const CreateNeuroEvaluationBody = zod.object({
+  "paperUrl": zod.string(),
+  "title": zod.string().optional()
+})
+
+
+/**
+ * @summary Get a single neuro evaluation with full results
+ */
+export const GetNeuroEvaluationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetNeuroEvaluationResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "paperUrl": zod.string().nullish(),
+  "pdfFilename": zod.string().nullish(),
+  "status": zod.enum(['pending', 'analyzing', 'complete', 'error']),
+  "overallScore": zod.number().nullish(),
+  "dataStimulusScore": zod.number().nullish(),
+  "modelResolvabilityScore": zod.number().nullish(),
+  "simulatorCodeScore": zod.number().nullish(),
+  "modelTraceabilityScore": zod.number().nullish(),
+  "modelSpecScore": zod.number().nullish(),
+  "reproPackageScore": zod.number().nullish(),
+  "neuralCodingScore": zod.number().nullish(),
+  "rubricVersion": zod.string().nullish(),
+  "summary": zod.string().nullish(),
+  "dataSourcesFound": zod.number().nullish(),
+  "datasetsFound": zod.number().nullish(),
+  "citationsFound": zod.number().nullish(),
+  "findings": zod.string().nullish(),
+  "gaps": zod.string().nullish(),
+  "recommendations": zod.string().nullish(),
+  "accessions": zod.string().nullish(),
+  "evidenceItems": zod.string().nullish(),
+  "codeRepoUrl": zod.string().nullish(),
+  "modelSheet": zod.string().nullish(),
+  "recordingMetrics": zod.string().nullish(),
+  "sourceData": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().optional()
+})
+
+
+/**
+ * @summary Delete a neuro evaluation
+ */
+export const DeleteNeuroEvaluationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
+ * @summary Re-run AI analysis on an existing neuro evaluation
+ */
+export const RerunNeuroEvaluationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const RerunNeuroEvaluationResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "paperUrl": zod.string().nullish(),
+  "pdfFilename": zod.string().nullish(),
+  "status": zod.enum(['pending', 'analyzing', 'complete', 'error']),
+  "overallScore": zod.number().nullish(),
+  "dataStimulusScore": zod.number().nullish(),
+  "modelResolvabilityScore": zod.number().nullish(),
+  "simulatorCodeScore": zod.number().nullish(),
+  "modelTraceabilityScore": zod.number().nullish(),
+  "modelSpecScore": zod.number().nullish(),
+  "reproPackageScore": zod.number().nullish(),
+  "neuralCodingScore": zod.number().nullish(),
+  "rubricVersion": zod.string().nullish(),
+  "summary": zod.string().nullish(),
+  "dataSourcesFound": zod.number().nullish(),
+  "datasetsFound": zod.number().nullish(),
+  "citationsFound": zod.number().nullish(),
+  "findings": zod.string().nullish(),
+  "gaps": zod.string().nullish(),
+  "recommendations": zod.string().nullish(),
+  "accessions": zod.string().nullish(),
+  "evidenceItems": zod.string().nullish(),
+  "codeRepoUrl": zod.string().nullish(),
+  "modelSheet": zod.string().nullish(),
+  "recordingMetrics": zod.string().nullish(),
+  "sourceData": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().optional()
+})
+
+
+/**
+ * @summary List all model analyses for a neuro evaluation
+ */
+export const ListNeuroModelAnalysesParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const ListNeuroModelAnalysesResponseItem = zod.object({
+  "id": zod.number(),
+  "neuroEvaluationId": zod.number(),
+  "title": zod.string(),
+  "codeSnippet": zod.string().optional(),
+  "language": zod.string().optional(),
+  "status": zod.enum(['pending', 'analyzing', 'complete', 'error']),
+  "overallTraceability": zod.number().nullish(),
+  "summary": zod.string().nullish(),
+  "segments": zod.string().nullish(),
+  "traceabilityMatrix": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().optional()
+})
+export const ListNeuroModelAnalysesResponse = zod.array(ListNeuroModelAnalysesResponseItem)
+
+
+/**
+ * @summary Submit simulation/model code for analysis against a neuro paper
+ */
+export const CreateNeuroModelAnalysisParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const CreateNeuroModelAnalysisBody = zod.object({
+  "title": zod.string().optional(),
+  "codeSnippet": zod.string(),
+  "language": zod.string().optional()
+})
+
+
+/**
+ * @summary Get a specific model analysis
+ */
+export const GetNeuroModelAnalysisParams = zod.object({
+  "id": zod.coerce.number(),
+  "analysisId": zod.coerce.number()
+})
+
+export const GetNeuroModelAnalysisResponse = zod.object({
+  "id": zod.number(),
+  "neuroEvaluationId": zod.number(),
+  "title": zod.string(),
+  "codeSnippet": zod.string().optional(),
+  "language": zod.string().optional(),
+  "status": zod.enum(['pending', 'analyzing', 'complete', 'error']),
+  "overallTraceability": zod.number().nullish(),
+  "summary": zod.string().nullish(),
+  "segments": zod.string().nullish(),
+  "traceabilityMatrix": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().optional()
+})
+
+
+/**
+ * @summary Get aggregate statistics across all neuro evaluations
+ */
+export const GetNeuroStatsResponse = zod.object({
+  "totalEvaluations": zod.number(),
+  "averageOverallScore": zod.number(),
+  "averageDataStimulusScore": zod.number(),
+  "averageModelResolvabilityScore": zod.number().optional(),
+  "averageNeuralCodingScore": zod.number().optional(),
+  "statusBreakdown": zod.record(zod.string(), zod.number()),
+  "recentEvaluations": zod.array(zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "paperUrl": zod.string().nullish(),
+  "pdfFilename": zod.string().nullish(),
+  "status": zod.enum(['pending', 'analyzing', 'complete', 'error']),
+  "overallScore": zod.number().nullish(),
+  "dataStimulusScore": zod.number().nullish(),
+  "modelResolvabilityScore": zod.number().nullish(),
+  "simulatorCodeScore": zod.number().nullish(),
+  "modelTraceabilityScore": zod.number().nullish(),
+  "modelSpecScore": zod.number().nullish(),
+  "reproPackageScore": zod.number().nullish(),
+  "neuralCodingScore": zod.number().nullish(),
+  "rubricVersion": zod.string().nullish(),
+  "summary": zod.string().nullish(),
+  "dataSourcesFound": zod.number().nullish(),
+  "datasetsFound": zod.number().nullish(),
+  "citationsFound": zod.number().nullish(),
+  "findings": zod.string().nullish(),
+  "gaps": zod.string().nullish(),
+  "recommendations": zod.string().nullish(),
+  "accessions": zod.string().nullish(),
+  "evidenceItems": zod.string().nullish(),
+  "codeRepoUrl": zod.string().nullish(),
+  "modelSheet": zod.string().nullish(),
+  "recordingMetrics": zod.string().nullish(),
+  "sourceData": zod.string().nullish(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string().optional()
+})).optional()
+})
+
+
+/**
+ * @summary Find YouTube videos illustrating a code-segment concept
+ */
+
+export const searchSegmentVideosQueryMaxDefault = 3;
+export const searchSegmentVideosQueryMaxMax = 5;
+
+
+
+export const SearchSegmentVideosQueryParams = zod.object({
+  "q": zod.coerce.string().min(1),
+  "max": zod.coerce.number().min(1).max(searchSegmentVideosQueryMaxMax).default(searchSegmentVideosQueryMaxDefault)
+})
+
+export const SearchSegmentVideosResponse = zod.object({
+  "query": zod.string(),
+  "videos": zod.array(zod.object({
+  "videoId": zod.string(),
+  "title": zod.string(),
+  "channelTitle": zod.string().nullish(),
+  "description": zod.string().nullish(),
+  "thumbnailUrl": zod.string().nullish(),
+  "url": zod.string()
+}))
 })
 
 

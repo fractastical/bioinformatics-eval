@@ -1,0 +1,1311 @@
+{
+  "generatedAt": "2026-06-14T14:57:29.435Z",
+  "complete": true,
+  "rubricVersion": "1.0.0",
+  "primaryModel": "claude-sonnet-4-6",
+  "crossModel": "gpt-5.4",
+  "primaryRuns": 3,
+  "crossRuns": 2,
+  "subsetIds": [
+    10,
+    5,
+    3,
+    4,
+    31,
+    28
+  ],
+  "papersScored": 6,
+  "overallConcordancePearson": 0.989,
+  "aggregate": {
+    "overall": {
+      "meanTestRetestSD": 0.72,
+      "maxTestRetestRange": 2,
+      "meanAbsCrossModelDelta": 9
+    },
+    "dataStimulusScore": {
+      "meanTestRetestSD": 1.35,
+      "maxTestRetestRange": 6,
+      "meanAbsCrossModelDelta": 7.3
+    },
+    "modelResolvabilityScore": {
+      "meanTestRetestSD": 1.06,
+      "maxTestRetestRange": 6,
+      "meanAbsCrossModelDelta": 12.7
+    },
+    "simulatorCodeScore": {
+      "meanTestRetestSD": 1.45,
+      "maxTestRetestRange": 5,
+      "meanAbsCrossModelDelta": 9.1
+    },
+    "modelTraceabilityScore": {
+      "meanTestRetestSD": 1.08,
+      "maxTestRetestRange": 6,
+      "meanAbsCrossModelDelta": 13.2
+    },
+    "modelSpecScore": {
+      "meanTestRetestSD": 0.88,
+      "maxTestRetestRange": 4,
+      "meanAbsCrossModelDelta": 10.4
+    },
+    "reproPackageScore": {
+      "meanTestRetestSD": 1.93,
+      "maxTestRetestRange": 10,
+      "meanAbsCrossModelDelta": 12.3
+    },
+    "neuralCodingScore": {
+      "meanTestRetestSD": 0.96,
+      "maxTestRetestRange": 5,
+      "meanAbsCrossModelDelta": 4.1
+    }
+  },
+  "perPaper": [
+    {
+      "id": 10,
+      "title": "Connectome Harmonics (connectome_harmonics simulation repository)",
+      "canonicalOverall": 69,
+      "canonicalDrift": -1,
+      "isCOI": true,
+      "dims": {
+        "dataStimulusScore": {
+          "primary": {
+            "mean": 72,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 79,
+            "sd": 4.24,
+            "range": 6,
+            "n": 2
+          },
+          "crossDelta": 7,
+          "absCrossDelta": 7
+        },
+        "modelResolvabilityScore": {
+          "primary": {
+            "mean": 56,
+            "sd": 1.73,
+            "range": 3,
+            "n": 3
+          },
+          "cross": {
+            "mean": 59.5,
+            "sd": 2.12,
+            "range": 3,
+            "n": 2
+          },
+          "crossDelta": 3.5,
+          "absCrossDelta": 3.5
+        },
+        "simulatorCodeScore": {
+          "primary": {
+            "mean": 75.3,
+            "sd": 2.31,
+            "range": 4,
+            "n": 3
+          },
+          "cross": {
+            "mean": 80.5,
+            "sd": 2.12,
+            "range": 3,
+            "n": 2
+          },
+          "crossDelta": 5.2,
+          "absCrossDelta": 5.2
+        },
+        "modelTraceabilityScore": {
+          "primary": {
+            "mean": 72,
+            "sd": 1.73,
+            "range": 3,
+            "n": 3
+          },
+          "cross": {
+            "mean": 81.5,
+            "sd": 3.54,
+            "range": 5,
+            "n": 2
+          },
+          "crossDelta": 9.5,
+          "absCrossDelta": 9.5
+        },
+        "modelSpecScore": {
+          "primary": {
+            "mean": 66.3,
+            "sd": 1.53,
+            "range": 3,
+            "n": 3
+          },
+          "cross": {
+            "mean": 73,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 6.7,
+          "absCrossDelta": 6.7
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 69.7,
+            "sd": 2.89,
+            "range": 5,
+            "n": 3
+          },
+          "cross": {
+            "mean": 77.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 7.8,
+          "absCrossDelta": 7.8
+        },
+        "neuralCodingScore": {
+          "primary": {
+            "mean": 66.3,
+            "sd": 2.89,
+            "range": 5,
+            "n": 3
+          },
+          "cross": {
+            "mean": 65,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": -1.3,
+          "absCrossDelta": 1.3
+        },
+        "overall": {
+          "primary": {
+            "mean": 68,
+            "sd": 1,
+            "range": 2,
+            "n": 3
+          },
+          "cross": {
+            "mean": 72.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 4.5,
+          "absCrossDelta": 4.5
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 72,
+              "modelResolvabilityScore": 55,
+              "simulatorCodeScore": 74,
+              "modelTraceabilityScore": 71,
+              "modelSpecScore": 65,
+              "reproPackageScore": 68,
+              "neuralCodingScore": 68
+            },
+            "overall": 68
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 72,
+              "modelResolvabilityScore": 58,
+              "simulatorCodeScore": 74,
+              "modelTraceabilityScore": 71,
+              "modelSpecScore": 66,
+              "reproPackageScore": 68,
+              "neuralCodingScore": 63
+            },
+            "overall": 67
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 72,
+              "modelResolvabilityScore": 55,
+              "simulatorCodeScore": 78,
+              "modelTraceabilityScore": 74,
+              "modelSpecScore": 68,
+              "reproPackageScore": 73,
+              "neuralCodingScore": 68
+            },
+            "overall": 69
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 82,
+              "modelResolvabilityScore": 61,
+              "simulatorCodeScore": 79,
+              "modelTraceabilityScore": 84,
+              "modelSpecScore": 73,
+              "reproPackageScore": 77,
+              "neuralCodingScore": 64
+            },
+            "overall": 73
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 76,
+              "modelResolvabilityScore": 58,
+              "simulatorCodeScore": 82,
+              "modelTraceabilityScore": 79,
+              "modelSpecScore": 73,
+              "reproPackageScore": 78,
+              "neuralCodingScore": 66
+            },
+            "overall": 72
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "title": "Automatic Optimization of the Computation Graph in the Nengo Neural Network Simulator",
+      "canonicalOverall": 62,
+      "canonicalDrift": -1,
+      "isCOI": false,
+      "dims": {
+        "dataStimulusScore": {
+          "primary": {
+            "mean": 74,
+            "sd": 3.46,
+            "range": 6,
+            "n": 3
+          },
+          "cross": {
+            "mean": 78,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 4,
+          "absCrossDelta": 4
+        },
+        "modelResolvabilityScore": {
+          "primary": {
+            "mean": 61.3,
+            "sd": 0.58,
+            "range": 1,
+            "n": 3
+          },
+          "cross": {
+            "mean": 73,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 11.7,
+          "absCrossDelta": 11.7
+        },
+        "simulatorCodeScore": {
+          "primary": {
+            "mean": 59.7,
+            "sd": 2.89,
+            "range": 5,
+            "n": 3
+          },
+          "cross": {
+            "mean": 73,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 13.3,
+          "absCrossDelta": 13.3
+        },
+        "modelTraceabilityScore": {
+          "primary": {
+            "mean": 65,
+            "sd": 3,
+            "range": 6,
+            "n": 3
+          },
+          "cross": {
+            "mean": 69,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 4,
+          "absCrossDelta": 4
+        },
+        "modelSpecScore": {
+          "primary": {
+            "mean": 72,
+            "sd": 2,
+            "range": 4,
+            "n": 3
+          },
+          "cross": {
+            "mean": 76.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 4.5,
+          "absCrossDelta": 4.5
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 45.3,
+            "sd": 5.77,
+            "range": 10,
+            "n": 3
+          },
+          "cross": {
+            "mean": 63,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 17.7,
+          "absCrossDelta": 17.7
+        },
+        "neuralCodingScore": {
+          "primary": {
+            "mean": 50,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 50,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 0,
+          "absCrossDelta": 0
+        },
+        "overall": {
+          "primary": {
+            "mean": 61,
+            "sd": 1,
+            "range": 2,
+            "n": 3
+          },
+          "cross": {
+            "mean": 67,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 6,
+          "absCrossDelta": 6
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 78,
+              "modelResolvabilityScore": 62,
+              "simulatorCodeScore": 58,
+              "modelTraceabilityScore": 65,
+              "modelSpecScore": 72,
+              "reproPackageScore": 42,
+              "neuralCodingScore": 50
+            },
+            "overall": 61
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 72,
+              "modelResolvabilityScore": 61,
+              "simulatorCodeScore": 58,
+              "modelTraceabilityScore": 62,
+              "modelSpecScore": 70,
+              "reproPackageScore": 42,
+              "neuralCodingScore": 50
+            },
+            "overall": 60
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 72,
+              "modelResolvabilityScore": 61,
+              "simulatorCodeScore": 63,
+              "modelTraceabilityScore": 68,
+              "modelSpecScore": 74,
+              "reproPackageScore": 52,
+              "neuralCodingScore": 50
+            },
+            "overall": 62
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 78,
+              "modelResolvabilityScore": 72,
+              "simulatorCodeScore": 74,
+              "modelTraceabilityScore": 69,
+              "modelSpecScore": 77,
+              "reproPackageScore": 63,
+              "neuralCodingScore": 50
+            },
+            "overall": 67
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 78,
+              "modelResolvabilityScore": 74,
+              "simulatorCodeScore": 72,
+              "modelTraceabilityScore": 69,
+              "modelSpecScore": 76,
+              "reproPackageScore": 63,
+              "neuralCodingScore": 50
+            },
+            "overall": 67
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "title": "NetPyNE: data-driven multiscale modeling of brain circuits",
+      "canonicalOverall": 58,
+      "canonicalDrift": -1.3,
+      "isCOI": false,
+      "dims": {
+        "dataStimulusScore": {
+          "primary": {
+            "mean": 59.3,
+            "sd": 2.31,
+            "range": 4,
+            "n": 3
+          },
+          "cross": {
+            "mean": 62,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 2.7,
+          "absCrossDelta": 2.7
+        },
+        "modelResolvabilityScore": {
+          "primary": {
+            "mean": 71.3,
+            "sd": 0.58,
+            "range": 1,
+            "n": 3
+          },
+          "cross": {
+            "mean": 81,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 9.7,
+          "absCrossDelta": 9.7
+        },
+        "simulatorCodeScore": {
+          "primary": {
+            "mean": 62.3,
+            "sd": 0.58,
+            "range": 1,
+            "n": 3
+          },
+          "cross": {
+            "mean": 70,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 7.7,
+          "absCrossDelta": 7.7
+        },
+        "modelTraceabilityScore": {
+          "primary": {
+            "mean": 56,
+            "sd": 1.73,
+            "range": 3,
+            "n": 3
+          },
+          "cross": {
+            "mean": 69.5,
+            "sd": 2.12,
+            "range": 3,
+            "n": 2
+          },
+          "crossDelta": 13.5,
+          "absCrossDelta": 13.5
+        },
+        "modelSpecScore": {
+          "primary": {
+            "mean": 53,
+            "sd": 1.73,
+            "range": 3,
+            "n": 3
+          },
+          "cross": {
+            "mean": 61,
+            "sd": 4.24,
+            "range": 6,
+            "n": 2
+          },
+          "crossDelta": 8,
+          "absCrossDelta": 8
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 39.3,
+            "sd": 2.31,
+            "range": 4,
+            "n": 3
+          },
+          "cross": {
+            "mean": 56,
+            "sd": 2.83,
+            "range": 4,
+            "n": 2
+          },
+          "crossDelta": 16.7,
+          "absCrossDelta": 16.7
+        },
+        "neuralCodingScore": {
+          "primary": {
+            "mean": 52.3,
+            "sd": 0.58,
+            "range": 1,
+            "n": 3
+          },
+          "cross": {
+            "mean": 58.5,
+            "sd": 3.54,
+            "range": 5,
+            "n": 2
+          },
+          "crossDelta": 6.2,
+          "absCrossDelta": 6.2
+        },
+        "overall": {
+          "primary": {
+            "mean": 56.7,
+            "sd": 1.15,
+            "range": 2,
+            "n": 3
+          },
+          "cross": {
+            "mean": 65,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 8.3,
+          "absCrossDelta": 8.3
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 62,
+              "modelResolvabilityScore": 71,
+              "simulatorCodeScore": 63,
+              "modelTraceabilityScore": 58,
+              "modelSpecScore": 55,
+              "reproPackageScore": 42,
+              "neuralCodingScore": 52
+            },
+            "overall": 58
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 58,
+              "modelResolvabilityScore": 72,
+              "simulatorCodeScore": 62,
+              "modelTraceabilityScore": 55,
+              "modelSpecScore": 52,
+              "reproPackageScore": 38,
+              "neuralCodingScore": 53
+            },
+            "overall": 56
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 58,
+              "modelResolvabilityScore": 71,
+              "simulatorCodeScore": 62,
+              "modelTraceabilityScore": 55,
+              "modelSpecScore": 52,
+              "reproPackageScore": 38,
+              "neuralCodingScore": 52
+            },
+            "overall": 56
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 62,
+              "modelResolvabilityScore": 81,
+              "simulatorCodeScore": 71,
+              "modelTraceabilityScore": 68,
+              "modelSpecScore": 64,
+              "reproPackageScore": 58,
+              "neuralCodingScore": 56
+            },
+            "overall": 65
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 62,
+              "modelResolvabilityScore": 81,
+              "simulatorCodeScore": 69,
+              "modelTraceabilityScore": 71,
+              "modelSpecScore": 58,
+              "reproPackageScore": 54,
+              "neuralCodingScore": 61
+            },
+            "overall": 65
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "title": "The Virtual Brain: a simulator of primate brain network dynamics",
+      "canonicalOverall": 47,
+      "canonicalDrift": 3,
+      "isCOI": false,
+      "dims": {
+        "dataStimulusScore": {
+          "primary": {
+            "mean": 52,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 62,
+            "sd": 5.66,
+            "range": 8,
+            "n": 2
+          },
+          "crossDelta": 10,
+          "absCrossDelta": 10
+        },
+        "modelResolvabilityScore": {
+          "primary": {
+            "mean": 38,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 61,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 23,
+          "absCrossDelta": 23
+        },
+        "simulatorCodeScore": {
+          "primary": {
+            "mean": 62.3,
+            "sd": 0.58,
+            "range": 1,
+            "n": 3
+          },
+          "cross": {
+            "mean": 77,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 14.7,
+          "absCrossDelta": 14.7
+        },
+        "modelTraceabilityScore": {
+          "primary": {
+            "mean": 48,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 65.5,
+            "sd": 3.54,
+            "range": 5,
+            "n": 2
+          },
+          "crossDelta": 17.5,
+          "absCrossDelta": 17.5
+        },
+        "modelSpecScore": {
+          "primary": {
+            "mean": 55,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 60.5,
+            "sd": 4.95,
+            "range": 7,
+            "n": 2
+          },
+          "crossDelta": 5.5,
+          "absCrossDelta": 5.5
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 42,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 64.5,
+            "sd": 2.12,
+            "range": 3,
+            "n": 2
+          },
+          "crossDelta": 22.5,
+          "absCrossDelta": 22.5
+        },
+        "neuralCodingScore": {
+          "primary": {
+            "mean": 50,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 50,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 0,
+          "absCrossDelta": 0
+        },
+        "overall": {
+          "primary": {
+            "mean": 50,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 61.5,
+            "sd": 2.12,
+            "range": 3,
+            "n": 2
+          },
+          "crossDelta": 11.5,
+          "absCrossDelta": 11.5
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 52,
+              "modelResolvabilityScore": 38,
+              "simulatorCodeScore": 62,
+              "modelTraceabilityScore": 48,
+              "modelSpecScore": 55,
+              "reproPackageScore": 42,
+              "neuralCodingScore": 50
+            },
+            "overall": 50
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 52,
+              "modelResolvabilityScore": 38,
+              "simulatorCodeScore": 63,
+              "modelTraceabilityScore": 48,
+              "modelSpecScore": 55,
+              "reproPackageScore": 42,
+              "neuralCodingScore": 50
+            },
+            "overall": 50
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 52,
+              "modelResolvabilityScore": 38,
+              "simulatorCodeScore": 62,
+              "modelTraceabilityScore": 48,
+              "modelSpecScore": 55,
+              "reproPackageScore": 42,
+              "neuralCodingScore": 50
+            },
+            "overall": 50
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 66,
+              "modelResolvabilityScore": 61,
+              "simulatorCodeScore": 78,
+              "modelTraceabilityScore": 68,
+              "modelSpecScore": 64,
+              "reproPackageScore": 63,
+              "neuralCodingScore": 50
+            },
+            "overall": 63
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 58,
+              "modelResolvabilityScore": 61,
+              "simulatorCodeScore": 76,
+              "modelTraceabilityScore": 63,
+              "modelSpecScore": 57,
+              "reproPackageScore": 66,
+              "neuralCodingScore": 50
+            },
+            "overall": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "title": "In vitro neurons learn and exhibit sentience when embodied in a simulated game-world",
+      "canonicalOverall": 35,
+      "canonicalDrift": 0.3,
+      "isCOI": false,
+      "dims": {
+        "dataStimulusScore": {
+          "primary": {
+            "mean": 50.7,
+            "sd": 2.31,
+            "range": 4,
+            "n": 3
+          },
+          "cross": {
+            "mean": 60,
+            "sd": 2.83,
+            "range": 4,
+            "n": 2
+          },
+          "crossDelta": 9.3,
+          "absCrossDelta": 9.3
+        },
+        "modelResolvabilityScore": {
+          "primary": {
+            "mean": 26,
+            "sd": 3.46,
+            "range": 6,
+            "n": 3
+          },
+          "cross": {
+            "mean": 44.5,
+            "sd": 4.95,
+            "range": 7,
+            "n": 2
+          },
+          "crossDelta": 18.5,
+          "absCrossDelta": 18.5
+        },
+        "simulatorCodeScore": {
+          "primary": {
+            "mean": 8,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 18.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 10.5,
+          "absCrossDelta": 10.5
+        },
+        "modelTraceabilityScore": {
+          "primary": {
+            "mean": 22,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 35,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 13,
+          "absCrossDelta": 13
+        },
+        "modelSpecScore": {
+          "primary": {
+            "mean": 55,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 64.5,
+            "sd": 2.12,
+            "range": 3,
+            "n": 2
+          },
+          "crossDelta": 9.5,
+          "absCrossDelta": 9.5
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 5,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 10.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 5.5,
+          "absCrossDelta": 5.5
+        },
+        "neuralCodingScore": {
+          "primary": {
+            "mean": 50.7,
+            "sd": 2.31,
+            "range": 4,
+            "n": 3
+          },
+          "cross": {
+            "mean": 68,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 17.3,
+          "absCrossDelta": 17.3
+        },
+        "overall": {
+          "primary": {
+            "mean": 35.3,
+            "sd": 0.58,
+            "range": 1,
+            "n": 3
+          },
+          "cross": {
+            "mean": 48.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 13.2,
+          "absCrossDelta": 13.2
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 52,
+              "modelResolvabilityScore": 28,
+              "simulatorCodeScore": 8,
+              "modelTraceabilityScore": 22,
+              "modelSpecScore": 55,
+              "reproPackageScore": 5,
+              "neuralCodingScore": 52
+            },
+            "overall": 36
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 48,
+              "modelResolvabilityScore": 22,
+              "simulatorCodeScore": 8,
+              "modelTraceabilityScore": 22,
+              "modelSpecScore": 55,
+              "reproPackageScore": 5,
+              "neuralCodingScore": 52
+            },
+            "overall": 35
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 52,
+              "modelResolvabilityScore": 28,
+              "simulatorCodeScore": 8,
+              "modelTraceabilityScore": 22,
+              "modelSpecScore": 55,
+              "reproPackageScore": 5,
+              "neuralCodingScore": 48
+            },
+            "overall": 35
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 62,
+              "modelResolvabilityScore": 48,
+              "simulatorCodeScore": 18,
+              "modelTraceabilityScore": 34,
+              "modelSpecScore": 66,
+              "reproPackageScore": 10,
+              "neuralCodingScore": 68
+            },
+            "overall": 49
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 58,
+              "modelResolvabilityScore": 41,
+              "simulatorCodeScore": 19,
+              "modelTraceabilityScore": 36,
+              "modelSpecScore": 63,
+              "reproPackageScore": 11,
+              "neuralCodingScore": 68
+            },
+            "overall": 48
+          }
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "title": "CL API: Real-Time Closed-Loop Interactions with Biological Neural Networks",
+      "canonicalOverall": 22,
+      "canonicalDrift": 0.7,
+      "isCOI": false,
+      "dims": {
+        "dataStimulusScore": {
+          "primary": {
+            "mean": 18,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 28.5,
+            "sd": 0.71,
+            "range": 1,
+            "n": 2
+          },
+          "crossDelta": 10.5,
+          "absCrossDelta": 10.5
+        },
+        "modelResolvabilityScore": {
+          "primary": {
+            "mean": 8,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 18,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 10,
+          "absCrossDelta": 10
+        },
+        "simulatorCodeScore": {
+          "primary": {
+            "mean": 8.7,
+            "sd": 2.31,
+            "range": 4,
+            "n": 3
+          },
+          "cross": {
+            "mean": 12,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 3.3,
+          "absCrossDelta": 3.3
+        },
+        "modelTraceabilityScore": {
+          "primary": {
+            "mean": 12,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 33.5,
+            "sd": 3.54,
+            "range": 5,
+            "n": 2
+          },
+          "crossDelta": 21.5,
+          "absCrossDelta": 21.5
+        },
+        "modelSpecScore": {
+          "primary": {
+            "mean": 22,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 50,
+            "sd": 5.66,
+            "range": 8,
+            "n": 2
+          },
+          "crossDelta": 28,
+          "absCrossDelta": 28
+        },
+        "reproPackageScore": {
+          "primary": {
+            "mean": 4.7,
+            "sd": 0.58,
+            "range": 1,
+            "n": 3
+          },
+          "cross": {
+            "mean": 8,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 3.3,
+          "absCrossDelta": 3.3
+        },
+        "neuralCodingScore": {
+          "primary": {
+            "mean": 50,
+            "sd": 0,
+            "range": 0,
+            "n": 3
+          },
+          "cross": {
+            "mean": 50,
+            "sd": 0,
+            "range": 0,
+            "n": 2
+          },
+          "crossDelta": 0,
+          "absCrossDelta": 0
+        },
+        "overall": {
+          "primary": {
+            "mean": 22.7,
+            "sd": 0.58,
+            "range": 1,
+            "n": 3
+          },
+          "cross": {
+            "mean": 33,
+            "sd": 1.41,
+            "range": 2,
+            "n": 2
+          },
+          "crossDelta": 10.3,
+          "absCrossDelta": 10.3
+        }
+      },
+      "rawTrials": {
+        "primary": [
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 18,
+              "modelResolvabilityScore": 8,
+              "simulatorCodeScore": 6,
+              "modelTraceabilityScore": 12,
+              "modelSpecScore": 22,
+              "reproPackageScore": 4,
+              "neuralCodingScore": 50
+            },
+            "overall": 22
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 18,
+              "modelResolvabilityScore": 8,
+              "simulatorCodeScore": 10,
+              "modelTraceabilityScore": 12,
+              "modelSpecScore": 22,
+              "reproPackageScore": 5,
+              "neuralCodingScore": 50
+            },
+            "overall": 23
+          },
+          {
+            "model": "claude-sonnet-4-6",
+            "dims": {
+              "dataStimulusScore": 18,
+              "modelResolvabilityScore": 8,
+              "simulatorCodeScore": 10,
+              "modelTraceabilityScore": 12,
+              "modelSpecScore": 22,
+              "reproPackageScore": 5,
+              "neuralCodingScore": 50
+            },
+            "overall": 23
+          }
+        ],
+        "cross": [
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 28,
+              "modelResolvabilityScore": 18,
+              "simulatorCodeScore": 12,
+              "modelTraceabilityScore": 31,
+              "modelSpecScore": 46,
+              "reproPackageScore": 8,
+              "neuralCodingScore": 50
+            },
+            "overall": 32
+          },
+          {
+            "model": "gpt-5.4",
+            "dims": {
+              "dataStimulusScore": 29,
+              "modelResolvabilityScore": 18,
+              "simulatorCodeScore": 12,
+              "modelTraceabilityScore": 36,
+              "modelSpecScore": 54,
+              "reproPackageScore": 8,
+              "neuralCodingScore": 50
+            },
+            "overall": 34
+          }
+        ]
+      }
+    }
+  ]
+}

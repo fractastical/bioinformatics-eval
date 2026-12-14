@@ -2,3 +2,8 @@ export * from "./evaluations";
 export * from "./codeAnalyses";
 export * from "./outreach";
 export * from "./reviewers";
+export * from "./neuroEvaluations";
+export * from "./neuroOutreach";
+export * from "./neuroModelAnalyses";
+export * from "./neuroBioEvaluations";
+export * from "./neuroBioModelAnalyses";
