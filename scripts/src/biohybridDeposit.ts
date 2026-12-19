@@ -35,7 +35,7 @@ const REC_DIR = path.join(ROOT, "scripts/biohybrideval");
 const ZIP_PATH = "/tmp/biohybrideval-records.zip";
 const PDF_FILENAME = "BioHybridEval-Report.pdf";
 const ZIP_FILENAME = "biohybrideval-records.zip";
-const REPORT_EDITION = "0.1.2";
+const REPORT_EDITION = "0.1.3";
 const CONCEPT_DOI = "10.5281/zenodo.25131011";
 // First published production record (v0.1.0). Production deposits chain new versions under its concept.
 const CANONICAL_PRODUCTION_RECORD = 25131012;

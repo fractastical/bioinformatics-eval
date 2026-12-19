@@ -31,8 +31,8 @@ const RESULT_DIR = path.join(ROOT, "scripts/biohybrideval/results");
 const REC_DIR = path.join(ROOT, "scripts/biohybrideval");
 const VALIDATION_FILE = path.join(ROOT, "scripts/biohybrideval/biohybrideval-validation.json");
 const PDF_OUT = path.join(ROOT, "generated-artifacts/biohybrideval/BioHybridEval-Report.pdf");
-const REPORT_DATE = "2026-12-12";
-const REPORT_EDITION = "0.1.2";
+const REPORT_DATE = "2026-12-19";
+const REPORT_EDITION = "0.1.3";
 // Concept DOI of the published Zenodo record series (resolves to the newest version).
 const CONCEPT_DOI = "10.5281/zenodo.25131011";
 const SOURCE_REPO = "https://github.com/fractastical/bioinformatics-eval";
@@ -269,6 +269,9 @@ function buildPdf(rows: Row[], v: ValidationFile): Promise<void> {
   doc.moveDown(0.3);
   doc.font(SERIF_I).fontSize(10).fillColor(MUTED).text(`Report edition ${REPORT_EDITION} \u2022 Rubric ${BIOHYBRID_RUBRIC_VERSION} \u2022 ${REPORT_DATE}`, { width: W(doc), align: "center" });
   doc.font(SANS).fontSize(8.5).fillColor(MUTED).text(VERSION_DOI ? `doi:${VERSION_DOI} (this version) \u2022 doi:${CONCEPT_DOI} (all versions)` : `doi:${CONCEPT_DOI} (all versions)`, { width: W(doc), align: "center" });
+  // Without a reserved edition DOI, link to the verified archive for the same 20 assessments.
+  const recordsUrl = `https://doi.org/${VERSION_DOI || "10.5281/zenodo.25184094"}`;
+  doc.font(SANS).fontSize(9).fillColor(LINK).text(`Assessment records: ${recordsUrl}`, MARGIN, doc.y + 3, {width: W(doc), align: "center", link: recordsUrl});
   doc.moveDown(1.2);
 
   const n = rows.length;
@@ -406,11 +409,18 @@ function buildPdf(rows: Row[], v: ValidationFile): Promise<void> {
   ], 9.6);
 
   h1(doc, "8  Records and availability");
-  p(doc, `This report and its records are deposited together on Zenodo${VERSION_DOI ? ` as doi:${VERSION_DOI} (this version)` : ""}; doi:${CONCEPT_DOI} always resolves to the newest version. The record contains two files: BioHybridEval-Report.pdf (this report) and biohybrideval-records.zip (the records described below; per-subject results are at biohybrideval-records/results/<slug>.json inside the archive, where <slug> is the identifier listed in the assessment table). The evaluation code, rubric and report builder are at ${SOURCE_REPO}${CODE_COMMIT ? ` (commit ${CODE_COMMIT})` : ""}. Report and records: CC BY 4.0. Software: MIT.`);
+  link(doc, `Assessment records: ${recordsUrl}`, recordsUrl, 10);
+  doc.moveDown(0.3);
+  p(doc, `Download biohybrideval-records.zip from the Zenodo record above. Open biohybrideval-assessments.csv to find a repository's slug, then read biohybrideval-records/results/<slug>.json inside the archive. The report series is available at https://doi.org/${CONCEPT_DOI}. The evaluation code, rubric and report builder are at ${SOURCE_REPO}${CODE_COMMIT ? ` (commit ${CODE_COMMIT})` : ""}. Report and records: CC BY 4.0. Software: MIT.`);
   p(doc, `Per-subject results (rubric, input hash, all evidence items, resolved identifiers, dimension ratings and scorer text), a flat assessment table in CSV and JSON, and one RDF/Turtle assessment graph per subject are produced with this report. Each graph links a claim (the pinned repository) to eight assessments (seven dimensions plus overall) with the rating serialized as pk:hasScore = rating/100, assessor and generation time. These graphs are local records under the namespace ${NS}; they have not been signed or published to a nanopublication network. Rubric ${BIOHYBRID_RUBRIC_VERSION} is pre-1.0 and may change after validation.`);
   p(doc, "Disclosure: the ratings, summaries and recommendations were generated with AI assistance (Anthropic Claude); a sample of scorer statements was checked against the inputs and repositories (Section 7), and scorer stability was measured with repeated and cross-vendor scoring (Section 4). None of the evaluated repositories belongs to the author's GitHub account.", { size: 10 });
 
-  h1(doc, "References");
+  ensure(doc, 100);
+  h1(doc, "Acknowledgments");
+  p(doc, "I thank the researchers and maintainers who made their code, data and documentation public, and the compilers of the Biohybrids directory for bringing these projects together. I also thank the reader who suggested making the assessment records easier to find. I take responsibility for the ratings and their interpretation.");
+
+  ensure(doc, 100);
+  h1(doc, "Bibliography");
   refList().forEach((r, i) => {
     ensure(doc, 24);
     doc.font(SERIF).fontSize(9.2).fillColor(INK).text(ascii(`[${i + 1}]  ${r.text}`), MARGIN, doc.y, { width: W(doc), lineGap: 1, indent: 0 });
